@@ -1,0 +1,27 @@
+{
+  "actualizado": "2026-12-21",
+  "etiqueta_general": "Espacio Patrocinado · Maldeojo Agencia",
+  "cintillos": [
+    {
+      "id": "maldeojo-01",
+      "titulo": "Maldeojo Agencia — Identidad visual y campañas cívicas",
+      "descripcion": "Diseño editorial, carteles digitales y estrategia visual para proyectos con impacto territorial.",
+      "cta": "Ver servicios",
+      "url": "https://iconnicalcolectivo.github.io/lechuzapolitica/?utm_source=portal&utm_medium=cintillo&utm_campaign=maldeojo_identidad"
+    },
+    {
+      "id": "maldeojo-02",
+      "titulo": "Maldeojo Agencia — Producción de contenidos para redes",
+      "descripcion": "Piezas ligeras optimizadas para compartir en móvil, WhatsApp, Facebook y X.",
+      "cta": "Conocer más",
+      "url": "https://iconnicalcolectivo.github.io/lechuzapolitica/?utm_source=portal&utm_medium=cintillo&utm_campaign=maldeojo_redes"
+    },
+    {
+      "id": "maldeojo-03",
+      "titulo": "Maldeojo Agencia — Vitrina comercial Sierra Alta",
+      "descripcion": "Espacios patrocinados semanales y directorio ecotécnico con trazabilidad real.",
+      "cta": "Solicitar espacio",
+      "url": "https://iconnicalcolectivo.github.io/lechuzapolitica/?utm_source=portal&utm_medium=cintillo&utm_campaign=maldeojo_vitrina"
+    }
+  ]
+}
