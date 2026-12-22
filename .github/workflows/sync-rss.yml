@@ -1,0 +1,33 @@
+name: Sincronizar RSS Expediente Sierra Alta
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # Cada 6 horas
+  workflow_dispatch:          # Botón manual en GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  sync-rss:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout lechuzapolitica
+        uses: actions/checkout@v4
+
+      - name: Descargar RSS oficial de Expediente Sierra Alta
+        run: |
+          curl -fsSL "https://colectivoazcapaltin.github.io/expediente-sierra-alta/rss.xml" -o rss.xml
+          xmllint --noout rss.xml
+
+      - name: Commit y push si hubo cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet rss.xml; then
+            echo "Sin cambios en rss.xml"
+          else
+            git add rss.xml
+            git commit -m "chore: sincroniza rss.xml desde expediente-sierra-alta"
+            git push
+          fi
