@@ -2,7 +2,7 @@
   const host = document.getElementById("modulo-opinion-azcapaltin");
   if (!host) return;
 
-  fetch("modulos/opinion-azcapaltin/opinion.json")
+  fetch("modulos/opinion-azcapaltin/opinion.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (data) {
       const cols = Array.isArray(data.columnas) ? data.columnas : [];
@@ -16,21 +16,23 @@
         );
       }).join("");
 
+      const tituloColumna = data.titulo_columna || "Al Filo de la Navaja";
+      const autor = data.firma || "Azcapaltin Quinto Conejo";
+
       host.innerHTML =
-        '<div class="opinion-header">' +
-          '<div class="opinion-marca-fila">' +
-            '<img class="logo-lugar-hormigas" src="assets/img/emblema-iconnical/logo_lugarhormiga.png" alt="Lugar de Hormigas" width="48" height="48" />' +
-            '<div>' +
-              '<span class="opinion-kicker">Opinión · Cortafuegos Cívico</span>' +
-              '<h2>' + esc(data.firma) + '</h2>' +
-            '</div>' +
+        '<div class="opinion-placa">' +
+          '<img class="opinion-placa__logo" src="assets/img/emblema-iconnical/logo_lugarhormiga.png" alt="Lugar de Hormigas" width="60" height="60" />' +
+          '<div class="opinion-placa__texto">' +
+            '<span class="opinion-placa__kicker">Opinión · Cortafuegos Cívico</span>' +
+            '<h2 class="opinion-placa__titulo">' + esc(tituloColumna) + '</h2>' +
+            '<p class="opinion-placa__autor">' + esc(autor) + '</p>' +
           '</div>' +
-          '<p class="opinion-sub">' + esc(data.cargo) + '</p>' +
         '</div>' +
+        '<p class="opinion-sub">' + esc(data.cargo || "Columna de opinión y veeduría cívica") + '</p>' +
         cards;
     })
     .catch(function () {
-      host.innerHTML = '<h2>Azcapaltin Quinto Consejo</h2><p>Columna en actualización.</p>';
+      host.innerHTML = '<h2>Al Filo de la Navaja</h2><p>Columna en actualización.</p>';
     });
 
   function esc(s) {
