@@ -1,1 +1,21 @@
+{
+  "columna": "Al Filo de la Navaja",
+  "autor": "Azcapaltin Quinto Conejo",
+  "entregas": [
+    {
+      "folio": "OP-002",
+      "fecha": "2026-12-21",
+      "titulo": "El archivo como defensa del territorio",
+      "archivo": "notas/2026-12-21-archivo-defensa.html",
+      "resumen": "Sin trazabilidad documental y custodia abierta, la memoria comunitaria se diluye entre versiones oficiales."
+    },
+    {
+      "folio": "OP-001",
+      "fecha": "2026-12-14",
+      "titulo": "Separar la pauta del expediente",
+      "archivo": "notas/2026-12-14-separar-pauta.html",
+      "resumen": "La sostenibilidad del portal exige reglas claras: el patrocinio paga infraestructura, nunca dictamina."
+    }
+  ]
+}
 
