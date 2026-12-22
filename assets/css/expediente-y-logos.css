@@ -192,3 +192,51 @@
   padding: 2px;
   flex-shrink: 0;
 }
+/* Placa visual de alto impacto: Al Filo de la Navaja */
+.opinion-placa {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: #3D3128; /* Café oscuro editorial (si prefieres gris medio: #4A4D50) */
+  border: 1px solid #2A211B;
+  border-bottom: 4px solid #F4C95D;
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.opinion-placa__logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #FFFFFF;
+  padding: 3px;
+  border: 2px solid #F4C95D;
+  flex-shrink: 0;
+}
+
+.opinion-placa__kicker {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #E5DFD5;
+  margin-bottom: 0.15rem;
+}
+
+.opinion-placa__titulo {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  color: #FFFFFF;
+}
+
+.opinion-placa__autor {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #F4C95D;
+}
