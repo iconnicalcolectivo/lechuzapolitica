@@ -1,1 +1,12 @@
 
+{
+  "seudonimo": "Azcapaltin Quinto Conejo",
+  "subtitulo": "Nota biográfica en construcción · Colectivo Azcapaltin / Lugar de Hormigas",
+  "imagen_barra": "../assets/img/emblema-iconnical/barra-editorial-azcapaltin.png",
+  "imagen_respaldo": "../assets/img/emblema-iconnical/logo_lugarhormiga.png",
+  "parrafos": [
+    "Detrás de la firma Azcapaltin Quinto Conejo confluye un ejercicio de escritura crítica, memoria biocultural y fiscalización cívica desde la Sierra Alta de Hidalgo.",
+    "Esta columna biográfica se actualizará progresivamente con referencias documentales, líneas de trabajo y colaboraciones comunitarias."
+  ],
+  "estado": "Actualización continua · Diciembre 2026"
+}
