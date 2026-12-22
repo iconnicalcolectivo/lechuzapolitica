@@ -1,0 +1,140 @@
+.layout-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .contenedor--ancho {
+    max-width: 1080px;
+  }
+
+  .layout-editorial {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  }
+}
+
+.columna-principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.columna-opinion {
+  background-color: var(--color-superficie, #FFFFFF);
+  border: 1px solid var(--color-borde, #D6D2C9);
+  border-top: 4px solid var(--color-tinta, #142B3B);
+  border-radius: var(--radius, 6px);
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+.opinion-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--color-tierra, #8C4A27);
+  font-weight: 700;
+}
+
+.opinion-sub {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario, #475569);
+  margin-bottom: 0.85rem;
+}
+
+.opinion-card {
+  border-top: 1px solid var(--color-borde, #D6D2C9);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.opinion-fecha {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--color-texto-secundario, #475569);
+}
+
+.modulo-politica {
+  background-color: var(--color-superficie, #FFFFFF);
+  border: 1px solid var(--color-borde, #D6D2C9);
+  border-left: 4px solid var(--color-bosque, #234E44);
+  border-radius: var(--radius, 6px);
+  padding: 1.15rem;
+}
+
+.modulo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modulo-fuente {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--color-bosque, #234E44);
+}
+
+.rss-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rss-item {
+  border-bottom: 1px solid var(--color-borde, #D6D2C9);
+  padding-bottom: 0.75rem;
+}
+
+.rss-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rss-fecha {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--color-texto-secundario, #475569);
+  margin-top: 0.2rem;
+}
+
+.rss-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+}
+
+.notas-secundarias-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .notas-secundarias-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nota-secundaria {
+  background-color: var(--color-superficie, #FFFFFF);
+  border: 1px solid var(--color-borde, #D6D2C9);
+  border-radius: var(--radius, 6px);
+  padding: 0.9rem 1rem;
+}
+
+.nota-eje {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: var(--color-bosque, #234E44);
+  font-weight: 700;
+}
