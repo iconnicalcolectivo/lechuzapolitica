@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Espacio Disponible (Línea Verde) — Pauta Maldeojo Agencia</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --ink: #1b1815;
+      --muted: #524a42;
+      --dark: #141210;
+      --gold: #f4c95d;
+      --green: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    /* Barra delgada superior Maldeojo */
+    .maldeojo-topbar {
+      background: var(--dark);
+      color: #f6f4ef;
+      border-bottom: 2px solid var(--gold);
+      padding: 0.45rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+    .maldeojo-topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .maldeojo-topbar img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .maldeojo-topbar a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(244, 201, 93, 0.45);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+    }
+    /* Contenido principal del cliente */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1rem 0.95rem 2rem;
+    }
+    .cliente-portada {
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #d5cdc0;
+      margin-bottom: 1.1rem;
+      background: #0b2220;
+    }
+    .cliente-portada img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cliente-card {
+      background: #ffffff;
+      border: 1px solid #d5cdc0;
+      border-top: 4px solid var(--green);
+      border-radius: 6px;
+      padding: 1.15rem 1.2rem;
+    }
+    .cliente-kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--green);
+      letter-spacing: 0.06em;
+    }
+    h1 {
+      margin: 0.25rem 0 0.6rem;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      color: var(--dark);
+      line-height: 1.2;
+    }
+    .cliente-cta {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.55rem 0.95rem;
+      background: var(--green);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+    /* Barra inferior disclaimer */
+    .maldeojo-disclaimer {
+      background: #231f1b;
+      color: #d6cfc3;
+      border-top: 2px solid #4d4339;
+      padding: 0.75rem 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .maldeojo-disclaimer strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <div class="maldeojo-topbar__brand">
+      <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia" />
+      <span>Pauta ética y estrategia comercial · Sierra Alta de Hidalgo</span>
+    </div>
+    <a href="../../index.html">← Volver a Lechuza Política</a>
+  </header>
+
+  <main>
+    <figure class="cliente-portada">
+      <img src="../portadas/green-demo.jpeg" alt="Banner comercial Espacio Disponible — Maldeojo Agencia" />
+    </figure>
+
+    <article class="cliente-card">
+      <span class="cliente-kicker">Espacio Patrocinado · Demostración Comercial</span>
+      <h1>Espacio disponible para tu marca o proyecto regional</h1>
+      <p>Esta es la página destino de ejemplo que se conecta desde el banner con efecto <em>fade</em> en la portada principal de <strong>Lechuza Política</strong>. Aquí cada anunciante puede presentar su oferta, catálogo, horarios, mapa de ubicación y botón directo a WhatsApp o correo.</p>
+      <p>La imagen de portada superior (<code>green-demo.jpeg</code>) es exactamente la misma que rota en la página principal para mantener consistencia visual y ahorrar tiempo de mantenimiento.</p>
+      <a class="cliente-cta" href="mailto:shemsumsic@gmail.com?subject=Cotizacion%20Pauta%20Maldeojo%20-%20Linea%20Verde">Solicitar este espacio →</a>
+    </article>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este espacio comercial es gestionado por <strong>Maldeojo Agencia</strong>. El contenido, promociones, datos y afirmaciones mostradas en esta página son responsabilidad exclusiva del anunciante y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+</body>
+</html>
