@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>El Expediente Sierra Alta — Política y Veeduría (Colectivo Azcapaltin)</title>
+    <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/</link>
+    <description>Feed RSS de política territorial, auditorías cívicas y seguimiento documental en la Sierra Alta de Hidalgo.</description>
+    <language>es-mx</language>
+    <lastBuildDate>Mon, 21 Dec 2026 22:54:38 +0000</lastBuildDate>
+    <atom:link href="https://iconnicalcolectivo.github.io/lechuzapolitica/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Entrega 01: El candado de cinco años sobre obra pública y parálisis documental</title>
+      <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-01/</link>
+      <guid isPermaLink="true">https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-01/</guid>
+      <pubDate>Mon, 21 Dec 2026 22:54:38 +0000</pubDate>
+      <description>Auditorías documentales tramitadas vía Plataforma Nacional de Transparencia [POR VERIFICAR].</description>
+    </item>
+    <item>
+      <title>Entrega 02: Consulta indígena y escalamiento documental</title>
+      <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-02/</link>
+      <guid isPermaLink="true">https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-02/</guid>
+      <pubDate>Mon, 21 Dec 2026 22:54:38 +0000</pubDate>
+      <description>Seguimiento sobre traducción, pertinencia cultural y derechos interculturales.</description>
+    </item>
+    <item>
+      <title>Entrega 03: Reforma municipal y gobernanza de datos públicos</title>
+      <link>https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-03/</link>
+      <guid isPermaLink="true">https://colectivoazcapaltin.github.io/expediente-sierra-alta/notas/entrega-03/</guid>
+      <pubDate>Mon, 21 Dec 2026 22:54:38 +0000</pubDate>
+      <description>Registro de acuerdos de cabildo y veeduría ciudadana en la Sierra Alta.</description>
+    </item>
+  </channel>
+</rss>
