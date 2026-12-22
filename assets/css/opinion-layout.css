@@ -1,1 +1,72 @@
+/* ==========================================================================
+   opinion-layout.css
+   Estructura base para opinion/index.html — Al Filo de la Navaja
+   ========================================================================== */
+
+:root {
+  --op-bg: #f6f3ed;
+  --op-surface: #ffffff;
+  --op-border: #d5cdc0;
+  --op-ink: #1f1b17;
+  --op-muted: #595047;
+  --op-cafe: #3d3128;
+  --op-cafe-dark: #2a211b;
+  --op-amarillo: #f4c95d;
+  --op-azul: #142b3b;
+  --op-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --op-serif: Georgia, "Times New Roman", serif;
+  --op-radius: 6px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body.op-body {
+  margin: 0;
+  padding: 0;
+  background: var(--op-bg);
+  color: var(--op-ink);
+  font-family: var(--op-serif);
+  line-height: 1.55;
+}
+
+.op-wrap {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.9rem 0.95rem 2rem;
+}
+
+.op-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.op-skip {
+  position: absolute;
+  left: -9999px;
+}
+.op-skip:focus {
+  position: static;
+  display: inline-block;
+  padding: 0.4rem 0.7rem;
+  background: var(--op-cafe);
+  color: var(--op-amarillo);
+}
+
+.op-footer-global {
+  margin-top: 1.5rem;
+  padding: 1rem 0.95rem;
+  text-align: center;
+  font-family: var(--op-mono);
+  font-size: 0.76rem;
+  color: #e6dfd5;
+  background: var(--op-azul);
+}
+
+.op-footer-global a {
+  color: var(--op-amarillo);
+}
 
