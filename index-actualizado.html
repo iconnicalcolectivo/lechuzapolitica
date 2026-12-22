@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lechuza Política — Colectivo Iconnical | Sierra Alta de Hidalgo</title>
+  <meta name="description" content="Portal editorial modular, política RSS del Expediente Sierra Alta, columna Azcapaltin Quinto Consejo y pauta delimitada." />
+  <link rel="icon" type="image/png" href="assets/img/emblema-iconnical/full-owl-logo.png" />
+  <link rel="alternate" type="application/rss+xml" title="Expediente Sierra Alta RSS" href="rss.xml" />
+  <link rel="stylesheet" href="assets/css/informe-onu-sierra.css" />
+  <link rel="stylesheet" href="assets/css/captura-portada.css" />
+  <link rel="stylesheet" href="assets/css/modulos-portada.css" />
+  <link rel="stylesheet" href="assets/css/layout-modular.css" />
+  <link rel="stylesheet" href="assets/css/expediente-y-logos.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="contenedor contenedor--ancho header-inner">
+      <a class="site-id" href="index.html" aria-label="Lechuza Política — Colectivo Iconnical">
+        <img class="logo-bn" src="assets/img/emblema-iconnical/bn-logo-owl.png" alt="Lechuza Política — Colectivo Iconnical" width="220" height="68" />
+        <img class="logo-wt" src="assets/img/emblema-iconnical/wt-logo-owl.png" alt="Lechuza Política — Colectivo Iconnical" width="220" height="68" />
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#modulo-portada-iconnical">Primera plana</a></li>
+          <li><a href="#modulo-politica-rss">Política</a></li>
+          <li><a href="#modulo-opinion-azcapaltin">Opinión</a></li>
+          <li><a href="#modulo-cintillo-maldeojo">Pauta</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenedor contenedor--ancho">
+    <section id="modulo-calendario-clima" class="barra-diaria" aria-label="Calendario diario y clima">
+      <div class="cal-taco" aria-live="polite">
+        <div class="cal-taco-top" id="cal-dia-semana">Lunes</div>
+        <div class="cal-taco-num" id="cal-dia-num">21</div>
+        <div class="cal-taco-mes" id="cal-mes-anio">Dic 2026</div>
+      </div>
+      <div class="clima-tarjeta" aria-live="polite">
+        <div class="clima-temp-row">
+          <span class="clima-temp" id="clima-temp">--°C</span>
+          <span class="clima-desc" id="clima-desc">Consultando clima…</span>
+        </div>
+        <span class="clima-lugar" id="clima-lugar">Sierra Alta (referencia)</span>
+      </div>
+    </section>
+
+    <section id="modulo-cintillo-maldeojo" class="cintillo-maldeojo" aria-label="Espacio patrocinado de Maldeojo Agencia">
+      <span class="etiqueta-pauta">Espacio Patrocinado · Maldeojo Agencia</span>
+      <p class="cintillo-texto">Cargando aliado de edición…</p>
+    </section>
+
+    <div class="layout-editorial">
+      <div class="columna-principal">
+        <section id="modulo-portada-iconnical" aria-label="Primera plana de Iconnical">
+          <div class="zona-captura"><p>Cargando primera plana…</p></div>
+        </section>
+
+        <section id="modulo-politica-rss" class="modulo-politica" aria-label="Política — Expediente Sierra Alta">
+          <h2>Política · Expediente Sierra Alta</h2>
+          <p>Cargando feed RSS…</p>
+        </section>
+      </div>
+
+      <aside id="modulo-opinion-azcapaltin" class="columna-opinion" aria-label="Opinión — Azcapaltin Quinto Consejo">
+        <h2>Azcapaltin Quinto Consejo</h2>
+        <p>Cargando columna de opinión…</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <a class="site-id" href="index.html">
+        <img class="logo-wt" src="assets/img/emblema-iconnical/wt-logo-owl.png" alt="Lechuza Política — Colectivo Iconnical" width="180" height="50" />
+      </a>
+      <p style="margin:0;">Colectivo Iconnical · Repositorio <code>lechuzapolitica</code> · <a href="rss.xml">RSS Política</a></p>
+    </div>
+  </footer>
+
+  <script src="modulos/calendario-clima/modulo-clima-calendario.js" defer></script>
+  <script src="modulos/pauta-maldeojo/modulo-cintillos.js" defer></script>
+  <script src="modulos/portada-iconnical/portada.js" defer></script>
+  <script src="modulos/politica-rss/politica-rss.js" defer></script>
+  <script src="modulos/opinion-azcapaltin/opinion.js" defer></script>
+</body>
+</html>
