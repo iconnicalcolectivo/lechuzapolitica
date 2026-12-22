@@ -1,0 +1,23 @@
+{
+  "actualizado": "2026-12-21",
+  "folio": "nota-0001",
+  "linea": "AI-01 a AI-08 · MAT-ICO-PORTAL-2026",
+  "titulo": "Arquitectura cívica y portal ligero para la Sierra Alta",
+  "resumen": "Articulación entre la Agenda Iconnical 2030, el resguardo documental de Colectivo Azcapaltin / Lugar de Hormigas y una capa comercial delimitada.",
+  "estado": "BASE RECTOR",
+  "aviso": "[POR VERIFICAR] Sin datos sensibles",
+  "notas_secundarias": [
+    {
+      "folio": "nota-0002",
+      "eje": "AI-04 · Agua y Ecotecnias",
+      "titulo": "Captación pluvial y monitoreo comunitario en comunidades serranas",
+      "resumen": "Fichas técnicas ligeras y seguimiento de infraestructura limpia."
+    },
+    {
+      "folio": "nota-0003",
+      "eje": "AI-08 · Fondo 2030",
+      "titulo": "Separación estricta entre veeduría cívica y pauta comercial",
+      "resumen": "Regla de oro para sostener el portal sin comprometer expedientes."
+    }
+  ]
+}
