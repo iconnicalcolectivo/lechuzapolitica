@@ -1,0 +1,113 @@
+/* ==========================================================================
+   captura-portada.css
+   Estilos para la zona superior capturable (Screenshot-ready: 620–680 px)
+   Lechuza Política / Colectivo Iconnical — Sierra Alta de Hidalgo
+   ========================================================================== */
+
+.zona-captura {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-superficie, #FFFFFF);
+  border: 1px solid var(--color-borde, #D6D2C9);
+  border-top: 5px solid var(--color-bosque, #234E44);
+  border-radius: var(--radius, 6px);
+  padding: 1.25rem;
+  margin: 1rem 0 1.5rem;
+  min-height: 260px;
+  max-height: 680px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(20, 43, 59, 0.06);
+}
+
+/* Cabecera compacta dentro de la tarjeta capturable */
+.captura-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-borde, #D6D2C9);
+}
+
+.captura-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-tinta, #142B3B);
+  letter-spacing: 0.02em;
+}
+
+.captura-marca img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.captura-folio {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--color-texto-secundario, #475569);
+  white-space: nowrap;
+}
+
+/* Titular y bajada */
+.captura-cuerpo {
+  flex: 1;
+}
+
+.captura-linea {
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-bosque, #234E44);
+  margin-bottom: 0.35rem;
+}
+
+.captura-titulo {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-tinta, #142B3B);
+  margin: 0 0 0.5rem;
+}
+
+.captura-resumen {
+  font-size: 0.975rem;
+  line-height: 1.5;
+  color: var(--color-texto, #1E293B);
+  margin: 0;
+}
+
+/* Pie de tarjeta para difusión orgánica */
+.captura-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--color-borde-oscuro, #94A3B8);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: var(--color-texto-secundario, #475569);
+}
+
+@media (min-width: 640px) {
+  .zona-captura {
+    padding: 1.5rem 1.75rem;
+    min-height: 300px;
+  }
+
+  .captura-titulo {
+    font-size: 1.75rem;
+  }
+}
