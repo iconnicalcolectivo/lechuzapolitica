@@ -1,0 +1,231 @@
+/* ==========================================================================
+   ficha-institucional-azcapaltin.css
+   - Cuadro oscuro con identidad del Colectivo Azcapaltin (oscuro, verde, amarillo)
+   - Dos columnas: izquierda (logo + ficha + enlaces) / derecha (párrafos rotativos)
+   ========================================================================== */
+
+.ficha-azc-panel {
+  background: #101713;
+  color: #E6F0E8;
+  border: 1px solid #2A4A37;
+  border-top: 4px solid #E5B94C;
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.ficha-azc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .ficha-azc-grid {
+    grid-template-columns: minmax(235px, 0.95fr) minmax(0, 1.35fr);
+    align-items: stretch;
+  }
+}
+
+.ficha-azc-izq {
+  background: #16241B;
+  border: 1px solid #2B4B37;
+  border-radius: 5px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.ficha-azc-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.ficha-azc-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #0D140F;
+  border: 2px solid #E5B94C;
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.ficha-azc-kicker {
+  display: block;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #7ED99B;
+  font-weight: 700;
+}
+
+.ficha-azc-titulo {
+  margin: 0.1rem 0 0;
+  font-size: 1.05rem;
+  color: #F4C95D;
+}
+
+.ficha-azc-datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.6rem;
+  font-size: 0.78rem;
+  margin: 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid #274232;
+}
+
+.ficha-azc-datos dt {
+  color: #7ED99B;
+  font-weight: 700;
+}
+
+.ficha-azc-datos dd {
+  margin: 0;
+  color: #DCE9DF;
+  text-align: right;
+}
+
+.ficha-azc-enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.ficha-azc-enlaces a {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  color: #F4C95D;
+  text-decoration: none;
+  border: 1px solid #355C44;
+  background: #101A14;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.ficha-azc-enlaces a:hover {
+  border-color: #F4C95D;
+  color: #9CF2B6;
+}
+
+.ficha-azc-der {
+  background: #141E18;
+  border: 1px solid #284232;
+  border-radius: 5px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ficha-azc-meta-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ficha-azc-etiqueta {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: #8BE3A6;
+  font-weight: 700;
+}
+
+.ficha-azc-controles {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.ficha-btn {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  background: #1D3125;
+  color: #F4C95D;
+  border: 1px solid #3E6B50;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.ficha-btn:hover {
+  background: #274232;
+}
+
+.ficha-azc-cita {
+  margin: 0;
+  padding: 0.35rem 0 0.35rem 0.85rem;
+  border-left: 3px solid #7ED99B;
+  color: #F7E39C;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.ficha-azc-cita p {
+  margin: 0;
+}
+
+@keyframes fichaFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ficha-animar {
+  animation: fichaFade 0.45s ease;
+}
+
+.ficha-azc-pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-top: 1px solid #263E30;
+  padding-top: 0.6rem;
+}
+
+.ficha-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.ficha-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid #3B634B;
+  background: #101913;
+  color: #9CE4B2;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.ficha-dot--activa {
+  background: #E5B94C;
+  color: #101713;
+  border-color: #E5B94C;
+  font-weight: 700;
+}
+
+.ficha-nota07-link {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.74rem;
+  color: #8BE3A6;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha-animar {
+    animation: none;
+  }
+}
