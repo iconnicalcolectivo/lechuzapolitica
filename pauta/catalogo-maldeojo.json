@@ -21,6 +21,14 @@
       "imagen_ligera": "pauta/portadas/red-demo-sm.jpg",
       "html_destino": "pauta/clientes/red-demo.html",
       "vigencia": "Disponible · 2026-2027"
+    },
+    {
+      "id": "maldeojo-AAAA-MM-DD-cliente-slug",
+      "cliente": "Espacio Comercial Disponible",
+      "titulo": "Campana AAAA-MM-DD-cliente-slug",
+      "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
+      "html_destino": "pauta/clientes/AAAA-MM-DD-cliente-slug.html",
+      "vigencia": "Disponible"
     }
   ]
 }
