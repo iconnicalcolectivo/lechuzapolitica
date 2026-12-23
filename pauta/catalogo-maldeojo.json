@@ -8,6 +8,7 @@
       "titulo": "Anúnciate en Lechuza Política — Línea Verde",
       "texto": "Presencia delimitada en portada y ficha comercial dedicada para negocios y aliados de la Sierra Alta.",
       "imagen_portada": "pauta/portadas/green-demo.jpeg",
+      "imagen_ligera": "pauta/portadas/green-demo-sm.jpg",
       "html_destino": "pauta/clientes/green-demo.html",
       "vigencia": "Disponible · 2026-2027"
     },
@@ -17,6 +18,7 @@
       "titulo": "Campaña Destacada — Línea Roja",
       "texto": "Conecta tu marca con una página comercial propia bajo el cortafuegos ético de Maldeojo Agencia.",
       "imagen_portada": "pauta/portadas/red-demo.jpeg",
+      "imagen_ligera": "pauta/portadas/red-demo-sm.jpg",
       "html_destino": "pauta/clientes/red-demo.html",
       "vigencia": "Disponible · 2026-2027"
     }
