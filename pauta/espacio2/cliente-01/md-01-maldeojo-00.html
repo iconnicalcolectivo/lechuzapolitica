@@ -324,4 +324,407 @@
       padding: 0.4rem;
     }
     .visor-frame img {
-      max
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 4px;
+    }
+    .visor-meta h3 { margin: 0 0 0.35rem; color: var(--gold); font-size: 1.08rem; }
+    .visor-meta p { margin: 0 0 0.75rem; color: #e4ddd2; font-size: 0.9rem; }
+    .visor-meta__file {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: #cbbda9;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Galería Indexadora */
+    .galeria-portadas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.45rem;
+    }
+    .pieza-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pieza-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20, 18, 16, 0.08); }
+    .pieza-card__media {
+      aspect-ratio: 16 / 9;
+      background: #141210;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pieza-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pieza-card__media--vertical img { width: auto; height: 100%; object-fit: contain; }
+    .pieza-card__body {
+      padding: 0.85rem 0.95rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .pieza-card__archivo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .pieza-card h3 { margin: 0.15rem 0 0.25rem; font-size: 1rem; color: var(--dark); }
+    .pieza-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .pieza-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* Carril de Próximas Notas */
+    .futuro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.45rem;
+    }
+    .nota-slot {
+      background: var(--surface-alt);
+      border: 1px dashed #b9ac99;
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+    }
+    .nota-slot__badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      background: var(--dark);
+      color: var(--gold);
+      padding: 0.18rem 0.48rem;
+      border-radius: 3px;
+      margin-bottom: 0.4rem;
+    }
+    .nota-slot h3 { margin: 0 0 0.28rem; font-size: 0.98rem; color: var(--dark); }
+    .nota-slot p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* Contacto */
+    .contacto-box {
+      background: var(--surface-alt);
+      border: 1px solid #cfc4b2;
+      border-left: 4px solid var(--gold-deep);
+      border-radius: 6px;
+      padding: 1.05rem 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .contacto-box h2 { margin: 0 0 0.25rem; font-size: 1.08rem; color: var(--dark); }
+    .contacto-box p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+    .contacto-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Deslinde inferior */
+    .maldeojo-disclaimer {
+      background: #231f1b;
+      color: #d6cfc3;
+      border-top: 2px solid #4d4339;
+      padding: 0.8rem 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      line-height: 1.48;
+      text-align: center;
+    }
+    .maldeojo-disclaimer strong { color: var(--gold); }
+
+    @media (max-width: 780px) {
+      .ficha-hero, .visor-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <div class="maldeojo-topbar__brand">
+      <img src="../../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia" />
+      <span>Maldeojo Agencia · Espacio 2 · Sierra Alta</span>
+    </div>
+    <nav class="maldeojo-topbar__nav" aria-label="Navegación del cortafuegos">
+      <a href="#ficha-agencia">Agencia</a>
+      <a href="#visor-piezas">Visor</a>
+      <a href="../../../index.html#modulo-politica-rss">← Expediente Sierra Alta</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="ficha-hero" aria-label="Tarjeta de presentación de Maldeojo Agencia">
+      <div>
+        <p class="ficha-hero__kicker">Tarjeta de Presentación · Terminación 00 · Espacio 2</p>
+        <h1>Maldeojo Agencia</h1>
+        <p>Brazo comercial independiente del ecosistema Iconnical Collective para la <strong>Sierra Alta de Hidalgo</strong> (Ixtlahuaco, Lolotla, Xochicoatlán y zona de influencia). Infraestructura digital ligera, narrativa clara y pauta delimitada bajo el cortafuegos de <em>Lechuza Política</em>.</p>
+        <div class="hero-cta-row">
+          <a class="btn-pieza btn-wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%20Agencia%2C%20quiero%20informaci%C3%B3n%20sobre%20paquetes%20y%20Espacio%202." target="_blank" rel="noopener">WhatsApp 771 163 0548</a>
+          <a class="btn-pieza" href="mailto:shemsumsic@gmail.com?subject=Pauta%20Espacio2%20-%20Maldeojo%20Agencia">Solicitar pauta</a>
+          <a class="btn-sec" href="#visor-piezas">Abrir visor interno</a>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <img src="img/md-portada-maldeojo-serie2.jpg" alt="Arquitectura Digital de Campaña — Maldeojo Agencia" />
+        <span class="hero-preview__tag">Vitrina Activa · Sierra Alta</span>
+      </div>
+    </section>
+
+    <div class="grid-ficha">
+      <section class="panel" aria-label="Ficha técnica del cliente">
+        <h2>Ficha Técnica del Expediente</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">Clave</span><span>cliente-01 [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Razón / Marca</span><span>Maldeojo Agencia · Alianza Mensual [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Cobertura</span><span>Sierra Alta de Hidalgo</span></li>
+          <li><span class="kv-label">Modalidad</span><span>Campaña mensual / Vitrina preferente</span></li>
+          <li><span class="kv-label">WhatsApp</span><span>771 163 0548</span></li>
+          <li><span class="kv-label">Carpeta</span><span>pauta/espacio2/cliente-01/</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-label="Entregas vinculadas">
+        <h2>Índice de Entregas HTML</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">00 · Indexador</span><a href="md-01-maldeojo-00.html">md-01-maldeojo-00.html</a></li>
+          <li><span class="kv-label">01 · Entrega</span><a href="md-01-maldeojo-01.html">md-01-maldeojo-01.html</a></li>
+          <li><span class="kv-label">Catálogo</span><a href="../catalogo-espacio2.json">catalogo-espacio2.json</a></li>
+          <li><span class="kv-label">Notas futuras</span><a href="#proximas-notas">Paquetes, artículos y promos</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Ficha Institucional Integrada -->
+    <section id="ficha-agencia" aria-label="Ficha institucional de Maldeojo Agencia">
+      <div class="seccion-head">
+        <h2 class="seccion-titulo">Ficha Institucional · Quiénes Somos y Cómo Operamos</h2>
+        <span class="seccion-sub">Integración metodológica: GM-MDO-ESP2-01 · MDO-INF-MAESTRO-01 · FT-MDO-PAUTA-01</span>
+      </div>
+      <div class="pilares-grid">
+        <article class="pilar-card">
+          <h3>Qué es Maldeojo Agencia</h3>
+          <p>Unidad comercial independiente vinculada al ecosistema de <strong>Iconnical Collective</strong>, enfocada en comunicación estratégica, pauta delimitada y activos ligeros para PyMEs, marcas locales y actores institucionales.</p>
+          <ul>
+            <li>Cortafuegos estricto frente a veeduría cívica y PNT.</li>
+            <li>Etiquetado visible de espacio patrocinado.</li>
+          </ul>
+        </article>
+
+        <article class="pilar-card pilar-card--teal">
+          <h3>De qué forma trabajamos</h3>
+          <p>Operamos bajo contrato escrito, pago anticipado por ciclo y arquitectura <em>mobile-first</em> diseñada para conexiones rurales reales.</p>
+          <ul>
+            <li>Canales propios: WhatsApp Business y catálogo ligero.</li>
+            <li>Pauta ordenada en Meta Ads (prospección y remarketing).</li>
+            <li>HTML5/CSS3 y JSON modulares sin sobrecarga.</li>
+          </ul>
+        </article>
+
+        <article class="pilar-card pilar-card--crimson">
+          <h3>Qué nos hace diferentes</h3>
+          <p>No vendemos «posteos al aire» ni mezclamos pauta con redacción independiente; entregamos piezas trazables y portadas optimizadas.</p>
+          <ul>
+            <li>Identidad diferenciada: línea PyME vs. línea institucional.</li>
+            <li>Pesos ligeros para lectura ágil en 360–414 px.</li>
+            <li>Trazabilidad pública sin secretos ni datos expuestos.</li>
+          </ul>
+        </article>
+
+        <article class="pilar-card pilar-card--dark">
+          <h3>Razones para elegirnos</h3>
+          <p>Escaleras de valor claras para crecer desde un primer contacto local hasta despliegues territoriales.</p>
+          <ul>
+            <li>Cierre directo por WhatsApp (<strong>771 163 0548</strong>).</li>
+            <li>Propiedad de cuentas y métodos de pago del anunciante.</li>
+            <li>Vitrina activa en <em>Lechuza Política</em>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Visor Interno Interactivo -->
+    <section id="visor-piezas" class="visor-box" aria-label="Visor interno de piezas">
+      <div class="visor-toolbar">
+        <div class="visor-tabs" role="tablist" aria-label="Seleccionar pieza en el visor">
+          <button class="visor-tab" role="tab" aria-selected="true" data-src="img/color-portada-md.jpg" data-file="img/color-portada-md.jpg" data-title="Portada Cromática Base" data-desc="Referencia principal para vitrina mensual y vista previa en el módulo de política." data-link="md-01-maldeojo-01.html">01 · Cromática Base</button>
+          <button class="visor-tab" role="tab" aria-selected="false" data-src="img/md-portada-maldeojo-serie2.jpg" data-file="img/md-portada-maldeojo-serie2.jpg" data-title="Serie 2 · Arquitectura de Campaña" data-desc="Portafolio ejecutivo en retícula oscura y acentos dorados para rotación secundaria en Espacio 2." data-link="md-01-maldeojo-01.html">02 · Serie 2</button>
+          <button class="visor-tab" role="tab" aria-selected="false" data-src="img/md-portada-maldeojo-paq6.jpg" data-file="img/md-portada-maldeojo-paq6.jpg" data-title="Paquete 6 · Formato Especial" data-desc="Prueba de encuadre panorámico 16:9 para campañas de mayor alcance." data-link="md-01-maldeojo-01.html">03 · Paquete 6</button>
+          <button class="visor-tab" role="tab" aria-selected="false" data-src="img/md-banner-vertical-maldeojo-01.jpg" data-file="img/md-banner-vertical-maldeojo-01.jpg" data-title="Banner Vertical · Móvil / Lateral" data-desc="Composición vertical con degradado cálido para historias, fichas laterales y lectura móvil." data-link="md-01-maldeojo-01.html">04 · Vertical</button>
+        </div>
+        <span>VISOR INTERNO · IMG/</span>
+      </div>
+      <div class="visor-stage">
+        <div class="visor-frame">
+          <img id="visorImg" src="img/color-portada-md.jpg" alt="Portada Cromática Base" />
+        </div>
+        <div class="visor-meta">
+          <div class="visor-meta__file" id="visorFile">img/color-portada-md.jpg</div>
+          <h3 id="visorTitle">Portada Cromática Base</h3>
+          <p id="visorDesc">Referencia principal para vitrina mensual y vista previa en el módulo de política.</p>
+          <div class="pieza-actions">
+            <a id="visorLink" class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+            <a class="btn-pieza btn-wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20cotizar%20una%20pieza%20como%20la%20del%20visor." target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería Indexadora -->
+    <div class="seccion-head">
+      <h2 class="seccion-titulo">Indexador Visual · Portadas y Piezas en <code>img/</code></h2>
+      <span class="seccion-sub">Haz clic en «Ver en visor» para inspeccionar sin recargar</span>
+    </div>
+    <div class="galeria-portadas">
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/color-portada-md.jpg" alt="Portada color-portada-md.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/color-portada-md.jpg</div>
+            <h3>Portada Cromática Base</h3>
+            <p>Referencia principal para vitrina mensual y vista previa en el módulo de política.</p>
+          </div>
+          <div class="pieza-actions">
+            <button type="button" class="btn-sec" data-visor-trigger="0">Ver en visor</button>
+            <a class="btn-pieza" href="md-01-maldeojo-01.html">Entrega 01 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/md-portada-maldeojo-serie2.jpg" alt="Portada md-portada-maldeojo-serie2.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-serie2.jpg</div>
+            <h3>Serie 2 · Campaña Mensual</h3>
+            <p>Variante visual para rotación secundaria dentro de Espacio 2.</p>
+          </div>
+          <div class="pieza-actions">
+            <button type="button" class="btn-sec" data-visor-trigger="1">Ver en visor</button>
+            <a class="btn-pieza" href="md-01-maldeojo-01.html">Entrega 01 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/md-portada-maldeojo-paq6.jpg" alt="Portada md-portada-maldeojo-paq6.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-paq6.jpg</div>
+            <h3>Paquete 6 · Formato Especial</h3>
+            <p>Prueba de encuadre panorámico para piezas patrocinadas de mayor alcance.</p>
+          </div>
+          <div class="pieza-actions">
+            <button type="button" class="btn-sec" data-visor-trigger="2">Ver en visor</button>
+            <a class="btn-pieza" href="md-01-maldeojo-01.html">Entrega 01 →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media pieza-card__media--vertical"><img src="img/md-banner-vertical-maldeojo-01.jpg" alt="Banner vertical md-banner-vertical-maldeojo-01.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-banner-vertical-maldeojo-01.jpg</div>
+            <h3>Banner Vertical · Móvil / Lateral</h3>
+            <p>Prueba de composición vertical para fichas y piezas complementarias.</p>
+          </div>
+          <div class="pieza-actions">
+            <button type="button" class="btn-sec" data-visor-trigger="3">Ver en visor</button>
+            <a class="btn-pieza" href="md-01-maldeojo-01.html">Entrega 01 →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Slots preparados para notas posteriores -->
+    <section id="proximas-notas" aria-label="Notas posteriores previstas">
+      <div class="seccion-head">
+        <h2 class="seccion-titulo">Notas Posteriores · Arquitectura Lista para Escalar</h2>
+        <span class="seccion-sub">Enlazables en entregas -02, -03 y siguientes</span>
+      </div>
+      <div class="futuro-grid">
+        <article class="nota-slot">
+          <span class="nota-slot__badge">Paquetes</span>
+          <h3>Línea PyME e Institucional</h3>
+          <p>Espacio reservado para fichas comparativas (Amuleto Digital, Impulso Serrano, Élite Comercial y niveles Bronce/Plata/Oro).</p>
+        </article>
+        <article class="nota-slot">
+          <span class="nota-slot__badge">Artículos de interés</span>
+          <h3>Guías y Diagnósticos</h3>
+          <p>Notas técnicas sobre WhatsApp Business, lectura móvil en la Sierra Alta y cortafuegos de transparencia comercial.</p>
+        </article>
+        <article class="nota-slot">
+          <span class="nota-slot__badge">Promociones</span>
+          <h3>Campañas de Temporada</h3>
+          <p>Vitrina para aperturas, convenios mensuales y convocatorias vigentes con vigencia explícita.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contacto-box" aria-label="Ficha técnica de contacto">
+      <div>
+        <h2>Contacto Comercial · Maldeojo Agencia</h2>
+        <p>Gestión de pauta, fichas personalizadas y renovación mensual · <strong>shemsumsic@gmail.com</strong> · WhatsApp: <strong>771 163 0548</strong></p>
+      </div>
+      <div class="contacto-acciones">
+        <a class="btn-pieza btn-wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%20Agencia%2C%20solicito%20informaci%C3%B3n%20de%20pauta." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-pieza" href="mailto:shemsumsic@gmail.com?subject=Pauta%20Espacio2%20-%20Maldeojo%20Agencia">Solicitar pauta</a>
+        <a class="btn-sec" href="../../../index.html">Portada principal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este indexador y sus piezas asociadas forman parte de la capa comercial de <strong>Maldeojo Agencia</strong>. Los datos, ofertas y afirmaciones del anunciante son de su exclusiva responsabilidad y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.visor-tab'));
+      var imgEl = document.getElementById('visorImg');
+      var fileEl = document.getElementById('visorFile');
+      var titleEl = document.getElementById('visorTitle');
+      var descEl = document.getElementById('visorDesc');
+      var linkEl = document.getElementById('visorLink');
+      var triggers = document.querySelectorAll('[data-visor-trigger]');
+
+      function activarTab(index) {
+        var tab = tabs[index];
+        if (!tab) return;
+        tabs.forEach(function (t, i) {
+          t.setAttribute('aria-selected', i === index ? 'true' : 'false');
+        });
+        var src = tab.getAttribute('data-src');
+        var title = tab.getAttribute('data-title');
+        imgEl.src = src;
+        imgEl.alt = title;
+        fileEl.textContent = tab.getAttribute('data-file');
+        titleEl.textContent = title;
+        descEl.textContent = tab.getAttribute('data-desc');
+        linkEl.href = tab.getAttribute('data-link');
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () { activarTab(idx); });
+      });
+
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = parseInt(btn.getAttribute('data-visor-trigger'), 10);
+          activarTab(idx);
+          document.getElementById('visor-piezas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
