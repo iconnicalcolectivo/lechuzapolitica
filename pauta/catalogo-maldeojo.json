@@ -29,6 +29,14 @@
       "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
       "html_destino": "pauta/clientes/AAAA-MM-DD-cliente-slug.html",
       "vigencia": "Disponible"
+    },
+    {
+      "id": "maldeojo-folleto-comercial-pymes-maldeojo-ventas",
+      "cliente": "Espacio Comercial Disponible",
+      "titulo": "Campana folleto-comercial-pymes-maldeojo-ventas",
+      "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
+      "html_destino": "pauta/clientes/folleto-comercial-pymes-maldeojo-ventas.html",
+      "vigencia": "Disponible"
     }
   ]
 }
