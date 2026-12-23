@@ -19,10 +19,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Sincronizar catalogo Maldeojo y validar JSON
+      - name: Configurar Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Sincronizar catalogo Maldeojo y validar JSON
         run: |
           python3 - <<'PY'
           import json, pathlib, re
@@ -56,41 +58,69 @@ jobs:
                   else:
                       entry["imagen_portada"] = rel
 
-          por_id = {c.get("id"): c for c in data.get("campanas", []) if c.get("id")}
+          campanas_prev = data.get("campanas", [])
+          por_html = {c.get("html_destino"): c for c in campanas_prev if c.get("html_destino")}
+          por_id = {c.get("id"): c for c in campanas_prev if c.get("id")}
 
+          activos_html = set()
           if clientes_dir.exists():
               for html_file in sorted(clientes_dir.glob("*.html")):
+                  rel_html = html_file.as_posix()
+                  activos_html.add(rel_html)
                   slug = html_file.stem
-                  cid = f"maldeojo-{slug}"
                   imgs = portadas.get(slug, {})
-                  camp = por_id.get(cid, {
-                      "id": cid,
-                      "cliente": "Espacio Comercial Disponible",
-                      "titulo": f"Campana {slug}",
-                      "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
-                      "html_destino": html_file.as_posix(),
-                      "vigencia": "Disponible",
-                  })
-                  camp["html_destino"] = html_file.as_posix()
+
+                  camp = por_html.get(rel_html) or por_id.get(f"maldeojo-{slug}")
+                  if not camp:
+                      camp = {
+                          "id": f"maldeojo-{slug}",
+                          "cliente": "Espacio Comercial Disponible",
+                          "titulo": f"Campana {slug}",
+                          "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
+                          "html_destino": rel_html,
+                          "vigencia": "Disponible",
+                      }
+                  camp["html_destino"] = rel_html
+                  camp["estado"] = "activo"
                   if "imagen_portada" in imgs:
                       camp["imagen_portada"] = imgs["imagen_portada"]
                   if "imagen_ligera" in imgs:
                       camp["imagen_ligera"] = imgs["imagen_ligera"]
-                  por_id[cid] = camp
 
-          existentes_ids = [c.get("id") for c in data.get("campanas", [])]
-          nuevas = [por_id[k] for k in existentes_ids if k in por_id]
-          for k, v in por_id.items():
-              if k not in existentes_ids:
-                  nuevas.append(v)
+                  por_html[rel_html] = camp
+                  if camp.get("id"):
+                      por_id[camp["id"]] = camp
 
-          data["campanas"] = nuevas
+          # Conservar existentes: archivar los que ya no tienen HTML en disco
+          resultado = []
+          vistos_ids = set()
+          for c in campanas_prev:
+              cid = c.get("id")
+              h = c.get("html_destino")
+              if h and h in activos_html:
+                  actualizada = por_html[h]
+              elif cid and cid in por_id and por_id[cid].get("html_destino") in activos_html:
+                  actualizada = por_id[cid]
+              else:
+                  actualizada = dict(c)
+                  actualizada["estado"] = "archivado"
+              resultado.append(actualizada)
+              if actualizada.get("id"):
+                  vistos_ids.add(actualizada["id"])
+
+          for h, camp in por_html.items():
+              cid = camp.get("id")
+              if cid and cid not in vistos_ids:
+                  resultado.append(camp)
+                  vistos_ids.add(cid)
+
+          data["campanas"] = resultado
           cat_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
           op_cat = root / "opinion/catalogo-opinion.json"
           if op_cat.exists():
               json.loads(op_cat.read_text(encoding="utf-8"))
-          print(f"Catalogo Maldeojo sincronizado: {len(nuevas)} campanas.")
+          print(f"Catalogo Maldeojo sincronizado: {len(resultado)} registros.")
           PY
 
       - name: Commit si hubo cambios
