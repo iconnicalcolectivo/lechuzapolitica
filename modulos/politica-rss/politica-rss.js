@@ -10,22 +10,11 @@
     {
       modalidad: "Vitrina por defecto · Maldeojo Agencia",
       cliente: "Maldeojo Agencia",
-      titulo: "Maldeojo Agencia — Alianza Mensual y Diseño Editorial",
-      texto: "Espacio comercial delimitado dentro de El Expediente Sierra Alta, separado de la veeduría y contraloría social del Colectivo Azcapaltin.",
+      titulo: "Maldeojo Agencia — Paquetes de Pauta Ética y Diseño Editorial",
+      texto: "Banners ligeros, publirreportajes verificables y presencia en portada con trazabilidad real para aliados de la Sierra Alta.",
       imagen: "pauta/espacio2/cliente-01/img/color-portada-md.jpg",
       html_destino: "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
-      cta: "Abrir vitrina Maldeojo",
-      vigencia: "Por defecto · Sierra Alta"
-    },
-    {
-      modalidad: "Campaña mensual",
-      cliente: "Maldeojo Agencia — Serie 2",
-      titulo: "Patrocinio Mensual para Instituciones, OSC y Servicios",
-      texto: "Carpeta dedicada por cliente en pauta/espacio2/ con trazabilidad visible y sin injerencia editorial.",
-      imagen: "pauta/espacio2/cliente-01/img/md-portada-maldeojo-serie2.jpg",
-      html_destino: "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
-      cta: "Ver formatos",
-      vigencia: "Disponible"
+      cta: "Abrir vitrina Maldeojo"
     }
   ];
 
@@ -35,8 +24,20 @@
   let piezasEspacio2 = PIEZAS_RESPALDO.slice();
   let etiquetaEspacio2 = "Alianza Comercial Mensual · Maldeojo Agencia";
 
+  function fetchConTimeout(url, ms) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const id = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+    const sep = url.indexOf("?") === -1 ? "?" : "&";
+    return fetch(url + sep + "v=" + Date.now(), {
+      cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    }).finally(function () {
+      if (id) clearTimeout(id);
+    });
+  }
+
   function cargarCatalogoEspacio2() {
-    fetch(CATALOGO_ESPACIO2 + "?v=" + Date.now(), { cache: "no-store" })
+    fetchConTimeout(CATALOGO_ESPACIO2, 4000)
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (data) {
         if (data && typeof data.etiqueta === "string" && data.etiqueta.trim()) {
@@ -66,7 +67,7 @@
       const link = ((it.querySelector("link") && it.querySelector("link").textContent) || "https://colectivoazcapaltin.github.io/expediente-sierra-alta/").trim();
       const pubDate = (it.querySelector("pubDate") && it.querySelector("pubDate").textContent) || "";
       const desc = (it.querySelector("description") && it.querySelector("description").textContent) || "";
-      return { index: i, title: title, link: link, pubDate: pubDate, desc: desc };
+      return { index: i, title: title.trim(), link: link, pubDate: pubDate.trim(), desc: desc.trim() };
     });
 
     currentIdx = 0;
@@ -203,15 +204,17 @@
 
   cargarCatalogoEspacio2();
 
-  fetch(RSS_REMOTO, { cache: "no-store" })
+  fetchConTimeout(RSS_REMOTO, 5000)
     .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
     .then(function (txt) { parseRss(txt, "remoto · expediente-sierra-alta"); })
     .catch(function () {
-      fetch(RSS_LOCAL, { cache: "no-store" })
+      fetchConTimeout(RSS_LOCAL, 5000)
         .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
         .then(function (txt) { parseRss(txt, "respaldo local · rss.xml"); })
         .catch(function () {
-          host.innerHTML = '<h2>El Expediente Sierra Alta</h2><p>Consulta el feed en <a href="rss.xml">rss.xml</a>.</p>';
+          host.innerHTML =
+            '<h2>El Expediente Sierra Alta</h2>' +
+            '<p>No se pudo leer el feed en este momento. Consulta <a href="rss.xml">rss.xml</a> o <a href="https://colectivoazcapaltin.github.io/expediente-sierra-alta/" target="_blank" rel="noopener noreferrer">el portal oficial</a>.</p>';
         });
     });
 
