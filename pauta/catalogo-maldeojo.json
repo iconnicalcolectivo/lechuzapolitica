@@ -10,7 +10,8 @@
       "imagen_portada": "pauta/portadas/green-demo.jpeg",
       "imagen_ligera": "pauta/portadas/green-demo-sm.jpg",
       "html_destino": "pauta/clientes/green-demo.html",
-      "vigencia": "Disponible · 2026-2027"
+      "vigencia": "Disponible · 2026-2027",
+      "estado": "activo"
     },
     {
       "id": "maldeojo-red-demo",
@@ -20,7 +21,8 @@
       "imagen_portada": "pauta/portadas/red-demo.jpeg",
       "imagen_ligera": "pauta/portadas/red-demo-sm.jpg",
       "html_destino": "pauta/clientes/red-demo.html",
-      "vigencia": "Disponible · 2026-2027"
+      "vigencia": "Disponible · 2026-2027",
+      "estado": "activo"
     },
     {
       "id": "maldeojo-folleto-comercial-pymes-maldeojo-ventas",
@@ -30,7 +32,8 @@
       "imagen_portada": "pauta/portadas/folleto-comercial-pymes-maldeojo-ventas.jpg",
       "imagen_ligera": "pauta/portadas/red-demo-sm.jpg",
       "html_destino": "pauta/clientes/folleto-comercial-pymes-maldeojo-ventas.html",
-      "vigencia": "Disponible"
+      "vigencia": "Disponible",
+      "estado": "activo"
     }
   ]
 }

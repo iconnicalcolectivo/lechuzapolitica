@@ -14,17 +14,6 @@
       "html_destino": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
       "cta": "Abrir vitrina mensual",
       "vigencia": "Vitrina base · Sierra Alta"
-    },
-    {
-      "id": "esp2-serie-2",
-      "modalidad": "Campaña mensual",
-      "cliente": "Maldeojo Agencia — Serie 2",
-      "titulo": "Consultoría de identidad y reportes para aliados regionales",
-      "texto": "Formato reservado para campañas mensuales con carpeta dedicada bajo pauta/espacio2/.",
-      "imagen": "pauta/espacio2/cliente-01/img/md-portada-maldeojo-serie2.jpg",
-      "html_destino": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
-      "cta": "Consultar ficha",
-      "vigencia": "Mensual · Disponible"
     }
   ]
 }
