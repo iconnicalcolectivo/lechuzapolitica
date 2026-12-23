@@ -2,12 +2,28 @@
   const host = document.getElementById("modulo-cintillo-maldeojo");
   if (!host) return;
 
-  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED_MOTION =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const INTERVALO_MS = 6000;
   let campanas = [];
   let idx = 0;
   let timer = null;
   let pausado = false;
+
+  function esConexionLenta() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    if (conn.saveData) return true;
+    const tipo = String(conn.effectiveType || "").toLowerCase();
+    return tipo === "slow-2g" || tipo === "2g" || tipo === "3g";
+  }
+
+  function elegirImagen(campana) {
+    if (esConexionLenta() && campana.imagen_ligera) {
+      return campana.imagen_ligera;
+    }
+    return campana.imagen_portada;
+  }
 
   function inyectarEstilos() {
     if (document.getElementById("mdo-fade-styles")) return;
@@ -18,7 +34,7 @@
         position: relative;
         overflow: hidden;
         border-radius: 6px;
-        min-height: 128px;
+        min-height: 132px;
         background: #141210;
         color: #ffffff;
         display: flex;
@@ -33,7 +49,7 @@
         height: 100%;
         object-fit: cover;
         opacity: 1;
-        transition: opacity 0.55s ease;
+        transition: opacity 0.5s ease;
       }
       .mdo-banner.is-fading .mdo-banner__img,
       .mdo-banner.is-fading .mdo-banner__content {
@@ -42,7 +58,7 @@
       .mdo-banner__velo {
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(16,14,12,0.88) 0%, rgba(16,14,12,0.62) 60%, rgba(16,14,12,0.45) 100%);
+        background: linear-gradient(90deg, rgba(16,14,12,0.9) 0%, rgba(16,14,12,0.68) 62%, rgba(16,14,12,0.45) 100%);
       }
       .mdo-banner__content {
         position: relative;
@@ -90,12 +106,14 @@
   function renderCampana(i, conFade) {
     const c = campanas[i];
     if (!c) return;
+    const srcImg = elegirImagen(c);
+    const fallbackImg = c.imagen_portada || c.imagen_ligera || "";
     let link = host.querySelector(".mdo-banner");
 
     if (!link) {
       host.innerHTML =
-        '<a class="mdo-banner" href="' + esc(c.html_destino) + '">' +
-          '<img class="mdo-banner__img" src="' + esc(c.imagen_portada) + '" alt="' + esc(c.cliente || c.titulo) + '" />' +
+        '<a class="mdo-banner" href="' + esc(c.html_destino || "pauta/clientes/green-demo.html") + '">' +
+          '<img class="mdo-banner__img" src="' + esc(srcImg) + '" alt="' + esc(c.cliente || c.titulo) + '" loading="eager" decoding="async" />' +
           '<span class="mdo-banner__velo" aria-hidden="true"></span>' +
           '<div class="mdo-banner__content">' +
             '<span class="mdo-banner__tag">Espacio Patrocinado · Maldeojo Agencia</span>' +
@@ -105,6 +123,14 @@
           '</div>' +
         '</a>';
       link = host.querySelector(".mdo-banner");
+      const imgInit = link.querySelector(".mdo-banner__img");
+      if (imgInit && fallbackImg) {
+        imgInit.addEventListener("error", function () {
+          if (imgInit.dataset.fbApplied) return;
+          imgInit.dataset.fbApplied = "1";
+          imgInit.src = fallbackImg;
+        });
+      }
       link.addEventListener("mouseenter", function () { pausado = true; });
       link.addEventListener("mouseleave", function () { pausado = false; });
       link.addEventListener("focusin", function () { pausado = true; });
@@ -113,12 +139,13 @@
     }
 
     const actualizar = function () {
-      link.href = c.html_destino;
+      link.href = c.html_destino || "pauta/clientes/green-demo.html";
       const img = link.querySelector(".mdo-banner__img");
       const tit = link.querySelector(".mdo-banner__titulo");
       const txt = link.querySelector(".mdo-banner__texto");
       if (img) {
-        img.src = c.imagen_portada;
+        delete img.dataset.fbApplied;
+        img.src = srcImg;
         img.alt = c.cliente || c.titulo;
       }
       if (tit) tit.textContent = c.titulo;
@@ -145,22 +172,29 @@
   }
 
   function esc(s) {
-    return String(s || "").replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""");
+    return String(s || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   inyectarEstilos();
 
   fetch("pauta/catalogo-maldeojo.json", { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(function (data) {
       campanas = Array.isArray(data.campanas) ? data.campanas : [];
-      if (!campanas.length) return;
+      if (!campanas.length) throw new Error("Sin campanas");
       renderCampana(0, false);
       iniciarRotacion();
     })
     .catch(function () {
       host.innerHTML =
         '<span class="etiqueta-pauta">Espacio Patrocinado · Maldeojo Agencia</span>' +
-        '<p class="cintillo-texto">Espacio comercial disponible. Escribe a shemsumsic@gmail.com</p>';
+        '<p class="cintillo-texto">Espacio comercial disponible · <a href="pauta/clientes/green-demo.html">Ver ficha</a></p>';
     });
 })();
