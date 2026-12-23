@@ -1,4 +1,4 @@
-name: Actualizar y validar catalogos
+name: Actualizar y validar catalogos y RSS
 
 on:
   push:
@@ -6,14 +6,17 @@ on:
     paths:
       - "pauta/portadas/**"
       - "pauta/clientes/**"
+      - "pauta/espacio2/**"
       - "opinion/notas/**"
+  schedule:
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  sync-catalogos:
+  sync-catalogos-y-rss:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -24,111 +27,167 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sincronizar catalogo Maldeojo y validar JSON
+      - name: Sincronizar catalogos Maldeojo y Espacio 2
         run: |
           python3 - <<'PY'
           import json, pathlib, re
 
           root = pathlib.Path(".")
-          portadas_dir = root / "pauta/portadas"
-          clientes_dir = root / "pauta/clientes"
-          cat_path = root / "pauta/catalogo-maldeojo.json"
 
-          if cat_path.exists():
-              data = json.loads(cat_path.read_text(encoding="utf-8"))
-          else:
-              data = {
-                  "agencia": "Maldeojo Agencia",
-                  "etiqueta": "Espacio Patrocinado · Maldeojo Agencia",
-                  "campanas": [],
-              }
-
-          portadas = {}
-          if portadas_dir.exists():
-              for p in sorted(portadas_dir.iterdir()):
+          def mapear_imagenes(carpeta):
+              mapa = {}
+              if not carpeta.exists():
+                  return mapa
+              for p in sorted(carpeta.iterdir()):
                   if p.suffix.lower() not in {".jpg", ".jpeg", ".webp", ".png"}:
                       continue
                   stem = p.stem
                   es_ligera = stem.endswith("-sm") or stem.endswith("-lite")
                   base = re.sub(r"-(sm|lite)$", "", stem)
-                  entry = portadas.setdefault(base, {})
+                  entry = mapa.setdefault(base, {})
                   rel = p.as_posix()
                   if es_ligera:
                       entry["imagen_ligera"] = rel
                   else:
                       entry["imagen_portada"] = rel
+              return mapa
 
-          campanas_prev = data.get("campanas", [])
-          por_html = {c.get("html_destino"): c for c in campanas_prev if c.get("html_destino")}
-          por_id = {c.get("id"): c for c in campanas_prev if c.get("id")}
-
+          # 1) Catalogo principal Maldeojo (pauta/catalogo-maldeojo.json)
+          portadas_map = mapear_imagenes(root / "pauta/portadas")
+          clientes_dir = root / "pauta/clientes"
+          cat_mdo = root / "pauta/catalogo-maldeojo.json"
+          data_mdo = json.loads(cat_mdo.read_text(encoding="utf-8")) if cat_mdo.exists() else {
+              "agencia": "Maldeojo Agencia",
+              "etiqueta": "Espacio Patrocinado · Maldeojo Agencia",
+              "campanas": [],
+          }
+          prev_mdo = data_mdo.get("campanas", [])
+          por_html = {c.get("html_destino"): c for c in prev_mdo if c.get("html_destino")}
+          por_id = {c.get("id"): c for c in prev_mdo if c.get("id")}
           activos_html = set()
+
           if clientes_dir.exists():
               for html_file in sorted(clientes_dir.glob("*.html")):
                   rel_html = html_file.as_posix()
                   activos_html.add(rel_html)
                   slug = html_file.stem
-                  imgs = portadas.get(slug, {})
-
-                  camp = por_html.get(rel_html) or por_id.get(f"maldeojo-{slug}")
-                  if not camp:
-                      camp = {
-                          "id": f"maldeojo-{slug}",
-                          "cliente": "Espacio Comercial Disponible",
-                          "titulo": f"Campana {slug}",
-                          "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
-                          "html_destino": rel_html,
-                          "vigencia": "Disponible",
-                      }
+                  imgs = portadas_map.get(slug, {})
+                  camp = por_html.get(rel_html) or por_id.get(f"maldeojo-{slug}") or {
+                      "id": f"maldeojo-{slug}",
+                      "cliente": "Espacio Comercial Disponible",
+                      "titulo": f"Campana {slug}",
+                      "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
+                      "html_destino": rel_html,
+                      "vigencia": "Disponible",
+                  }
                   camp["html_destino"] = rel_html
                   camp["estado"] = "activo"
-                  if "imagen_portada" in imgs:
-                      camp["imagen_portada"] = imgs["imagen_portada"]
-                  if "imagen_ligera" in imgs:
-                      camp["imagen_ligera"] = imgs["imagen_ligera"]
-
+                  camp.update(imgs)
                   por_html[rel_html] = camp
-                  if camp.get("id"):
-                      por_id[camp["id"]] = camp
+                  por_id[camp["id"]] = camp
 
-          # Conservar existentes: archivar los que ya no tienen HTML en disco
-          resultado = []
-          vistos_ids = set()
-          for c in campanas_prev:
-              cid = c.get("id")
+          res_mdo, vistos = [], set()
+          for c in prev_mdo:
               h = c.get("html_destino")
+              cid = c.get("id")
               if h and h in activos_html:
-                  actualizada = por_html[h]
-              elif cid and cid in por_id and por_id[cid].get("html_destino") in activos_html:
-                  actualizada = por_id[cid]
+                  item = por_html[h]
               else:
-                  actualizada = dict(c)
-                  actualizada["estado"] = "archivado"
-              resultado.append(actualizada)
-              if actualizada.get("id"):
-                  vistos_ids.add(actualizada["id"])
-
+                  item = dict(c)
+                  item["estado"] = "archivado"
+              res_mdo.append(item)
+              if cid:
+                  vistos.add(cid)
           for h, camp in por_html.items():
-              cid = camp.get("id")
-              if cid and cid not in vistos_ids:
-                  resultado.append(camp)
-                  vistos_ids.add(cid)
+              if camp.get("id") not in vistos:
+                  res_mdo.append(camp)
+          data_mdo["campanas"] = res_mdo
+          cat_mdo.write_text(json.dumps(data_mdo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-          data["campanas"] = resultado
-          cat_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          # 2) Catalogo Espacio 2 (pauta/espacio2/catalogo-espacio2.json)
+          esp2_dir = root / "pauta/espacio2"
+          cat_esp2 = esp2_dir / "catalogo-espacio2.json"
+          data_esp2 = json.loads(cat_esp2.read_text(encoding="utf-8")) if cat_esp2.exists() else {
+              "espacio": "espacio2",
+              "seccion": "El Expediente Sierra Alta · Politica Regional",
+              "etiqueta": "Alianza Comercial Mensual · Maldeojo Agencia",
+              "fallback_html": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
+              "campanas": [],
+          }
+          prev_esp2 = data_esp2.get("campanas", [])
+          esp2_por_id = {c.get("id"): c for c in prev_esp2 if c.get("id")}
+          nuevas_esp2 = []
 
+          if esp2_dir.exists():
+              for cliente_dir in sorted(esp2_dir.glob("cliente-*")):
+                  if not cliente_dir.is_dir():
+                      continue
+                  slug_cli = cliente_dir.name
+                  imgs_cli = mapear_imagenes(cliente_dir / "img")
+                  indexador = cliente_dir / "md-01-maldeojo-00.html"
+                  html_candidates = sorted(cliente_dir.glob("*.html"))
+                  destino = indexador.as_posix() if indexador.exists() else (
+                      html_candidates[0].as_posix() if html_candidates else data_esp2.get("fallback_html", "")
+                  )
+                  cid = f"esp2-{slug_cli}"
+                  base_camp = esp2_por_id.get(cid, {
+                      "id": cid,
+                      "modalidad": "Campana mensual / Vitrina preferente",
+                      "cliente": f"Maldeojo Agencia · {slug_cli}",
+                      "titulo": f"Vitrina comercial {slug_cli}",
+                      "texto": "Espacio comercial delimitado dentro de El Expediente Sierra Alta.",
+                      "html_destino": destino,
+                      "cta": "Abrir vitrina",
+                      "vigencia": "Mensual · Activo",
+                  })
+                  base_camp["html_destino"] = destino
+                  # Elegir portada principal disponible
+                  img_elegida = (
+                      imgs_cli.get("color-portada-md", {}).get("imagen_portada")
+                      or next((v.get("imagen_portada") for v in imgs_cli.values() if v.get("imagen_portada")), None)
+                      or base_camp.get("imagen")
+                  )
+                  if img_elegida:
+                      base_camp["imagen"] = img_elegida
+                  nuevas_esp2.append(base_camp)
+
+          if nuevas_esp2:
+              data_esp2["campanas"] = nuevas_esp2
+              cat_esp2.write_text(json.dumps(data_esp2, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          # 3) Validar catalogo de opinion si existe
           op_cat = root / "opinion/catalogo-opinion.json"
           if op_cat.exists():
               json.loads(op_cat.read_text(encoding="utf-8"))
-          print(f"Catalogo Maldeojo sincronizado: {len(resultado)} registros.")
           PY
+
+      - name: Sincronizar y validar rss.xml (con respaldo)
+        run: |
+          set -e
+          RSS_URL="https://colectivoazcapaltin.github.io/expediente-sierra-alta/rss.xml"
+          cp rss.xml rss.xml.bak 2>/dev/null || true
+          if curl -fsSL --max-time 15 "$RSS_URL" -o rss.xml.new; then
+            python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("rss.xml.new")
+          PY
+            mv rss.xml.new rss.xml
+            rm -f rss.xml.bak
+            echo "rss.xml actualizado y validado."
+          else
+            echo "Aviso: no se pudo descargar RSS remoto; conservando respaldo."
+            rm -f rss.xml.new
+            if [ -f rss.xml.bak ]; then
+              mv rss.xml.bak rss.xml
+            fi
+          fi
 
       - name: Commit si hubo cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pauta/catalogo-maldeojo.json
+          git add pauta/catalogo-maldeojo.json pauta/espacio2/catalogo-espacio2.json rss.xml 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(pauta): sincronizar catalogo con portadas y clientes"
+            git commit -m "chore(sync): actualizar catalogos maldeojo/espacio2 y rss.xml"
             git push
           fi
