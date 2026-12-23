@@ -1,0 +1,30 @@
+{
+  "espacio": "espacio2",
+  "seccion": "Expediente Sierra Alta · Política Regional",
+  "etiqueta": "Alianza Comercial Mensual · Maldeojo Agencia",
+  "fallback_html": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
+  "campanas": [
+    {
+      "id": "esp2-cliente-01",
+      "modalidad": "Campaña mensual / Vitrina preferente",
+      "cliente": "Maldeojo Agencia — Alianza por defecto",
+      "titulo": "Dirección editorial, piezas de impacto y pauta delimitada",
+      "texto": "Espacio comercial de mayor formato dentro de la sección de política regional, separado del observatorio ciudadano de Colectivo Azcapaltin.",
+      "imagen": "pauta/espacio2/cliente-01/img/color-portada-md.jpg",
+      "html_destino": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
+      "cta": "Abrir vitrina mensual",
+      "vigencia": "Vitrina base · Sierra Alta"
+    },
+    {
+      "id": "esp2-serie-2",
+      "modalidad": "Campaña mensual",
+      "cliente": "Maldeojo Agencia — Serie 2",
+      "titulo": "Consultoría de identidad y reportes para aliados regionales",
+      "texto": "Formato reservado para campañas mensuales con carpeta dedicada bajo pauta/espacio2/.",
+      "imagen": "pauta/espacio2/cliente-01/img/md-portada-maldeojo-serie2.jpg",
+      "html_destino": "pauta/espacio2/cliente-01/md-01-maldeojo-00.html",
+      "cta": "Consultar ficha",
+      "vigencia": "Mensual · Disponible"
+    }
+  ]
+}
