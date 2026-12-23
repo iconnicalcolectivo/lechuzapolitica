@@ -1,0 +1,19 @@
+.pauta-maldeojo-modulo--espacio2 {
+  border-top: 3px solid #f4c95d;
+  border-left-width: 1px;
+  background: linear-gradient(180deg, #1e1914 0%, #14110e 100%);
+}
+
+.pauta-espacio2__media {
+  margin: 0.45rem 0 0.75rem;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(244, 201, 93, 0.35);
+}
+
+.pauta-espacio2__media img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+}
