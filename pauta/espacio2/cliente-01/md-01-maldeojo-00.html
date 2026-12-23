@@ -1,1 +1,600 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cliente 01 — Indexador y Ficha Técnica · Maldeojo Agencia</title>
+  <meta name="description" content="Indexador de piezas, ficha técnica personalizada y contacto comercial para Cliente 01 bajo el cortafuegos de Maldeojo Agencia en Lechuza Política." />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #1b1815;
+      --muted: #554c43;
+      --dark: #141210;
+      --gold: #f4c95d;
+      --gold-deep: #b88b1e;
+      --border: #d7cfc2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .maldeojo-topbar {
+      background: var(--dark);
+      color: #f6f4ef;
+      border-bottom: 2px solid var(--gold);
+      padding: 0.48rem 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+    .maldeojo-topbar__brand { display: flex; align-items: center; gap: 0.6rem; }
+    .maldeojo-topbar img { height: 24px; width: auto; display: block; }
+    .maldeojo-topbar a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(244, 201, 93, 0.48);
+      padding: 0.22rem 0.55rem;
+      border-radius: 3px;
+    }
+    main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 1.15rem 0.95rem 2.2rem; }
+    .ficha-hero {
+      background: linear-gradient(135deg, #1b1815 0%, #2c241d 100%);
+      color: #f6f4ef;
+      border: 1px solid #4a3f35;
+      border-top: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.25rem 1.3rem;
+      margin-bottom: 1.15rem;
+    }
+    .ficha-hero__kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 0.35rem;
+    }
+    .ficha-hero h1 { margin: 0 0 0.45rem; font-size: clamp(1.4rem, 3.3vw, 2.05rem); line-height: 1.18; color: #ffffff; }
+    .ficha-hero p { margin: 0; color: #e4ddd2; max-width: 72ch; }
+    .grid-ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-bottom: 1.35rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.1rem; }
+    .panel h2 { margin: 0 0 0.65rem; font-size: 1.05rem; color: var(--dark); border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    .kv-list { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+    .kv-list li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0; border-bottom: 1px dashed #e5dfd5; }
+    .kv-list li:last-child { border-bottom: 0; }
+    .kv-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .seccion-titulo { margin: 1.25rem 0 0.65rem; font-size: 1.2rem; color: var(--dark); }
+    .galeria-portadas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.35rem; }
+    .pieza-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    .pieza-card__media { aspect-ratio: 16 / 9; background: #141210; overflow: hidden; }
+    .pieza-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pieza-card__body { padding: 0.85rem 0.95rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55rem; }
+    .pieza-card__archivo { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; color: var(--muted); word-break: break-all; }
+    .pieza-card h3 { margin: 0.15rem 0 0.25rem; font-size: 1rem; color: var(--dark); }
+    .pieza-card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .btn-pieza {
+      display: inline-block; align-self: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem; font-weight: 700; text-decoration: none;
+      color: var(--dark); background: var(--gold); padding: 0.35rem 0.65rem; border-radius: 4px;
+    }
+    .contacto-box {
+      background: #efe9de; border: 1px solid #cfc4b2; border-left: 4px solid var(--gold-deep);
+      border-radius: 6px; padding: 1rem 1.15rem; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 0.8rem;
+    }
+    .contacto-box h2 { margin: 0 0 0.2rem; font-size: 1.05rem; color: var(--dark); }
+    .contacto-box p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .contacto-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-sec {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem; text-decoration: none; color: var(--dark);
+      background: #ffffff; border: 1px solid #9d8f7d; padding: 0.42rem 0.72rem; border-radius: 4px;
+    }
+    .maldeojo-disclaimer {
+      background: #231f1b; color: #d6cfc3; border-top: 2px solid #4d4339;
+      padding: 0.78rem 0.95rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem; line-height: 1.45; text-align: center;
+    }
+    .maldeojo-disclaimer strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <div class="maldeojo-topbar__brand">
+      <img src="../../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia" />
+      <span>Indexador Comercial · Espacio 2 · Sierra Alta</span>
+    </div>
+    <a href="../../../index.html#modulo-politica-rss">← Volver a Expediente Sierra Alta</a>
+  </header>
 
+  <main>
+    <section class="ficha-hero" aria-label="Encabezado del indexador">
+      <p class="ficha-hero__kicker">Terminación 00 · Expediente Comercial del Cliente</p>
+      <h1>Cliente 01 — Indexador y Ficha Técnica</h1>
+      <p>Página maestra de consulta para piezas, portadas de prueba y entregas vinculadas bajo la vitrina de <strong>Maldeojo Agencia</strong> en la sección de política regional de <em>Lechuza Política</em>.</p>
+    </section>
+
+    <div class="grid-ficha">
+      <section class="panel" aria-label="Ficha técnica del cliente">
+        <h2>Ficha Técnica del Cliente</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">Clave</span><span>cliente-01 [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Razón / Marca</span><span>Alianza Mensual Maldeojo [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Cobertura</span><span>Sierra Alta</span></li>
+          <li><span class="kv-label">Modalidad</span><span>Campaña mensual / Vitrina preferente</span></li>
+          <li><span class="kv-label">Carpeta</span><span>pauta/espacio2/cliente-01/</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-label="Entregas vinculadas">
+        <h2>Índice de Entregas HTML</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">00 · Indexador</span><a href="md-01-maldeojo-00.html">md-01-maldeojo-00.html</a></li>
+          <li><span class="kv-label">01 · Entrega</span><a href="md-01-maldeojo-01.html">md-01-maldeojo-01.html</a></li>
+          <li><span class="kv-label">Catálogo</span><a href="../catalogo-espacio2.json">catalogo-espacio2.json</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <h2 class="seccion-titulo">Prueba de Visualización · Portadas del Cliente</h2>
+    <div class="galeria-portadas">
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/color-portada-md.jpg" alt="Portada color-portada-md.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/color-portada-md.jpg</div>
+            <h3>Portada Cromática Base</h3>
+            <p>Referencia principal para vitrina mensual y vista previa en el módulo de política.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/md-portada-maldeojo-serie2.jpg" alt="Portada md-portada-maldeojo-serie2.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-serie2.jpg</div>
+            <h3>Serie 2 · Campaña Mensual</h3>
+            <p>Variante visual para rotación secundaria dentro de Espacio 2.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/md-portada-maldeojo-paq6.jpg" alt="Portada md-portada-maldeojo-paq6.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-paq6.jpg</div>
+            <h3>Paquete 6 · Formato Especial</h3>
+            <p>Prueba de encuadre panorámico para piezas patrocinadas de mayor alcance.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media"><img src="img/md-banner-vertical-maldeojo-01.jpg" alt="Banner vertical md-banner-vertical-maldeojo-01.jpg" loading="lazy" decoding="async" /></div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-banner-vertical-maldeojo-01.jpg</div>
+            <h3>Banner Vertical · Móvil / Lateral</h3>
+            <p>Prueba de composición vertical para fichas y piezas complementarias.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="contacto-box" aria-label="Ficha técnica de contacto">
+      <div>
+        <h2>Ficha Técnica de Contacto · Maldeojo Agencia</h2>
+        <p>Gestión de pauta, fichas personalizadas y renovación mensual · <strong>shemsumsic@gmail.com</strong> · Teléfono/WhatsApp: <code>[POR VERIFICAR]</code></p>
+      </div>
+      <div class="contacto-acciones">
+        <a class="btn-pieza" href="mailto:shemsumsic@gmail.com?subject=Pauta%20Espacio2%20-%20Cliente%2001">Solicitar pauta</a>
+        <a class="btn-sec" href="../../../index.html">Portada principal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este indexador y sus piezas asociadas forman parte de la capa comercial de <strong>Maldeojo Agencia</strong>. Los datos, ofertas y afirmaciones del anunciante son de su exclusiva responsabilidad y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+</body>
+</html>
+Gemini es una IA y puede cometer errores.
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cliente 01 — Indexador y Ficha Técnica · Maldeojo Agencia</title>
+  <meta name="description" content="Indexador de piezas, ficha técnica personalizada y contacto comercial para Cliente 01 bajo el cortafuegos de Maldeojo Agencia en Lechuza Política." />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #1b1815;
+      --muted: #554c43;
+      --dark: #141210;
+      --gold: #f4c95d;
+      --gold-deep: #b88b1e;
+      --border: #d7cfc2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra delgada superior Maldeojo */
+    .maldeojo-topbar {
+      background: var(--dark);
+      color: #f6f4ef;
+      border-bottom: 2px solid var(--gold);
+      padding: 0.48rem 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+    }
+    .maldeojo-topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .maldeojo-topbar img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .maldeojo-topbar a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(244, 201, 93, 0.48);
+      padding: 0.22rem 0.55rem;
+      border-radius: 3px;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.15rem 0.95rem 2.2rem;
+    }
+
+    .ficha-hero {
+      background: linear-gradient(135deg, #1b1815 0%, #2c241d 100%);
+      color: #f6f4ef;
+      border: 1px solid #4a3f35;
+      border-top: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.25rem 1.3rem;
+      margin-bottom: 1.15rem;
+    }
+    .ficha-hero__kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin: 0 0 0.35rem;
+    }
+    .ficha-hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.4rem, 3.3vw, 2.05rem);
+      line-height: 1.18;
+      color: #ffffff;
+    }
+    .ficha-hero p {
+      margin: 0;
+      color: #e4ddd2;
+      max-width: 72ch;
+    }
+
+    .grid-ficha {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .panel h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      color: var(--dark);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+    }
+    .kv-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+    .kv-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed #e5dfd5;
+    }
+    .kv-list li:last-child { border-bottom: 0; }
+    .kv-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .seccion-titulo {
+      margin: 1.25rem 0 0.65rem;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+    .galeria-portadas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .pieza-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pieza-card__media {
+      aspect-ratio: 16 / 9;
+      background: #141210;
+      overflow: hidden;
+    }
+    .pieza-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pieza-card__body {
+      padding: 0.85rem 0.95rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .pieza-card__archivo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .pieza-card h3 {
+      margin: 0.15rem 0 0.25rem;
+      font-size: 1rem;
+      color: var(--dark);
+    }
+    .pieza-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .btn-pieza {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--dark);
+      background: var(--gold);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+    }
+
+    .contacto-box {
+      background: #efe9de;
+      border: 1px solid #cfc4b2;
+      border-left: 4px solid var(--gold-deep);
+      border-radius: 6px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+    .contacto-box h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.05rem;
+      color: var(--dark);
+    }
+    .contacto-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .contacto-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn-sec {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      text-decoration: none;
+      color: var(--dark);
+      background: #ffffff;
+      border: 1px solid #9d8f7d;
+      padding: 0.42rem 0.72rem;
+      border-radius: 4px;
+    }
+
+    /* Barra inferior disclaimer */
+    .maldeojo-disclaimer {
+      background: #231f1b;
+      color: #d6cfc3;
+      border-top: 2px solid #4d4339;
+      padding: 0.78rem 0.95rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+    .maldeojo-disclaimer strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <div class="maldeojo-topbar__brand">
+      <img src="../../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia" />
+      <span>Indexador Comercial · Espacio 2 · Sierra Alta</span>
+    </div>
+    <a href="../../../index.html#modulo-politica-rss">← Volver a Expediente Sierra Alta</a>
+  </header>
+
+  <main>
+    <section class="ficha-hero" aria-label="Encabezado del indexador">
+      <p class="ficha-hero__kicker">Terminación 00 · Expediente Comercial del Cliente</p>
+      <h1>Cliente 01 — Indexador y Ficha Técnica</h1>
+      <p>Página maestra de consulta para piezas, portadas de prueba y entregas vinculadas bajo la vitrina de <strong>Maldeojo Agencia</strong> en la sección de política regional de <em>Lechuza Política</em>.</p>
+    </section>
+
+    <div class="grid-ficha">
+      <section class="panel" aria-label="Ficha técnica del cliente">
+        <h2>Ficha Técnica del Cliente</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">Clave</span><span>cliente-01 [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Razón / Marca</span><span>Alianza Mensual Maldeojo [POR VERIFICAR]</span></li>
+          <li><span class="kv-label">Cobertura</span><span>Sierra Alta</span></li>
+          <li><span class="kv-label">Modalidad</span><span>Campaña mensual / Vitrina preferente</span></li>
+          <li><span class="kv-label">Carpeta</span><span>pauta/espacio2/cliente-01/</span></li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-label="Entregas vinculadas">
+        <h2>Índice de Entregas HTML</h2>
+        <ul class="kv-list">
+          <li><span class="kv-label">00 · Indexador</span><a href="md-01-maldeojo-00.html">md-01-maldeojo-00.html</a></li>
+          <li><span class="kv-label">01 · Entrega</span><a href="md-01-maldeojo-01.html">md-01-maldeojo-01.html</a></li>
+          <li><span class="kv-label">Catálogo</span><a href="../catalogo-espacio2.json">catalogo-espacio2.json</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <h2 class="seccion-titulo">Prueba de Visualización · Portadas del Cliente</h2>
+    <div class="galeria-portadas">
+      <article class="pieza-card">
+        <div class="pieza-card__media">
+          <img src="img/color-portada-md.jpg" alt="Portada color-portada-md.jpg" loading="lazy" decoding="async" />
+        </div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/color-portada-md.jpg</div>
+            <h3>Portada Cromática Base</h3>
+            <p>Referencia principal para vitrina mensual y vista previa en el módulo de política.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media">
+          <img src="img/md-portada-maldeojo-serie2.jpg" alt="Portada md-portada-maldeojo-serie2.jpg" loading="lazy" decoding="async" />
+        </div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-serie2.jpg</div>
+            <h3>Serie 2 · Campaña Mensual</h3>
+            <p>Variante visual para rotación secundaria dentro de Espacio 2.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media">
+          <img src="img/md-portada-maldeojo-paq6.jpg" alt="Portada md-portada-maldeojo-paq6.jpg" loading="lazy" decoding="async" />
+        </div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-portada-maldeojo-paq6.jpg</div>
+            <h3>Paquete 6 · Formato Especial</h3>
+            <p>Prueba de encuadre panorámico para piezas patrocinadas de mayor alcance.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+
+      <article class="pieza-card">
+        <div class="pieza-card__media">
+          <img src="img/md-banner-vertical-maldeojo-01.jpg" alt="Banner vertical md-banner-vertical-maldeojo-01.jpg" loading="lazy" decoding="async" />
+        </div>
+        <div class="pieza-card__body">
+          <div>
+            <div class="pieza-card__archivo">img/md-banner-vertical-maldeojo-01.jpg</div>
+            <h3>Banner Vertical · Móvil / Lateral</h3>
+            <p>Prueba de composición vertical para fichas y piezas complementarias.</p>
+          </div>
+          <a class="btn-pieza" href="md-01-maldeojo-01.html">Abrir entrega 01 →</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="contacto-box" aria-label="Ficha técnica de contacto">
+      <div>
+        <h2>Ficha Técnica de Contacto · Maldeojo Agencia</h2>
+        <p>Gestión de pauta, fichas personalizadas y renovación mensual · <strong>shemsumsic@gmail.com</strong> · Teléfono/WhatsApp: <code>[POR VERIFICAR]</code></p>
+      </div>
+      <div class="contacto-acciones">
+        <a class="btn-pieza" href="mailto:shemsumsic@gmail.com?subject=Pauta%20Espacio2%20-%20Cliente%2001">Solicitar pauta</a>
+        <a class="btn-sec" href="../../../index.html">Portada principal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este indexador y sus piezas asociadas forman parte de la capa comercial de <strong>Maldeojo Agencia</strong>. Los datos, ofertas y afirmaciones del anunciante son de su exclusiva responsabilidad y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+</body>
+</html>
