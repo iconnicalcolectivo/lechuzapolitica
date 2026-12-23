@@ -23,18 +23,12 @@
       "vigencia": "Disponible · 2026-2027"
     },
     {
-      "id": "maldeojo-AAAA-MM-DD-cliente-slug",
-      "cliente": "Espacio Comercial Disponible",
-      "titulo": "Campana AAAA-MM-DD-cliente-slug",
-      "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
-      "html_destino": "pauta/clientes/AAAA-MM-DD-cliente-slug.html",
-      "vigencia": "Disponible"
-    },
-    {
       "id": "maldeojo-folleto-comercial-pymes-maldeojo-ventas",
       "cliente": "Espacio Comercial Disponible",
-      "titulo": "Campana folleto-comercial-pymes-maldeojo-ventas",
+      "titulo": "Mi PyMEs Maldeojo StarterPack's",
       "texto": "Espacio patrocinado gestionado por Maldeojo Agencia.",
+      "imagen_portada": "pauta/portadas/folleto-comercial-pymes-maldeojo-ventas.jpg",
+      "imagen_ligera": "pauta/portadas/red-demo-sm.jpg",
       "html_destino": "pauta/clientes/folleto-comercial-pymes-maldeojo-ventas.html",
       "vigencia": "Disponible"
     }
