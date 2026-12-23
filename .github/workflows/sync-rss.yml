@@ -18,7 +18,11 @@ jobs:
       - name: Descargar RSS oficial de Expediente Sierra Alta
         run: |
           curl -fsSL "https://colectivoazcapaltin.github.io/expediente-sierra-alta/rss.xml" -o rss.xml
-          xmllint --noout rss.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          ET.parse("rss.xml")
+          print("RSS XML valido.")
+          PY
 
       - name: Commit y push si hubo cambios
         run: |
