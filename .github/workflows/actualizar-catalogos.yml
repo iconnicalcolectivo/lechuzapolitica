@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: |
+        run: |
           python3 - <<'PY'
           import json, pathlib, re
 
@@ -41,7 +41,6 @@ jobs:
                   "campanas": [],
               }
 
-          # Mapear portadas por slug base (ej. green-demo)
           portadas = {}
           if portadas_dir.exists():
               for p in sorted(portadas_dir.iterdir()):
@@ -79,7 +78,6 @@ jobs:
                       camp["imagen_ligera"] = imgs["imagen_ligera"]
                   por_id[cid] = camp
 
-          # Mantener orden existente y anexar nuevos al final
           existentes_ids = [c.get("id") for c in data.get("campanas", [])]
           nuevas = [por_id[k] for k in existentes_ids if k in por_id]
           for k, v in por_id.items():
@@ -89,7 +87,6 @@ jobs:
           data["campanas"] = nuevas
           cat_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-          # Validar opinion/catalogo-opinion.json si existe
           op_cat = root / "opinion/catalogo-opinion.json"
           if op_cat.exists():
               json.loads(op_cat.read_text(encoding="utf-8"))
