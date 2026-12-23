@@ -18,88 +18,38 @@
     return tipo === "slow-2g" || tipo === "2g" || tipo === "3g";
   }
 
-  function elegirImagen(campana) {
-    if (esConexionLenta() && campana.imagen_ligera) {
-      return campana.imagen_ligera;
-    }
-    return campana.imagen_portada;
+  function elegirImagen(c) {
+    return esConexionLenta() && c.imagen_ligera ? c.imagen_ligera : c.imagen_portada;
+  }
+
+  function mostrarFallback() {
+    host.innerHTML =
+      '<span class="etiqueta-pauta">Espacio Patrocinado · Maldeojo Agencia</span>' +
+      '<p class="cintillo-texto">Espacio comercial disponible · <a href="pauta/clientes/green-demo.html">Ver ficha</a></p>';
+  }
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """);
   }
 
   function inyectarEstilos() {
     if (document.getElementById("mdo-fade-styles")) return;
     const style = document.createElement("style");
     style.id = "mdo-fade-styles";
-    style.textContent = `
-      .mdo-banner {
-        position: relative;
-        overflow: hidden;
-        border-radius: 6px;
-        min-height: 132px;
-        background: #141210;
-        color: #ffffff;
-        display: flex;
-        align-items: flex-end;
-        text-decoration: none;
-        border: 1px solid #4a3f35;
-      }
-      .mdo-banner__img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 1;
-        transition: opacity 0.5s ease;
-      }
-      .mdo-banner.is-fading .mdo-banner__img,
-      .mdo-banner.is-fading .mdo-banner__content {
-        opacity: 0;
-      }
-      .mdo-banner__velo {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, rgba(16,14,12,0.9) 0%, rgba(16,14,12,0.68) 62%, rgba(16,14,12,0.45) 100%);
-      }
-      .mdo-banner__content {
-        position: relative;
-        z-index: 2;
-        padding: 0.9rem 1rem;
-        width: 100%;
-        opacity: 1;
-        transition: opacity 0.45s ease;
-      }
-      .mdo-banner__tag {
-        display: inline-block;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.68rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: #f4c95d;
-        margin-bottom: 0.25rem;
-      }
-      .mdo-banner__titulo {
-        margin: 0 0 0.2rem;
-        font-size: 1.05rem;
-        line-height: 1.25;
-        color: #ffffff;
-      }
-      .mdo-banner__texto {
-        margin: 0;
-        font-size: 0.85rem;
-        color: #ebe6dc;
-      }
-      .mdo-banner__cta {
-        display: inline-block;
-        margin-top: 0.45rem;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #141210;
-        background: #f4c95d;
-        padding: 0.22rem 0.55rem;
-        border-radius: 3px;
-      }
-    `;
+    style.textContent =
+      ".mdo-banner{position:relative;overflow:hidden;border-radius:6px;min-height:132px;background:#141210;color:#fff;display:flex;align-items:flex-end;text-decoration:none;border:1px solid #4a3f35}" +
+      ".mdo-banner__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease}" +
+      ".mdo-banner.is-fading .mdo-banner__img,.mdo-banner.is-fading .mdo-banner__content{opacity:0}" +
+      ".mdo-banner__velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,14,12,.9) 0%,rgba(16,14,12,.68) 62%,rgba(16,14,12,.45) 100%)}" +
+      ".mdo-banner__content{position:relative;z-index:2;padding:.9rem 1rem;width:100%;transition:opacity .45s ease}" +
+      ".mdo-banner__tag{display:inline-block;font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#f4c95d;margin-bottom:.25rem}" +
+      ".mdo-banner__titulo{margin:0 0 .2rem;font-size:1.05rem;line-height:1.25;color:#fff}" +
+      ".mdo-banner__texto{margin:0;font-size:.85rem;color:#ebe6dc}" +
+      ".mdo-banner__cta{display:inline-block;margin-top:.45rem;font-family:ui-monospace,monospace;font-size:.72rem;font-weight:700;color:#141210;background:#f4c95d;padding:.22rem .55rem;border-radius:3px}";
     document.head.appendChild(style);
   }
 
@@ -113,7 +63,7 @@
     if (!link) {
       host.innerHTML =
         '<a class="mdo-banner" href="' + esc(c.html_destino || "pauta/clientes/green-demo.html") + '">' +
-          '<img class="mdo-banner__img" src="' + esc(srcImg) + '" alt="' + esc(c.cliente || c.titulo) + '" loading="eager" decoding="async" />' +
+          '<img class="mdo-banner__img" src="' + esc(srcImg) + '" alt="' + esc(c.cliente || c.titulo) + '" decoding="async" />' +
           '<span class="mdo-banner__velo" aria-hidden="true"></span>' +
           '<div class="mdo-banner__content">' +
             '<span class="mdo-banner__tag">Espacio Patrocinado · Maldeojo Agencia</span>' +
@@ -123,12 +73,12 @@
           '</div>' +
         '</a>';
       link = host.querySelector(".mdo-banner");
-      const imgInit = link.querySelector(".mdo-banner__img");
-      if (imgInit && fallbackImg) {
-        imgInit.addEventListener("error", function () {
-          if (imgInit.dataset.fbApplied) return;
-          imgInit.dataset.fbApplied = "1";
-          imgInit.src = fallbackImg;
+      const img = link.querySelector(".mdo-banner__img");
+      if (img && fallbackImg) {
+        img.addEventListener("error", function () {
+          if (img.dataset.fb) return;
+          img.dataset.fb = "1";
+          img.src = fallbackImg;
         });
       }
       link.addEventListener("mouseenter", function () { pausado = true; });
@@ -144,7 +94,7 @@
       const tit = link.querySelector(".mdo-banner__titulo");
       const txt = link.querySelector(".mdo-banner__texto");
       if (img) {
-        delete img.dataset.fbApplied;
+        delete img.dataset.fb;
         img.src = srcImg;
         img.alt = c.cliente || c.titulo;
       }
@@ -161,28 +111,14 @@
     }
   }
 
-  function iniciarRotacion() {
-    if (campanas.length <= 1 || REDUCED_MOTION) return;
-    clearInterval(timer);
-    timer = setInterval(function () {
-      if (pausado) return;
-      idx = (idx + 1) % campanas.length;
-      renderCampana(idx, true);
-    }, INTERVALO_MS);
-  }
-
-  function esc(s) {
-    return String(s || "")
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """);
-  }
-
   inyectarEstilos();
 
-  fetch("pauta/catalogo-maldeojo.json", { cache: "no-store" })
+  const controller = new AbortController();
+  const timeoutId = setTimeout(function () { controller.abort(); }, 4000);
+
+  fetch("pauta/catalogo-maldeojo.json", { cache: "no-store", signal: controller.signal })
     .then(function (r) {
+      clearTimeout(timeoutId);
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     })
@@ -190,11 +126,17 @@
       campanas = Array.isArray(data.campanas) ? data.campanas : [];
       if (!campanas.length) throw new Error("Sin campanas");
       renderCampana(0, false);
-      iniciarRotacion();
+      if (campanas.length > 1 && !REDUCED_MOTION) {
+        clearInterval(timer);
+        timer = setInterval(function () {
+          if (pausado) return;
+          idx = (idx + 1) % campanas.length;
+          renderCampana(idx, true);
+        }, INTERVALO_MS);
+      }
     })
     .catch(function () {
-      host.innerHTML =
-        '<span class="etiqueta-pauta">Espacio Patrocinado · Maldeojo Agencia</span>' +
-        '<p class="cintillo-texto">Espacio comercial disponible · <a href="pauta/clientes/green-demo.html">Ver ficha</a></p>';
+      clearTimeout(timeoutId);
+      mostrarFallback();
     });
 })();
