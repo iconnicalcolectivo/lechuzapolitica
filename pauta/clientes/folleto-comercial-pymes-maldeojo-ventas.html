@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MaldeOjo Ventas · Paquetes Digitales PyMEs Sierra Alta de Hidalgo</title>
+  <style>
+    :root {
+      --bg-page: #f7f4ee;
+      --bg-card: #ffffff;
+      --ink-main: #1b1815;
+      --ink-muted: #575049;
+      --topbar-bg: #141210;
+      --gold: #f4c95d;
+      --accent-red: #8c2d19;
+      --accent-green: #0f766e;
+      --border: #dfd7cb;
+      --disclaimer-bg: #231f1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .maldeojo-topbar {
+      background: var(--topbar-bg);
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .maldeojo-topbar__inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .maldeojo-topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .maldeojo-topbar__brand img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .maldeojo-topbar__back {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid rgba(244, 201, 93, 0.45);
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(20, 18, 16, 0.06);
+    }
+
+    .hero__media {
+      position: relative;
+      background: var(--topbar-bg);
+    }
+
+    .hero__media img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-sponsored {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero__body {
+      padding: 22px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.2vw, 2.25rem);
+      line-height: 1.18;
+      color: var(--ink-main);
+    }
+
+    .lead {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      background: #efe9de;
+      color: var(--ink-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--ink-main);
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent-green);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pkg-card--featured {
+      border-top-color: var(--accent-red);
+      box-shadow: 0 10px 26px rgba(140, 45, 25, 0.1);
+    }
+
+    .pkg-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pkg-card__tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      letter-spacing: 0.04em;
+    }
+
+    .pkg-card__logo {
+      height: 18px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    .pkg-card__price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .pkg-card__price span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pkg-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.92rem;
+    }
+
+    .pkg-card li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      background: var(--topbar-bg);
+      color: #ffffff;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .th-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .th-brand img {
+      height: 16px;
+      width: auto;
+      display: inline-block;
+    }
+
+    tbody th, tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #faf7f2;
+    }
+
+    .check {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .step-card__num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-red);
+      text-transform: uppercase;
+    }
+
+    .cta-box {
+      margin-top: 28px;
+      background: var(--topbar-bg);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 24px 20px;
+      border: 1px solid rgba(244, 201, 93, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cta-box__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #e6dfd5;
+    }
+
+    .cta-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--topbar-bg);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 8px;
+    }
+
+    .maldeojo-disclaimer {
+      background: var(--disclaimer-bg);
+      color: #e2dbd2;
+      padding: 18px 16px;
+      font-size: 0.84rem;
+      border-top: 3px solid var(--accent-red);
+    }
+
+    .maldeojo-disclaimer__inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar">
+    <div class="maldeojo-topbar__inner">
+      <a class="maldeojo-topbar__brand" href="folleto-comercial-pymes-maldeojo-ventas.html">
+        <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Logo de Maldeojo Agencia">
+        <span>Maldeojo Ventas</span>
+      </a>
+      <a class="maldeojo-topbar__back" href="../../index.html">← Volver a Lechuza Política</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="hero">
+      <div class="hero__media">
+        <img src="../portadas/portada-sm-red-folleto.jpg" alt="Portada comercial roja de MaldeOjo Ventas para PyMEs de la Sierra Alta de Hidalgo">
+      </div>
+      <div class="hero__body">
+        <span class="badge-sponsored">Espacio Patrocinado · Maldeojo Agencia</span>
+        <h1>Haz que tu negocio se vea y venda más</h1>
+        <p class="lead">Paquetes digitales claros, sin letras chiquitas y pensados para comercios y servicios de nuestra región.</p>
+        <p>Sabemos que atender un negocio local toma todo el día. Por eso en MaldeOjo te ayudamos a ordenar tus redes sociales, profesionalizar tu WhatsApp Business y llegar a más clientes con mensajes sencillos que sí funcionan en celular[cite: 1].</p>
+        <div class="region-pills" aria-label="Cobertura regional">
+          <span class="pill">Sierra Alta de Hidalgo</span>
+          <span class="pill">Ixtlahuaco</span>
+          <span class="pill">Lolotla</span>
+          <span class="pill">Xochicoatlán</span>
+          <span class="pill">Alrededores</span>
+        </div>
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="titulo-paquetes">
+      <div class="section__header">
+        <h2 id="titulo-paquetes">Nuestros 3 Paquetes Mensuales</h2>
+      </div>
+
+      <div class="packages-grid">
+        <div class="pkg-card">
+          <div class="pkg-card__top">
+            <span class="pkg-card__tag">01 · Inicio</span>
+            <img class="pkg-card__logo" src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="MaldeOjo">
+          </div>
+          <h3>Amuleto Digital</h3>
+          <div class="pkg-card__price">$1,500 <span>/ mes</span></div>
+          <p><strong>Ideal para:</strong> Tiendas, fondas, cafeterías, consultorios, talleres y servicios que quieren empezar con buena imagen[cite: 1].</p>
+          <ul>
+            <li>Configuración y orden de Facebook e Instagram[cite: 1].</li>
+            <li>WhatsApp Business listo para vender: catálogo base, horario, bienvenida y respuestas rápidas[cite: 1].</li>
+            <li>4 diseños mensuales ligeros + 1 mención semanal en directorio local[cite: 1].</li>
+          </ul>
+        </div>
+
+        <div class="pkg-card pkg-card--featured">
+          <div class="pkg-card__top">
+            <span class="pkg-card__tag">02 · Más Elegido</span>
+            <img class="pkg-card__logo" src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="MaldeOjo">
+          </div>
+          <h3>Impulso Serrano</h3>
+          <div class="pkg-card__price">$2,800 <span>/ mes</span></div>
+          <p><strong>Ideal para:</strong> Negocios en crecimiento que buscan atraer clientes nuevos todos los meses directo a su WhatsApp[cite: 1].</p>
+          <ul>
+            <li>Todo lo del paquete Amuleto Digital[cite: 1].</li>
+            <li>8 diseños + 2 videos cortos (Reels / TikTok) mensuales[cite: 1].</li>
+            <li>1 campaña mensual en Meta Ads (presupuesto de anuncios directo a Meta)[cite: 1].</li>
+            <li>Reporte sencillo con clics, conversaciones y resultados[cite: 1].</li>
+          </ul>
+        </div>
+
+        <div class="pkg-card">
+          <div class="pkg-card__top">
+            <span class="pkg-card__tag">03 · Total</span>
+            <img class="pkg-card__logo" src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="MaldeOjo">
+          </div>
+          <h3>Élite Comercial</h3>
+          <div class="pkg-card__price">$4,500 <span>/ mes</span></div>
+          <p><strong>Ideal para:</strong> Distribuidoras, ferreterías, hoteles/cabañas, clínicas y negocios que buscan liderar la zona[cite: 1].</p>
+          <ul>
+            <li>12 diseños + 4 videos cortos mensuales enfocados en confianza y cierre[cite: 1].</li>
+            <li>2 campañas activas en Meta Ads (clientes nuevos + remarketing)[cite: 1].</li>
+            <li>Catálogo digital ligero con pedidos por WhatsApp + etiqueta <em>Aliado de Edición</em>[cite: 1].</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titulo-comparativa">
+      <div class="section__header">
+        <h2 id="titulo-comparativa">Comparativa rápida de paquetes</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">
+                <span class="th-brand">
+                  <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia">
+                  <span>Beneficio</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-brand">
+                  <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia">
+                  <span>01 · Amuleto ($1,500)</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-brand">
+                  <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia">
+                  <span>02 · Impulso ($2,800)</span>
+                </span>
+              </th>
+              <th scope="col">
+                <span class="th-brand">
+                  <img src="../../assets/img/logos-maldeojo/wt-full-maldeojo.png" alt="Maldeojo Agencia">
+                  <span>03 · Élite ($4,500)</span>
+                </span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">WhatsApp Business y redes optimizadas</th>
+              <td class="check">Sí</td>
+              <td class="check">Sí</td>
+              <td class="check">Sí</td>
+            </tr>
+            <tr>
+              <th scope="row">Diseños gráficos mensuales</th>
+              <td>4 piezas</td>
+              <td>8 piezas</td>
+              <td>12 piezas</td>
+            </tr>
+            <tr>
+              <th scope="row">Videos cortos (Reels / TikTok)</th>
+              <td>—</td>
+              <td>2 videos</td>
+              <td>4 videos</td>
+            </tr>
+            <tr>
+              <th scope="row">Campañas en Meta Ads (gestión)</th>
+              <td>—</td>
+              <td>1 campaña</td>
+              <td>2 campañas</td>
+            </tr>
+            <tr>
+              <th scope="row">Catálogo / micrositio ligero</th>
+              <td>—</td>
+              <td>—</td>
+              <td class="check">Incluido</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titulo-pasos">
+      <div class="section__header">
+        <h2 id="titulo-pasos">¿Cómo empezamos?</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-card__num">Paso 1 · Platicamos</div>
+          <p>Nos cuentas qué vendes y cuál es tu meta para recomendarte el paquete justo[cite: 1].</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num">Paso 2 · Preparamos</div>
+          <p>Con fotos reales de tu negocio armamos tu WhatsApp, diseños y primeros mensajes[cite: 1].</p>
+        </div>
+        <div class="step-card">
+          <div class="step-card__num">Paso 3 · Publicamos</div>
+          <p>Lanzamos tu contenido y revisamos contigo cada mes qué funciona mejor[cite: 1].</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-box" aria-labelledby="titulo-cta">
+      <h2 id="titulo-cta">¿Listo para dar el siguiente paso?</h2>
+      <div class="cta-box__meta">
+        <span>Sin plazos forzosos</span>
+        <span>·</span>
+        <span>Transparencia total en pauta y espacios patrocinados</span>
+        <span>·</span>
+        <span>WhatsApp: [POR VERIFICAR]</span>
+      </div>
+      <a class="cta-btn" href="mailto:shemsumsic@gmail.com?subject=Cotizaci%C3%B3n%20MaldeOjo%20Ventas%20PyMEs">
+        Solicitar paquete por correo (shemsumsic@gmail.com)
+      </a>
+    </section>
+  </main>
+
+  <footer class="maldeojo-disclaimer">
+    <div class="maldeojo-disclaimer__inner">
+      <strong>Deslinde editorial:</strong> Este espacio corresponde a una pauta comercial de MaldeOjo Ventas. Las tarifas, alcances y promociones son responsabilidad del anunciante y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em>, Colectivo Azcapaltin o Lugar de Hormigas.
+    </div>
+  </footer>
+</body>
+</html>
