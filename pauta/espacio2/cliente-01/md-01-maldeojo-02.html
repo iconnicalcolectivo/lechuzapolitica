@@ -1,1 +1,765 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maldeojo Agencia</title>
+  <meta name="description" content="Portafolio ejecutivo de comunicación política: Bronce, Plata y Oro en la Sierra Alta de Hidalgo." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #15213b;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #253656;
+      --gold: #d4af37;
+      --bronze: #cd7f32;
+      --silver: #cbd5e1;
+      --sem-color: #22c55e;
+      --sem-glow: rgba(34, 197, 94, 0.55);
+      --sem-bg: rgba(34, 197, 94, 0.16);
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #13203d 0%, var(--bg) 52%);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior */
+    .maldeojo-topbar {
+      background: rgba(7, 11, 20, 0.94);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.58rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .maldeojo-topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .maldeojo-topbar__brand img { height: 28px; width: auto; display: block; }
+    .maldeojo-topbar__nav { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.78rem; }
+    .maldeojo-topbar__nav a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .maldeojo-topbar__nav a:hover { background: rgba(212, 175, 55, 0.16); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.3rem 1rem 2.6rem;
+    }
+
+    /* Encabezado + Contador detonador digital */
+    .exec-hero {
+      background: linear-gradient(145deg, #10192e 0%, #0b1222 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 22px;
+      padding: 1.5rem 1.4rem;
+      margin-bottom: 1.4rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1.05fr;
+      gap: 1.25rem;
+      align-items: center;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+    }
+    .exec-hero__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .exec-hero__brand img { height: 42px; width: auto; display: block; }
+    .exec-hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .exec-hero p { margin: 0.5rem 0 0.95rem; color: var(--muted); font-size: 0.95rem; }
+
+    .countdown-card {
+      background: #050811;
+      border: 1px solid #2b3c5e;
+      border-top: 3px solid var(--sem-color);
+      border-radius: 18px;
+      padding: 1rem 1.05rem;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65), 0 0 20px var(--sem-bg);
+    }
+    .countdown-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .semaforo-pill {
+      background: var(--sem-bg);
+      color: var(--sem-color);
+      border: 1px solid var(--sem-color);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+    .clock-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      margin-bottom: 0.7rem;
+    }
+    .clock-cell {
+      background: #020409;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 0.55rem 0.25rem;
+      text-align: center;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .clock-num {
+      font-family: "Courier New", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.48rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--sem-color);
+      text-shadow: 0 0 12px var(--sem-glow), 0 0 2px var(--sem-color);
+      line-height: 1.1;
+    }
+    .clock-lbl {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-top: 0.22rem;
+    }
+    .semaforo-scale {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+    }
+    .semaforo-scale span {
+      height: 7px;
+      border-radius: 999px;
+      opacity: 0.24;
+      transition: opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+    .s-verde { background: #22c55e; }
+    .s-amarillo { background: #eab308; }
+    .s-naranja { background: #f97316; }
+    .s-rojo { background: #ef4444; }
+    .semaforo-scale span.is-active {
+      opacity: 1;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .countdown-status { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+    /* Navegación de niveles */
+    .level-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .level-nav a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.92rem;
+      border-radius: 999px;
+    }
+    .level-nav a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Ficha de paquete con franja vertical 100x400 px */
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+    .pkg-card--bronze { border-top: 4px solid var(--bronze); }
+    .pkg-card--silver { border-top: 4px solid var(--silver); }
+    .pkg-card--gold { border-top: 4px solid var(--gold); }
+
+    .ver-banner-slot {
+      width: 100px;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070b14;
+      position: sticky;
+      top: 4.3rem;
+    }
+    .ver-banner-slot img {
+      width: 100px;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pkg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .pkg-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .pkg-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.32rem, 2.8vw, 1.85rem);
+      color: #ffffff;
+    }
+    .pkg-price {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.5rem 0.85rem;
+      text-align: right;
+    }
+    .pkg-price strong { display: block; font-size: 1.42rem; color: #ffffff; }
+    .pkg-price span { font-size: 0.75rem; color: var(--muted); }
+    .pkg-desc { margin: 0 0 1rem; color: var(--muted); font-size: 0.93rem; }
+
+    /* Tablas descriptivas con bordes redondeados */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 540px;
+      font-size: 0.88rem;
+    }
+    thead th {
+      background: #070b14;
+      color: var(--gold);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      font-weight: 700;
+    }
+    tbody th, tbody td {
+      padding: 0.72rem 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+      color: #e2e8f0;
+    }
+    tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
+
+    .pkg-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .meta-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.9rem 1rem;
+    }
+    .meta-box h3 { margin: 0 0 0.4rem; font-size: 0.95rem; color: var(--gold); }
+    .meta-box ul { margin: 0; padding-left: 1.1rem; font-size: 0.86rem; color: var(--muted); }
+    .meta-box li { margin-bottom: 0.25rem; }
+
+    .pkg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.54rem 1rem;
+      border-radius: 999px;
+    }
+    .btn--wa { background: #198754; color: #ffffff; }
+    .btn--gold { background: var(--gold); color: #070b14; }
+
+    /* Cortafuegos y deslinde */
+    .firewall-box {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 18px;
+      padding: 1rem 1.2rem;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin-bottom: 1.4rem;
+    }
+    .maldeojo-disclaimer {
+      background: #060911;
+      color: #cbd5e1;
+      border-top: 2px solid #253656;
+      padding: 0.85rem 1rem;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      text-align: center;
+    }
+    .maldeojo-disclaimer strong { color: var(--gold); }
+
+    @media (max-width: 780px) {
+      .exec-hero { grid-template-columns: 1fr; }
+      .pkg-card { grid-template-columns: 1fr; }
+      .ver-banner-slot {
+        position: static;
+        width: 100%;
+        height: 104px;
+      }
+      .ver-banner-slot img {
+        width: 100%;
+        height: 104px;
+        object-fit: cover;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <a class="maldeojo-topbar__brand" href="md-01-maldeojo-00.html">
+      <img src="img/md-logohd-maldeojo-wt.png" alt="Logo Maldeojo Agencia" />
+      <span>Maldeojo Agencia</span>
+    </a>
+    <nav class="maldeojo-topbar__nav" aria-label="Navegación">
+      <a href="md-01-maldeojo-00.html">INICIO</a>
+      <a href="#nivel-1">Bronce</a>
+      <a href="#nivel-2">Plata</a>
+      <a href="#nivel-3">Oro</a>
+      <a href="../../../index.html#modulo-politica-rss">← Volver</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="exec-hero" aria-label="Estrategia y comunicación política">
+      <div>
+        <div class="exec-hero__brand">
+          <img src="img/md-logohd-maldeojo-wt.png" alt="Maldeojo Agencia" />
+          <h1>Estrategia y Comunicación Política</h1>
+        </div>
+        <p>Línea Institucional B de Maldeojo Agencia para la <strong>Sierra Alta de Hidalgo</strong>. Honorarios mensuales bajo contrato escrito, facturación y cumplimiento normativo sin alterar el cortafuegos editorial.</p>
+        <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%20Agencia%2C%20solicito%20informaci%C3%B3n%20sobre%20la%20L%C3%ADnea%20Institucional%20B." target="_blank" rel="noopener">WhatsApp 771 163 0548</a>
+      </div>
+
+      <div class="countdown-card" id="countdownCard" aria-live="polite">
+        <div class="countdown-top">
+          <span>Cronómetro · Elecciones Hidalgo 2027</span>
+          <span class="semaforo-pill" id="semaforoBadge">Agenda abierta</span>
+        </div>
+        <div class="clock-grid">
+          <div class="clock-cell"><div class="clock-num" id="cdDays">000</div><div class="clock-lbl">Días</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdHours">00</div><div class="clock-lbl">Horas</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdMins">00</div><div class="clock-lbl">Min</div></div>
+          <div class="clock-cell"><div class="clock-num" id="cdSecs">00</div><div class="clock-lbl">Seg</div></div>
+        </div>
+        <div class="semaforo-scale" aria-hidden="true">
+          <span class="s-verde" data-stage="verde"></span>
+          <span class="s-amarillo" data-stage="amarillo"></span>
+          <span class="s-naranja" data-stage="naranja"></span>
+          <span class="s-rojo" data-stage="rojo"></span>
+        </div>
+        <p class="countdown-status" id="semaforoTexto">Verde: disponibilidad amplia para diagnóstico, identidad y reserva.</p>
+      </div>
+    </section>
+
+    <nav class="level-nav" aria-label="Niveles políticos">
+      <a href="#nivel-1">Nivel 01 · Bronce ($3,500)</a>
+      <a href="#nivel-2">Nivel 02 · Plata ($6,000)</a>
+      <a href="#nivel-3">Nivel 03 · Oro ($9,000)</a>
+    </nav>
+
+    <!-- NIVEL 01: BRONCE -->
+    <article id="nivel-1" class="pkg-card pkg-card--bronze">
+      <div class="ver-banner-slot">
+        <img src="img/md-banner-ver-maldeojo-04.jpg" alt="Nivel Bronce — Presencia Base" />
+      </div>
+      <div>
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-tag">Paquete Político 01 · Bronce</span>
+            <h2>Presencia Base</h2>
+          </div>
+          <div class="pkg-price">
+            <strong>$3,500 MXN</strong>
+            <span>/ mes · Honorarios mensuales</span>
+          </div>
+        </div>
+        <p class="pkg-desc">Dirigido a aspirantes locales, regidores, dirigentes partidistas, comités municipales y figuras públicas en etapa de posicionamiento inicial. Objetivo: identidad visual disciplinada, mensaje central claro y canales propios.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Manual de Consistencia Visual</th>
+                <td>Inicio (Mes 1)</td>
+                <td>Paleta cromática, tipografía, aplicación de logotipo, eslogan y firma digital unificada en todas las piezas.</td>
+              </tr>
+              <tr>
+                <th>Producción Gráfica Institucional</th>
+                <td>8 piezas / mes</td>
+                <td>Gráficos de posicionamiento, propuestas concretas y agenda territorial para Facebook e Instagram.</td>
+              </tr>
+              <tr>
+                <th>Clips de Video Corto</th>
+                <td>2 clips / mes</td>
+                <td>Edición vertical (Reels / TikTok) a partir de material de campo o declaraciones grabadas por el equipo.</td>
+              </tr>
+              <tr>
+                <th>Canal Propio de Simpatizantes</th>
+                <td>Inicio + soporte</td>
+                <td>Canal de difusión en WhatsApp y estructura básica de correo electrónico con opción de baja ética.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-meta-grid">
+          <div class="meta-box">
+            <h3>Criterios aplicados</h3>
+            <ul>
+              <li>Coherencia de marca personal y mensajes breves para móvil.</li>
+              <li>Propiedad exclusiva de listas de difusión y correos.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>Requerimientos de arranque</h3>
+            <ul>
+              <li>Enlace único para aprobar piezas y enviar fotos/videos.</li>
+              <li>Nombre oficial, colores de identidad, propuestas eje y redes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-actions">
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20Presencia%20Base%20(Bronce%2C%20%243%2C500%2Fmes)." target="_blank" rel="noopener">Reservar Bronce</a>
+          <a class="btn btn--gold" href="md-01-maldeojo-00.html">Volver a INICIO</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- NIVEL 02: PLATA -->
+    <article id="nivel-2" class="pkg-card pkg-card--silver">
+      <div class="ver-banner-slot">
+        <img src="img/md-banner-ver-maldeojo-05.jpg" alt="Nivel Plata — Campaña Territorial" />
+      </div>
+      <div>
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-tag">Paquete Político 02 · Plata</span>
+            <h2>Campaña Territorial</h2>
+          </div>
+          <div class="pkg-price">
+            <strong>$6,000 MXN</strong>
+            <span>/ mes · Presupuesto de pauta no incluido</span>
+          </div>
+        </div>
+        <p class="pkg-desc">Dirigido a candidatos municipales o distritales, alcaldes en posicionamiento, liderazgos regionales y estructuras en fase activa de campaña. Articula trabajo territorial con pauta geolocalizada.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Base Institucional y Canales Propios</th>
+                <td>Continuo</td>
+                <td>Todo lo incluido en Presencia Base: consistencia visual, canal WhatsApp y lista de correo.</td>
+              </tr>
+              <tr>
+                <th>Producción Gráfica Ampliada</th>
+                <td>16 piezas / mes</td>
+                <td>Propuestas clave, contraste, convocatorias y resultados de recorridos para difusión móvil.</td>
+              </tr>
+              <tr>
+                <th>Videos Cortos de Impacto</th>
+                <td>4 videos / mes</td>
+                <td>Edición vertical (Reels / TikTok) enfocada en narrativa territorial, cercanía y fragmentos de discurso.</td>
+              </tr>
+              <tr>
+                <th>Gestión de Pauta Territorial</th>
+                <td>Activa mensual</td>
+                <td>Anuncios en Meta Ads segmentados por municipio/zona y franja etaria (pago directo de la campaña).</td>
+              </tr>
+              <tr>
+                <th>Cobertura de Acciones Territoriales</th>
+                <td>2 eventos / mes</td>
+                <td>Guion de mensaje central y acompañamiento operativo para transformar recorridos en contenido.</td>
+              </tr>
+              <tr>
+                <th>Escucha y Reporte Quincenal</th>
+                <td>2 reportes / mes</td>
+                <td>Alcance, interacción, rendimiento de pauta y lectura de comentarios o feedback ciudadano.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-meta-grid">
+          <div class="meta-box">
+            <h3>Metodología de campaña</h3>
+            <ul>
+              <li>Articulación aire-tierra y 4 o 5 ejes claros de mensaje.</li>
+              <li>Monitoreo quincenal para ajustar tono y respuesta local.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>Requerimientos operativos</h3>
+            <ul>
+              <li>Enlace designado por la jefatura para agenda y pauta.</li>
+              <li>Acceso de anunciante a Fanpage y cuenta publicitaria.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-actions">
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20Campa%C3%B1a%20Territorial%20(Plata%2C%20%246%2C000%2Fmes)." target="_blank" rel="noopener">Reservar Plata</a>
+          <a class="btn btn--gold" href="md-01-maldeojo-00.html">Volver a INICIO</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- NIVEL 03: ORO -->
+    <article id="nivel-3" class="pkg-card pkg-card--gold">
+      <div class="ver-banner-slot">
+        <img src="img/md-banner-ver-maldeojo-06.jpg" alt="Nivel Oro — Comando Transmedia" />
+      </div>
+      <div>
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-tag">Paquete Político 03 · Oro</span>
+            <h2>Comando Transmedia</h2>
+          </div>
+          <div class="pkg-price">
+            <strong>$9,000 MXN</strong>
+            <span>/ mes · Pauta pagada directo por campaña</span>
+          </div>
+        </div>
+        <p class="pkg-desc">Dirigido a candidaturas de alto impacto (presidencias municipales, diputaciones, dirigencias estatales) y comités que requieren dirección digital centralizada y timing electoral.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Narrativa Política Transmedia</th>
+                <td>Inicio + ajuste</td>
+                <td>Relato central coordinado en Facebook, Instagram, TikTok, X y WhatsApp.</td>
+              </tr>
+              <tr>
+                <th>Calendario y Timing</th>
+                <td>Mensual</td>
+                <td>Planificación táctica de acciones de alto impacto, intermedias y operativas según hitos.</td>
+              </tr>
+              <tr>
+                <th>Producción Prioritaria</th>
+                <td>20 piezas + 6 videos / mes</td>
+                <td>Gráficos de contraste, propuesta y movilización más clips verticales de alta retención.</td>
+              </tr>
+              <tr>
+                <th>Micrositio de Propuestas y Contacto</th>
+                <td>Inicio + mantenimiento</td>
+                <td>Página ligera de carga rápida en móvil con agenda, propuestas, formulario y transparencia.</td>
+              </tr>
+              <tr>
+                <th>Canales Propios y Listas Éticas</th>
+                <td>Continuo</td>
+                <td>Operación estructurada de listas de correo y canales de difusión con baja ética.</td>
+              </tr>
+              <tr>
+                <th>Tablero Ejecutivo Semanal</th>
+                <td>4 reportes / mes</td>
+                <td>Evolución de alcance, rendimiento de pauta, escucha digital y alertas de coyuntura.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-meta-grid">
+          <div class="meta-box">
+            <h3>Diferenciación estratégica</h3>
+            <ul>
+              <li>Sin licuación del mensaje y respuesta proactiva ante coyunturas.</li>
+              <li>Ecosistema propio con menor dependencia de algoritmos.</li>
+            </ul>
+          </div>
+          <div class="meta-box">
+            <h3>Requerimientos de operación</h3>
+            <ul>
+              <li>Enlace del Comité o Jefatura con aprobación rápida.</li>
+              <li>Agenda semanal y propiedad total de cuentas y pagos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-actions">
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20Comando%20Transmedia%20(Oro%2C%20%249%2C000%2Fmes)." target="_blank" rel="noopener">Reservar Oro</a>
+          <a class="btn btn--gold" href="md-01-maldeojo-00.html">Volver a INICIO</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="firewall-box" aria-label="Cortafuegos editorial y cumplimiento legal">
+      <strong>Cortafuegos editorial y cumplimiento legal:</strong> Los honorarios cubren estrategia, producción y gestión digital. No incluyen línea editorial favorable, protección mediática ni injerencia en reportajes o veeduría cívica. Toda pauta o propaganda contratada debe cumplir con las disposiciones de etiquetado, transparencia y fiscalización vigentes.
+    </section>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este espacio forma parte de la capa comercial de <strong>Maldeojo Agencia</strong>. Los servicios, tarifas y promociones son responsabilidad exclusiva del anunciante y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+
+  <script>
+    (function () {
+      var TARGET_DATE = new Date('2027-06-06T08:00:00-05:00').getTime();
+
+      var elDays = document.getElementById('cdDays');
+      var elHours = document.getElementById('cdHours');
+      var elMins = document.getElementById('cdMins');
+      var elSecs = document.getElementById('cdSecs');
+      var card = document.getElementById('countdownCard');
+      var badge = document.getElementById('semaforoBadge');
+      var texto = document.getElementById('semaforoTexto');
+      var scales = Array.prototype.slice.call(document.querySelectorAll('.semaforo-scale span'));
+
+      function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function aplicarSemaforo(dias) {
+        var stage = 'verde';
+        var color = '#22c55e';
+        var glow = 'rgba(34, 197, 94, 0.55)';
+        var bg = 'rgba(34, 197, 94, 0.16)';
+        var label = 'Verde · Agenda abierta';
+        var msg = 'Verde: disponibilidad amplia para diagnóstico, identidad y reserva.';
+
+        if (dias <= 60) {
+          stage = 'rojo';
+          color = '#ef4444';
+          glow = 'rgba(239, 68, 68, 0.65)';
+          bg = 'rgba(239, 68, 68, 0.18)';
+          label = 'Rojo · Cierre crítico';
+          msg = 'Rojo: ventana final; atención express sujeta a capacidad operativa.';
+        } else if (dias <= 120) {
+          stage = 'naranja';
+          color = '#f97316';
+          glow = 'rgba(249, 115, 22, 0.6)';
+          bg = 'rgba(249, 115, 22, 0.18)';
+          label = 'Naranja · Cupos limitados';
+          msg = 'Naranja: alta demanda territorial; confirma bloques con anticipación.';
+        } else if (dias <= 240) {
+          stage = 'amarillo';
+          color = '#eab308';
+          glow = 'rgba(234, 179, 8, 0.58)';
+          bg = 'rgba(234, 179, 8, 0.18)';
+          label = 'Amarillo · Reserva moderada';
+          msg = 'Amarillo: etapa de consolidación narrativa, equipo y pauta.';
+        }
+
+        card.style.setProperty('--sem-color', color);
+        card.style.setProperty('--sem-glow', glow);
+        card.style.setProperty('--sem-bg', bg);
+        badge.textContent = label;
+        texto.textContent = msg;
+        scales.forEach(function (s) {
+          s.classList.toggle('is-active', s.getAttribute('data-stage') === stage);
+        });
+      }
+
+      function updateCountdown() {
+        var diff = Math.max(0, TARGET_DATE - Date.now());
+        var days = Math.floor(diff / 86400000);
+        var hours = Math.floor((diff % 86400000) / 3600000);
+        var mins = Math.floor((diff % 3600000) / 60000);
+        var secs = Math.floor((diff % 60000) / 1000);
+
+        elDays.textContent = String(days).padStart(3, '0');
+        elHours.textContent = pad2(hours);
+        elMins.textContent = pad2(mins);
+        elSecs.textContent = pad2(secs);
+        aplicarSemaforo(days);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
