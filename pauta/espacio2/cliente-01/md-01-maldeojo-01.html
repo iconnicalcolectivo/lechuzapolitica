@@ -1,1 +1,707 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maldeojo Agencia</title>
+  <meta name="description" content="Detalle de paquetes mensuales para PyMEs de Maldeojo Agencia en la Sierra Alta de Hidalgo." />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --ink: #1b1815;
+      --muted: #594f45;
+      --dark: #141210;
+      --gold: #f4c95d;
+      --gold-deep: #b88b1e;
+      --teal: #0f766e;
+      --crimson: #8c2d19;
+      --orange: #ea580c;
+      --border: #dfd6c8;
+    }
 
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Barra superior institucional */
+    .maldeojo-topbar {
+      background: var(--dark);
+      color: #f6f4ef;
+      border-bottom: 2px solid var(--gold);
+      padding: 0.58rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .maldeojo-topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+    .maldeojo-topbar__brand img { height: 28px; width: auto; display: block; }
+    .maldeojo-topbar__nav { display: flex; flex-wrap: wrap; gap: 0.45rem; font-size: 0.78rem; }
+    .maldeojo-topbar__nav a {
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(244, 201, 93, 0.42);
+      padding: 0.25rem 0.62rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .maldeojo-topbar__nav a:hover { background: rgba(244, 201, 93, 0.15); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    /* Encabezado + Reloj de fichas + Clima */
+    .top-panel {
+      background: linear-gradient(135deg, #141210 0%, #241d17 65%, #2f241b 100%);
+      color: #f6f4ef;
+      border-radius: 20px;
+      border-top: 4px solid var(--gold);
+      padding: 1.45rem 1.35rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.2rem;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(20, 18, 16, 0.14);
+    }
+    .top-panel__brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .top-panel__brand img { height: 42px; width: auto; display: block; }
+    .top-panel h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .top-panel p { margin: 0.45rem 0 0.9rem; color: #e5ddd2; font-size: 0.95rem; }
+
+    /* Reloj tipo fichas blancas con números negros */
+    .widget-stack { display: flex; flex-direction: column; gap: 0.75rem; }
+    .flip-clock-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 201, 93, 0.35);
+      border-radius: 16px;
+      padding: 0.85rem 0.95rem;
+    }
+    .flip-clock-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .flip-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .flip-tile {
+      position: relative;
+      width: 52px;
+      height: 62px;
+      background: #ffffff;
+      color: #111111;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+      overflow: hidden;
+    }
+    .flip-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .flip-sep {
+      color: var(--gold);
+      font-size: 1.6rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .flip-tile.is-flipping { animation: tileFlip 0.42s ease; }
+    @keyframes tileFlip {
+      0% { transform: rotateX(0deg); }
+      48% { transform: rotateX(82deg); background: #ece8e1; }
+      100% { transform: rotateX(0deg); }
+    }
+
+    /* Widget de clima ligero con respaldo */
+    .weather-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 0.72rem 0.9rem;
+      font-size: 0.84rem;
+      color: #efe9de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .weather-box strong { color: var(--gold); }
+
+    /* Selector rápido de paquetes */
+    .pkg-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .pkg-nav a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+    }
+    .pkg-nav a:hover { background: var(--gold); border-color: var(--gold); }
+
+    /* Ficha de cada paquete */
+    .pkg-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 10px 26px rgba(20, 18, 16, 0.07);
+    }
+    .pkg-cover img {
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+    .pkg-body { padding: 1.4rem 1.35rem 1.55rem; }
+    .pkg-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+    .pkg-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    .k-teal { background: #ccfbf1; color: var(--teal); }
+    .k-orange { background: #ffedd5; color: var(--orange); }
+    .k-crimson { background: #fee2e2; color: var(--crimson); }
+
+    .pkg-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      color: var(--dark);
+    }
+    .pkg-price-box {
+      text-align: right;
+      background: #f6f3ed;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.5rem 0.85rem;
+    }
+    .pkg-price-box strong { display: block; font-size: 1.45rem; color: var(--dark); }
+    .pkg-price-box span { font-size: 0.76rem; color: var(--muted); }
+
+    .pkg-ideal {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Tabla redondeada */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.15rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 540px;
+      font-size: 0.89rem;
+    }
+    thead th {
+      background: var(--dark);
+      color: #ffffff;
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+    }
+    tbody th, tbody td {
+      padding: 0.72rem 0.9rem;
+      border-top: 1px solid #ede6da;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: #faf7f2; }
+
+    .pkg-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+    .mini-box {
+      background: #f9f6f0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem 1.05rem;
+    }
+    .mini-box h3 { margin: 0 0 0.45rem; font-size: 0.98rem; color: var(--dark); }
+    .mini-box ul { margin: 0; padding-left: 1.1rem; font-size: 0.87rem; color: var(--muted); }
+    .mini-box li { margin-bottom: 0.25rem; }
+
+    .pkg-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+    .pkg-tag-note { font-size: 0.82rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.54rem 1rem;
+      border-radius: 999px;
+    }
+    .btn--wa { background: #198754; color: #ffffff; }
+    .btn--wa:hover { background: #157347; }
+    .btn--gold { background: var(--gold); color: var(--dark); }
+
+    /* Deslinde */
+    .maldeojo-disclaimer {
+      background: #231f1b;
+      color: #d6cfc3;
+      border-top: 2px solid #4d4339;
+      padding: 0.85rem 1rem;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      text-align: center;
+    }
+    .maldeojo-disclaimer strong { color: var(--gold); }
+
+    @media (max-width: 780px) {
+      .top-panel { grid-template-columns: 1fr; }
+      .flip-tile { width: 44px; height: 54px; font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="maldeojo-topbar" role="banner">
+    <a class="maldeojo-topbar__brand" href="md-01-maldeojo-00.html">
+      <img src="img/md-logohd-maldeojo-wt.png" alt="Logo Maldeojo Agencia" />
+      <span>Maldeojo Agencia</span>
+    </a>
+    <nav class="maldeojo-topbar__nav" aria-label="Navegación">
+      <a href="md-01-maldeojo-00.html">INICIO</a>
+      <a href="#paquete-1">Amuleto Digital</a>
+      <a href="#paquete-2">Impulso Serrano</a>
+      <a href="#paquete-3">Élite Comercial</a>
+      <a href="../../../index.html#modulo-politica-rss">← Volver</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="top-panel" aria-label="Resumen de paquetes y reloj de campaña">
+      <div>
+        <div class="top-panel__brand">
+          <img src="img/md-logohd-maldeojo-wt.png" alt="Maldeojo Agencia" />
+          <h1>Paquetes Mensuales PyME</h1>
+        </div>
+        <p>Fichas detalladas para comercios, talleres, fondas, clínicas y servicios de la <strong>Sierra Alta de Hidalgo</strong>. Pago mensual por adelantado, sin plazos forzosos y con cierre directo por WhatsApp.</p>
+        <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%20Agencia%2C%20quiero%20asesor%C3%ADa%20sobre%20los%20paquetes%20PyME." target="_blank" rel="noopener">WhatsApp 771 163 0548</a>
+      </div>
+
+      <div class="widget-stack">
+        <div class="flip-clock-card" aria-label="Reloj de fichas en tiempo local">
+          <div class="flip-clock-label">
+            <span>Hora Local · Sierra Alta</span>
+            <span id="fechaCorta">--/--/----</span>
+          </div>
+          <div class="flip-row">
+            <div class="flip-tile" id="tileHH">00</div>
+            <div class="flip-sep">:</div>
+            <div class="flip-tile" id="tileMM">00</div>
+            <div class="flip-sep">:</div>
+            <div class="flip-tile" id="tileSS">00</div>
+          </div>
+        </div>
+
+        <div class="weather-box" id="climaBox" aria-live="polite">
+          <span><strong>Clima local:</strong> <span id="climaTexto">Modo ligero (sin conexión activa)</span></span>
+          <button type="button" id="btnClima" style="background:var(--gold);color:#141210;border:0;border-radius:999px;padding:0.28rem 0.65rem;font-size:0.74rem;font-weight:700;cursor:pointer;">Actualizar</button>
+        </div>
+      </div>
+    </section>
+
+    <nav class="pkg-nav" aria-label="Ir a paquete">
+      <a href="#paquete-1">01 · Amuleto Digital ($1,500)</a>
+      <a href="#paquete-2">02 · Impulso Serrano ($2,800)</a>
+      <a href="#paquete-3">03 · Élite Comercial ($4,500)</a>
+    </nav>
+
+    <!-- PAQUETE 01 -->
+    <article id="paquete-1" class="pkg-section">
+      <div class="pkg-cover">
+        <img src="img/md-banner-hor-maldeojo-01.jpg" alt="Paquete PyME 01: Amuleto Digital" />
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-kicker k-teal">Paquete PyME 01 · Arranque Local</span>
+            <h2>Amuleto Digital</h2>
+          </div>
+          <div class="pkg-price-box">
+            <strong>$1,500 MXN</strong>
+            <span>/ mes · Sin plazo forzoso</span>
+          </div>
+        </div>
+        <p class="pkg-ideal"><strong>Ideal para:</strong> Tiendas locales, talleres, consultorios, fondas, cafeterías, ferreterías y prestadores de servicios que buscan orden y presencia constante.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entregable</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Auditoría y puesta a punto de redes</th>
+                <td>Inicio (Mes 1)</td>
+                <td>Optimización de Fanpage de Facebook e Instagram empresarial (perfil, portada, horario, ubicación y botón de contacto).</td>
+              </tr>
+              <tr>
+                <th>Configuración de WhatsApp Business</th>
+                <td>Inicio (Mes 1)</td>
+                <td>Perfil comercial completo, catálogo base de hasta 10 productos/servicios, bienvenida, ausencia y respuestas rápidas.</td>
+              </tr>
+              <tr>
+                <th>Diseño de contenido visual</th>
+                <td>4 piezas / mes</td>
+                <td>Gráficos cuadrados y verticales ligeros para lectura rápida en celular.</td>
+              </tr>
+              <tr>
+                <th>Directorio local</th>
+                <td>1 mención / semana</td>
+                <td>Rotación como aliado comercial con etiqueta visible de Espacio Patrocinado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-grid-2">
+          <div class="mini-box">
+            <h3>Valor diferencial</h3>
+            <ul>
+              <li>Propiedad total de tus canales y contactos.</li>
+              <li>Migración sin fricción a Impulso Serrano cuando quieras escalar.</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h3>Para arrancar necesitamos</h3>
+            <ul>
+              <li>Logotipo (o nombre comercial limpio).</li>
+              <li>Fotos reales en buena luz, precios, horarios y WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-footer-bar">
+          <span class="pkg-tag-note">No incluye inversión pagada en Meta Ads ni video en sitio.</span>
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20Amuleto%20Digital%20(%241%2C500%2Fmes)." target="_blank" rel="noopener">Elegir Amuleto Digital</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAQUETE 02 -->
+    <article id="paquete-2" class="pkg-section">
+      <div class="pkg-cover">
+        <img src="img/md-banner-hor-maldeojo-02.jpg" alt="Paquete PyME 02: Impulso Serrano" />
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-kicker k-orange">Paquete PyME 02 · Crecimiento y Pauta</span>
+            <h2>Impulso Serrano</h2>
+          </div>
+          <div class="pkg-price-box">
+            <strong>$2,800 MXN</strong>
+            <span>/ mes · Honorarios de gestión</span>
+          </div>
+        </div>
+        <p class="pkg-ideal"><strong>Ideal para:</strong> Restaurantes, talleres automotrices, clínicas, tiendas de ropa, materiales de construcción y negocios que quieren atraer clientes de municipios vecinos.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entregable</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Base de canales propios</th>
+                <td>Inicio (Mes 1)</td>
+                <td>Todo lo de Amuleto Digital: Fanpage optimizada y WhatsApp Business con catálogo base.</td>
+              </tr>
+              <tr>
+                <th>Diseño de contenido visual</th>
+                <td>8 piezas / mes</td>
+                <td>Formatos 1:1, 4:5 y 9:16 listos para noticias e historias móviles.</td>
+              </tr>
+              <tr>
+                <th>Videos cortos (Reels / TikTok)</th>
+                <td>2 videos / mes</td>
+                <td>Edición vertical dinámica para mostrar productos, testimonios o promos.</td>
+              </tr>
+              <tr>
+                <th>Campaña en Meta Ads</th>
+                <td>1 campaña / mes</td>
+                <td>Objetivo de mensajes o alcance con audiencia local bien definida.</td>
+              </tr>
+              <tr>
+                <th>Reporte de resultados</th>
+                <td>1 reporte / mes</td>
+                <td>Alcance, clics, conversaciones iniciadas y costo estimado por resultado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-grid-2">
+          <div class="mini-box">
+            <h3>Valor diferencial</h3>
+            <ul>
+              <li>Embudos directos a chat de ventas, no solo «likes».</li>
+              <li>Escala natural hacia Élite Comercial ($4,500 MXN/mes).</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h3>Para arrancar necesitamos</h3>
+            <ul>
+              <li>Acceso de anunciante/colaborador a Fanpage y Meta Business.</li>
+              <li>Clips y fotos base + 2 o 3 promociones clave del mes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-footer-bar">
+          <span class="pkg-tag-note">El presupuesto de pauta en Meta se paga directo desde la tarjeta del cliente.</span>
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20Impulso%20Serrano%20(%242%2C800%2Fmes)." target="_blank" rel="noopener">Elegir Impulso Serrano</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PAQUETE 03 -->
+    <article id="paquete-3" class="pkg-section">
+      <div class="pkg-cover">
+        <img src="img/md-banner-hor-maldeojo-03.jpg" alt="Paquete PyME 03: Élite Comercial" />
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-head">
+          <div>
+            <span class="pkg-kicker k-crimson">Paquete PyME 03 · Posicionamiento Total</span>
+            <h2>Élite Comercial</h2>
+          </div>
+          <div class="pkg-price-box">
+            <strong>$4,500 MXN</strong>
+            <span>/ mes · Honorarios de gestión</span>
+          </div>
+        </div>
+        <p class="pkg-ideal"><strong>Ideal para:</strong> Distribuidoras, ferreterías grandes, hoteles, cabañas, clínicas, escuelas privadas y comercios consolidados en la región.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Entregable</th>
+                <th>Frecuencia</th>
+                <th>Descripción Operativa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Estrategia integral de contenidos</th>
+                <td>12 piezas + 4 videos / mes</td>
+                <td>Calendario editorial enfocado en autoridad, testimonios y cierre de venta.</td>
+              </tr>
+              <tr>
+                <th>Doble campaña en Meta Ads</th>
+                <td>2 campañas activas</td>
+                <td>Prospección a clientes nuevos + remarketing a quienes ya interactuaron.</td>
+              </tr>
+              <tr>
+                <th>Catálogo / micrositio ligero</th>
+                <td>Inicio + mantenimiento</td>
+                <td>Carga rápida en red rural con enlace directo para pedidos por WhatsApp.</td>
+              </tr>
+              <tr>
+                <th>Espacio Aliado de Edición</th>
+                <td>Permanente (activo)</td>
+                <td>Presencia destacada con etiqueta de Espacio Patrocinado / Aliado de Edición.</td>
+              </tr>
+              <tr>
+                <th>Tablero ejecutivo de métricas</th>
+                <td>1 reporte / mes</td>
+                <td>Alcance total, interacciones, prospectos, costo por resultado y ROI estimado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pkg-grid-2">
+          <div class="mini-box">
+            <h3>Valor diferencial</h3>
+            <ul>
+              <li>Infraestructura propia sin perder ventas por páginas lentas.</li>
+              <li>Recuperación de prospectos y máxima autoridad regional.</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h3>Para arrancar necesitamos</h3>
+            <ul>
+              <li>Acceso a Fanpage y cuenta publicitaria en Meta Business.</li>
+              <li>Catálogo actualizado y responsable de respuesta rápida en WhatsApp.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pkg-footer-bar">
+          <span class="pkg-tag-note">La inversión publicitaria en Meta se cubre directo por el anunciante.</span>
+          <a class="btn btn--wa" href="https://wa.me/527711630548?text=Hola%20Maldeojo%2C%20me%20interesa%20%C3%89lite%20Comercial%20(%244%2C500%2Fmes)." target="_blank" rel="noopener">Elegir Élite Comercial</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="maldeojo-disclaimer" role="contentinfo">
+    <strong>Aviso y deslinde editorial:</strong> Este espacio forma parte de la capa comercial de <strong>Maldeojo Agencia</strong>. Los servicios, tarifas y promociones son responsabilidad exclusiva del anunciante y no representan la postura editorial ni la veeduría cívica de <em>Lechuza Política</em> ni del <em>Colectivo Azcapaltin / Lugar de Hormigas</em>.
+  </footer>
+
+  <script>
+    (function () {
+      var elHH = document.getElementById('tileHH');
+      var elMM = document.getElementById('tileMM');
+      var elSS = document.getElementById('tileSS');
+      var elFecha = document.getElementById('fechaCorta');
+      var prev = { hh: '', mm: '', ss: '' };
+
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function flip(el, val) {
+        if (el.textContent === val) return;
+        el.textContent = val;
+        el.classList.remove('is-flipping');
+        void el.offsetWidth;
+        el.classList.add('is-flipping');
+      }
+
+      function tick() {
+        var now = new Date();
+        var hh = pad(now.getHours());
+        var mm = pad(now.getMinutes());
+        var ss = pad(now.getSeconds());
+        if (hh !== prev.hh) { flip(elHH, hh); prev.hh = hh; }
+        if (mm !== prev.mm) { flip(elMM, mm); prev.mm = mm; }
+        if (ss !== prev.ss) { flip(elSS, ss); prev.ss = ss; }
+        elFecha.textContent = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Clima opcional (Open-Meteo, referencia Sierra Alta / Molango-Hidalgo) con respaldo limpio
+      var climaTexto = document.getElementById('climaTexto');
+      var btnClima = document.getElementById('btnClima');
+
+      function cargarClima() {
+        if (!navigator.onLine) {
+          climaTexto.textContent = 'Sin conexión · Ideal para lectura ligera';
+          return;
+        }
+        climaTexto.textContent = 'Consultando...';
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=20.78&longitude=-98.73¤t=temperature_2m&timezone=America%2FMexico_City')
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (data) {
+            if (data && data.current && typeof data.current.temperature_2m === 'number') {
+              climaTexto.textContent = Math.round(data.current.temperature_2m) + ' °C · Sierra Alta (en vivo)';
+            } else {
+              climaTexto.textContent = 'No disponible en este momento';
+            }
+          })
+          .catch(function () {
+            climaTexto.textContent = 'No disponible · Respaldo local activo';
+          });
+      }
+
+      btnClima.addEventListener('click', cargarClima);
+    })();
+  </script>
+</body>
+</html>
