@@ -25,86 +25,108 @@ code, pre, .rss-idx, .modulo-fuente, .etiqueta-pauta {
   font-family: var(--font-mono);
 }
 
-/* Cabecera compacta en una sola linea */
+/* Cabecera horizontal estricta (1 fila en mÃģvil y escritorio) */
 .cabecera-compacta {
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
   background: var(--color-superficie, #ffffff);
   border: 1px solid var(--color-borde, #d6d2c9);
   border-top: 3px solid var(--color-tinta, #142b3b);
   border-radius: 6px;
-  padding: 0.55rem 0.7rem;
+  padding: 0.45rem 0.55rem;
   margin-bottom: 0.85rem;
+  overflow: hidden;
 }
 
 .cabecera-compacta__marca {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  display: contents; /* Permite que logo y textos ocupen las 2 primeras columnas */
   text-decoration: none;
   color: inherit;
-  min-width: 0;
 }
 
 .cabecera-compacta__logo {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .cabecera-compacta__textos {
   min-width: 0;
+  overflow: hidden;
 }
 
 .cabecera-compacta__titulo {
   margin: 0;
-  font-size: clamp(0.98rem, 3.6vw, 1.4rem);
-  line-height: 1.05;
+  font-size: clamp(0.86rem, 3.1vw, 1.28rem);
+  line-height: 1.02;
   text-transform: uppercase;
   color: var(--color-tinta, #142b3b);
+  white-space: nowrap;
 }
 
 .cabecera-compacta__sub {
   display: block;
   margin-top: 0.14rem;
-  font-size: clamp(0.56rem, 1.9vw, 0.7rem);
-  line-height: 1.15;
+  font-size: clamp(0.5rem, 1.55vw, 0.66rem);
+  line-height: 1.1;
   color: var(--color-texto-secundario, #475569);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cabecera-compacta__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
+  display: contents; /* Clima en col 3, calendario en col 4 */
 }
 
 .clima-compacto {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  line-height: 1.15;
-  font-size: 0.76rem;
+  justify-content: center;
+  line-height: 1.08;
+  white-space: nowrap;
+  font-size: clamp(0.62rem, 1.9vw, 0.76rem);
 }
 
 .clima-compacto .clima-temp {
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: clamp(0.82rem, 2.5vw, 1rem);
+  color: var(--color-tinta, #142b3b);
+}
+
+.clima-compacto .clima-desc {
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cal-taco--compacto {
-  width: 52px;
-  min-width: 52px;
-  height: 52px;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0.1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0.15rem;
+  line-height: 1;
+}
+
+.cal-taco--compacto .cal-taco-top {
+  font-size: 0.52rem;
+}
+
+.cal-taco--compacto .cal-taco-num {
+  font-size: 1rem;
+  line-height: 1.05;
+}
+
+.cal-taco--compacto .cal-taco-mes {
+  font-size: 0.48rem;
 }
 
 /* Modulo de Secciones (Colectivo Iconnical) */
