@@ -128,6 +128,23 @@ code, pre, .rss-idx, .modulo-fuente, .etiqueta-pauta {
 .cal-taco--compacto .cal-taco-mes {
   font-size: 0.48rem;
 }
+@media (max-width: 400px) {
+  .cabecera-compacta {
+    gap: 0.35rem;
+    padding: 0.4rem 0.45rem;
+  }
+
+  .cabecera-compacta__logo,
+  .cal-taco--compacto {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+
+  .clima-compacto .clima-desc {
+    display: none;
+  }
+}
 
 /* Modulo de Secciones (Colectivo Iconnical) */
 .secciones-iconnical {
