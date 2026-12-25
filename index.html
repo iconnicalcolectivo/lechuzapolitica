@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="es-MX">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/tipografia-lechuza.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Lechuza Política — Colectivo Iconnical | Sierra Alta de Hidalgo</title>
-  <meta name="description" content="Portal editorial modular, política RSS del Expediente Sierra Alta, columna Azcapaltin Quinto Conejo y pauta delimitada por Maldeojo Agencia." />
+  <title>Lechuza Política — Edición de aniversario 22 años de Iconnical</title>
+  <meta name="description" content="Portal editorial modular, secciones de Colectivo Iconnical, política RSS de El Expediente Sierra Alta, columna Azcapaltin Quinto Conejo y pauta delimitada por Maldeojo Agencia." />
   <link rel="icon" type="image/png" href="assets/img/emblema-iconnical/full-owl-logo.png" />
   <link rel="alternate" type="application/rss+xml" title="Expediente Sierra Alta RSS" href="rss.xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="assets/css/informe-onu-sierra.css" />
   <link rel="stylesheet" href="assets/css/captura-portada.css" />
   <link rel="stylesheet" href="assets/css/modulos-portada.css" />
@@ -18,6 +19,7 @@
   <link rel="stylesheet" href="assets/css/expediente-y-logos.css" />
   <link rel="stylesheet" href="assets/css/ficha-institucional-azcapaltin.css" />
   <link rel="stylesheet" href="assets/css/maldeojo-cabecera-y-pauta.css" />
+  <link rel="stylesheet" href="assets/css/tipografia-lechuza.css" />
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -31,6 +33,7 @@
       <nav class="site-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="#modulo-portada-iconnical">Primera plana</a></li>
+          <li><a href="#modulo-secciones-iconnical">Secciones</a></li>
           <li><a href="#modulo-ficha-azcapaltin">Azcapaltin</a></li>
           <li><a href="#modulo-politica-rss">Política</a></li>
           <li><a href="opinion/index.html">Opinión</a></li>
@@ -41,29 +44,30 @@
   </header>
 
   <main id="contenido-principal" class="contenedor contenedor--ancho">
-    <div class="cabezal-clasico" role="region" aria-label="Cabecera del diario">
-      <div class="cabezal-clasico__superior">
-        <img class="cabezal-clasico__logo" src="assets/img/emblema-iconnical/full-owl-logo.png" alt="" width="44" height="44" />
-        <h1 class="cabezal-clasico__titulo">Lechuza Política</h1>
-      </div>
-      <p class="cabezal-clasico__sub">Edición Digital · Sierra Alta de Hidalgo · Pauta por Maldeojo Agencia</p>
-    </div>
-
-    <section id="modulo-calendario-clima" class="barra-diaria" aria-label="Calendario diario y clima">
-      <div class="cal-taco" aria-live="polite">
-        <div class="cal-taco-top" id="cal-dia-semana">Martes</div>
-        <div class="cal-taco-num" id="cal-dia-num">22</div>
-        <div class="cal-taco-mes" id="cal-mes-anio">Dic 2026</div>
-      </div>
-      <div class="clima-tarjeta" aria-live="polite">
-        <div class="clima-temp-row">
-          <span class="clima-temp" id="clima-temp">--°C</span>
-          <span class="clima-desc" id="clima-desc">Consultando clima…</span>
+    <!-- Cabecera compacta siempre en una sola línea -->
+    <section class="cabecera-compacta" aria-label="Cabecera, clima y calendario">
+      <a class="cabecera-compacta__marca" href="index.html" aria-label="Lechuza Política — Edición de aniversario 22 años de Iconnical">
+        <img class="cabecera-compacta__logo" src="assets/img/emblema-iconnical/full-owl-logo.png" alt="Lechuza Política" width="52" height="52" />
+        <div class="cabecera-compacta__textos">
+          <h1 class="cabecera-compacta__titulo">Lechuza<br />Política</h1>
+          <span class="cabecera-compacta__sub">edición de aniversario 22 años de Iconnical</span>
         </div>
-        <span class="clima-lugar" id="clima-lugar">Sierra Alta (referencia)</span>
+      </a>
+
+      <div class="cabecera-compacta__meta">
+        <div class="clima-compacto" id="modulo-calendario-clima" aria-live="polite">
+          <span class="clima-temp" id="clima-temp">--°C</span>
+          <span class="clima-desc" id="clima-desc">Clima…</span>
+        </div>
+        <div class="cal-taco cal-taco--compacto" aria-live="polite">
+          <div class="cal-taco-top" id="cal-dia-semana">Vie</div>
+          <div class="cal-taco-num" id="cal-dia-num">25</div>
+          <div class="cal-taco-mes" id="cal-mes-anio">Dic 2026</div>
+        </div>
       </div>
     </section>
 
+    <!-- Módulo de publicidad 1 (Maldeojo Agencia) -->
     <section id="modulo-cintillo-maldeojo" class="cintillo-maldeojo" aria-label="Espacio patrocinado de Maldeojo Agencia">
       <span class="etiqueta-pauta">Espacio Patrocinado · Maldeojo Agencia</span>
       <p class="cintillo-texto">Cargando aliado de edición…</p>
@@ -73,6 +77,25 @@
       <div class="columna-principal">
         <section id="modulo-portada-iconnical" aria-label="Primera plana de Iconnical">
           <div class="zona-captura"><p>Cargando primera plana…</p></div>
+        </section>
+
+        <!-- Nuevo módulo independiente de Secciones (/notas-iconnical/) -->
+        <section id="modulo-secciones-iconnical" class="secciones-iconnical" aria-label="Secciones de Colectivo Iconnical">
+          <div class="secciones-iconnical__cabecera">
+            <span class="secciones-iconnical__kicker">Colectivo Iconnical · Edición Independiente</span>
+            <h2>Secciones y Notas Relacionadas</h2>
+          </div>
+          <nav class="secciones-iconnical__filtros" aria-label="Filtrar secciones de Iconnical">
+            <button type="button" class="ico-tab is-active" data-seccion="todas">Todas</button>
+            <button type="button" class="ico-tab" data-seccion="artes">Artes</button>
+            <button type="button" class="ico-tab" data-seccion="medio-ambiente">Medio Ambiente</button>
+            <button type="button" class="ico-tab" data-seccion="lgbtqmx">LGBTQMX</button>
+            <button type="button" class="ico-tab" data-seccion="aniversario-22">22 Aniversario</button>
+            <button type="button" class="ico-tab" data-seccion="diversos">Diversos</button>
+          </nav>
+          <div id="ico-notas-lista" class="secciones-iconnical__lista">
+            <p>Cargando notas de <code>/notas-iconnical/</code>…</p>
+          </div>
         </section>
 
         <section id="modulo-ficha-azcapaltin" aria-label="Ficha institucional del Colectivo Azcapaltin"></section>
@@ -97,19 +120,21 @@
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <div class="footer-inner">
-      <a class="site-id" href="index.html">
-        <img class="logo-wt" src="assets/img/emblema-iconnical/wt-logo-owl.png" alt="Lechuza Política — Colectivo Iconnical" width="180" height="50" />
-      </a>
-      <p style="margin:0;">Colectivo Iconnical · Repositorio <code>lechuzapolitica</code> · <a href="rss.xml">RSS Política</a></p>
+    <div class="footer-inner footer-inner--centrado">
+      <span>© 2026 <strong>Lechuza Política</strong> · Colectivo Iconnical</span>
+      <span aria-hidden="true">·</span>
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>
+      <span aria-hidden="true">·</span>
+      <a href="rss.xml">RSS Política</a>
     </div>
   </footer>
 
-  <script src="modulos/ficha-azcapaltin/ficha-institucional.js" defer></script>
-  <script src="modulos/calendario-clima/modulo-clima-calendario.js" defer></script>
-  <script src="modulos/pauta-maldeojo/modulo-cintillos.js" defer></script>
-  <script src="modulos/portada-iconnical/portada.js" defer></script>
-  <script src="modulos/politica-rss/politica-rss.js" defer></script>
-  <script src="modulos/opinion-azcapaltin/opinion.js" defer></script>
+  <script src="modulos/ficha-azcapaltin/ficha-institucional.js?v=20261225" defer></script>
+  <script src="modulos/calendario-clima/modulo-clima-calendario.js?v=20261225" defer></script>
+  <script src="modulos/pauta-maldeojo/modulo-cintillos.js?v=20261225" defer></script>
+  <script src="modulos/portada-iconnical/portada.js?v=20261225" defer></script>
+  <script src="modulos/secciones-iconnical/secciones-iconnical.js?v=20261225" defer></script>
+  <script src="modulos/politica-rss/politica-rss.js?v=20261225" defer></script>
+  <script src="modulos/opinion-azcapaltin/opinion.js?v=20261225" defer></script>
 </body>
 </html>
