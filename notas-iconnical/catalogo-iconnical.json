@@ -34,6 +34,16 @@
       "resumen": "Un expediente serrano reúne antecedentes y alertas de saqueo en cinco municipios de Hidalgo y plantea turismo biocultural con economía circular.",
       "archivo": "notas-iconnical/notas/ico-0001-la-sierra-olvidada.html",
       "archivo_existe": true
+    },
+    {
+      "id": "ico-0002",
+      "seccion": "diversos",
+      "etiqueta_seccion": "Diversos",
+      "fecha": "",
+      "titulo": "Borrador ico-0002",
+      "resumen": "Pendiente de curaduria editorial.",
+      "archivo": "notas-iconnical/notas/ico-0002-obras-sin-recepcionar-faism.html",
+      "archivo_existe": true
     }
   ]
 }
