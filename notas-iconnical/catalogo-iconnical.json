@@ -1,6 +1,6 @@
 {
   "colectivo": "Colectivo Iconnical",
-  "edicion": "Edici贸n de aniversario 22 a帽os de Iconnical",
+  "edicion": "Edición de aniversario 22 años de Iconnical",
   "licencia": "CC BY-NC-SA 4.0",
   "secciones": [
     {
@@ -27,51 +27,11 @@
   "notas": [
     {
       "id": "ico-0001",
-      "seccion": "aniversario-22",
-      "etiqueta_seccion": "22 Aniversario",
-      "fecha": "2026-12-25",
-      "titulo": "Memorias del 22 aniversario de Colectivo Iconnical",
-      "resumen": "Recorrido documental y editorial por la edici贸n especial de aniversario.",
-      "archivo": "notas-iconnical/notas/ico-0001-ejemplo.html",
-      "archivo_existe": false
-    },
-    {
-      "id": "ico-0002",
-      "seccion": "artes",
-      "etiqueta_seccion": "Artes",
-      "fecha": "2026-12-25",
-      "titulo": "Archivo gr谩fico y creaci贸n independiente en la Sierra Alta",
-      "resumen": "Espacio editorial dedicado a procesos visuales, literatura y escena cultural.",
-      "archivo": "notas-iconnical/notas/ico-0002-ejemplo.html",
-      "archivo_existe": false
-    },
-    {
-      "id": "ico-0003",
       "seccion": "medio-ambiente",
       "etiqueta_seccion": "Medio Ambiente",
       "fecha": "2026-12-25",
-      "titulo": "Observaci贸n comunitaria y ecotecnias territoriales",
-      "resumen": "Notas de campo sobre agua, bosque y resiliencia ambiental.",
-      "archivo": "notas-iconnical/notas/ico-0003-ejemplo.html",
-      "archivo_existe": false
-    },
-    {
-      "id": "ico-0004",
-      "seccion": "lgbtqmx",
-      "etiqueta_seccion": "LGBTQMX",
-      "fecha": "2026-12-25",
-      "titulo": "Voces y memoria LGBTQMX desde la regi贸n",
-      "resumen": "Cobertura cultural y testimonios independientes de Colectivo Iconnical.",
-      "archivo": "notas-iconnical/notas/ico-0004-ejemplo.html",
-      "archivo_existe": false
-    },
-    {
-      "id": "ico-0001",
-      "seccion": "diversos",
-      "etiqueta_seccion": "Diversos",
-      "fecha": "",
-      "titulo": "Borrador ico-0001",
-      "resumen": "Pendiente de curaduria editorial.",
+      "titulo": "La Sierra Olvidada",
+      "resumen": "Un expediente serrano reúne antecedentes y alertas de saqueo en cinco municipios de Hidalgo y plantea turismo biocultural con economía circular.",
       "archivo": "notas-iconnical/notas/ico-0001-la-sierra-olvidada.html",
       "archivo_existe": true
     }
