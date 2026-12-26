@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICO-003 | Seguridad en la Sierra Alta: un tema pendiente — Lechuza Política</title>
+  <link rel="stylesheet" href="../../assets/css/tipografia-lechuza.css">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #231d18;
+      --muted: #5c5249;
+      --cafe: #3d3128;
+      --oro: #f4c95d;
+      --cobre: #9a4a1c;
+      --borde: #dfd7cc;
+      --navy: #1e3a5f;
+      --teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      line-height: 1.7;
+    }
+    .barra-top {
+      background: var(--cafe);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .barra-top a {
+      color: var(--oro);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      justify-self: start;
+    }
+    .marca-centro {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      justify-self: center;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .marca-centro img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+    .folio-top {
+      justify-self: end;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: #f3ece2;
+      white-space: nowrap;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobre);
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+    }
+    h1, h2, h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      color: var(--cafe);
+      line-height: 1.25;
+    }
+    h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); margin: 0 0 0.65rem; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.4rem; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--cobre);
+      padding: 0.9rem;
+    }
+    .kpi .lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--cobre);
+      letter-spacing: 0.04em;
+    }
+    .kpi .num {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0.35rem 0 0.25rem;
+      line-height: 1.15;
+    }
+    .kpi .sub { font-size: 0.82rem; color: var(--muted); }
+
+    .cronica {
+      background: var(--surface);
+      border-left: 4px solid var(--oro);
+      border-top: 1px solid var(--borde);
+      border-right: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      padding: 1.1rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .panel-titulo { margin: 0 0 0.3rem; font-size: 1.08rem; }
+    .panel-nota { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--muted); }
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { display: block; width: 100%; min-width: 580px; height: auto; }
+
+    .slot-imagen {
+      margin: 1.25rem 0 1.75rem;
+      border: 1.5px dashed #b9aa99;
+      background: #f5f1ea;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .slot-imagen strong { color: var(--cafe); display: block; margin-bottom: 0.25rem; }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--borde);
+      background: var(--surface);
+      margin: 1rem 0 1.75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--borde);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--cafe); color: #fff; font-weight: 700; }
+    .retos { padding-left: 1.2rem; margin: 0.6rem 0 1.5rem; }
+    .retos li { margin-bottom: 0.55rem; }
+    footer.pie {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borde);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .marca-centro span { display: none; }
+      .barra-top { padding: 0.6rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="barra-top" aria-label="Navegación">
+    <a href="../../index.html">← Portada</a>
+    <div class="marca-centro">
+      <img src="../../assets/img/emblema-iconnical/Wt-logo-owl.png" alt="Logo Lechuza Política">
+      <span>Iconnical</span>
+    </div>
+    <span class="folio-top">ICO-003</span>
+  </nav>
+
+  <main class="wrap">
+    <article data-folio="ICO-003" data-seccion="diversos">
+      <header>
+        <p class="kicker">Auditoría ciudadana · PNT Hidalgo · Diciembre 2026</p>
+        <h1>Seguridad en la Sierra Alta: un tema pendiente</h1>
+        <p class="lead">Qué pasa cuando la ciudadanía pregunta por policías, patrullas y seguros en siete municipios: entre reservas de información y carencias que salen a la luz.</p>
+      </header>
+
+      <section class="kpi-grid" aria-label="Resumen de hallazgos">
+        <div class="kpi">
+          <div class="lbl">Cobertura documentada</div>
+          <div class="num">7 municipios</div>
+          <div class="sub">Zacualtipán, Chapulhuacán, La Misión, Lolotla, Calnali, Pacula y Tlanchinol</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Opacidad o restricción</div>
+          <div class="num">4 con reservas</div>
+          <div class="sub">Zacualtipán (5 años), La Misión (6 meses), Chapulhuacán y Lolotla</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Seguridad social y vida</div>
+          <div class="num">0% cobertura</div>
+          <div class="sub">Calnali y Pacula reportan ausencia de IMSS/ISSSTE o pólizas</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Certificación en Calnali</div>
+          <div class="num">22.7% CUP</div>
+          <div class="sub">5 de 22 elementos operativos con CUP vigente</div>
+        </div>
+      </section>
+
+      <section class="cronica" aria-label="Relato de la auditoría">
+        <h2>La historia detrás de los folios</h2>
+        <p>En la Sierra Alta de Hidalgo, la conversación sobre seguridad suele dividirse entre el miedo cotidiano y los comunicados oficiales. A mediados de noviembre de 2026, una auditoría ciudadana ingresó solicitudes en la Plataforma Nacional de Transparencia (PNT) con cuatro preguntas prácticas: cuántos policías hay, qué protección social tienen, con qué equipo trabajan y qué certificaciones cumplen[cite: 12, 13, 14].</p>
+        <p>Entre el 30 de noviembre y el 14 de diciembre llegaron las respuestas[cite: 13, 15]. En varios ayuntamientos la puerta se cerró bajo el argumento de riesgo operativo; en otros, los propios oficios dejaron ver una realidad incómoda: corporaciones que sostienen turnos largos con plantillas incompletas y sin red de seguridad social[cite: 13, 14, 15].</p>
+      </section>
+
+      <figure class="slot-imagen" data-slot="banner-ico-003">
+        <strong>Espacio reservado para imagen editorial de apertura (ICO-003)</strong>
+        <span>Sustituir por archivo en <code>notas-iconnical/assets/img/</code> cuando se cargue la imagen.</span>
+      </figure>
+
+      <h2>Mapa de respuestas por municipio</h2>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Municipio</th>
+              <th>Postura institucional</th>
+              <th>Lo que documenta el expediente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zacualtipán de Ángeles</td>
+              <td>Reserva total (hasta 5 años)</td>
+              <td>Comité confirma reserva (Res. 33/2026) invocando Art. 113 fracc. I LGTAIP[cite: 13, 15].</td>
+            </tr>
+            <tr>
+              <td>Chapulhuacán</td>
+              <td>Reserva / restricción</td>
+              <td>Alega riesgo a capacidad de respuesta por estado de fuerza, equipo y patrullas[cite: 14, 15].</td>
+            </tr>
+            <tr>
+              <td>La Misión</td>
+              <td>Reserva parcial (6 meses)</td>
+              <td>Clasificación temporal bajo argumentos de vulnerabilidad operativa[cite: 14, 15].</td>
+            </tr>
+            <tr>
+              <td>Lolotla</td>
+              <td>Modificación de reserva</td>
+              <td>Comité ajusta propuesta (PMLH/80/2026) tras exposición de Seguridad Pública[cite: 14, 15].</td>
+            </tr>
+            <tr>
+              <td>Calnali</td>
+              <td>Entrega sustantiva</td>
+              <td>22 operativos en turnos 24×24 (vs. 31 plazas); comodato balístico vence sept. 2027[cite: 14, 15].</td>
+            </tr>
+            <tr>
+              <td>Pacula</td>
+              <td>Inexistencia parcial + entrega</td>
+              <td>Reporta inexistencia de seguros/IMSS/ISSSTE, chalecos, radios y fornituras; entrega uniformes[cite: 14, 15].</td>
+            </tr>
+            <tr>
+              <td>Tlanchinol</td>
+              <td>Entrega contable</td>
+              <td>Pólizas de vestuario y uniformes por $201,173.00 en gasto corriente[cite: 14, 15].</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="panel" aria-labelledby="tit-brecha">
+        <h2 id="tit-brecha" class="panel-titulo">Calnali (2026): brecha entre plazas, certificación y seguridad social</h2>
+        <p class="panel-nota">Fuente: Oficio CAL/UTM/157/2026 (folio 130219700004326)[cite: 14, 15].</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 780 280" role="img" aria-label="Gráfica de barras de Calnali 2026">
+            <line x1="65" y1="210" x2="750" y2="210" stroke="#475569" stroke-width="1.5"/>
+            <g fill="#1e3a5f" font-size="12" font-weight="700" text-anchor="middle">
+              <rect x="82" y="45" width="72" height="165" fill="#1e3a5f"/><text x="118" y="38">31</text>
+              <rect x="180" y="93" width="72" height="117" fill="#334e68"/><text x="216" y="86">22</text>
+              <rect x="278" y="93" width="72" height="117" fill="#0f766e"/><text x="314" y="86">22</text>
+              <rect x="376" y="173" width="72" height="37" fill="#14b8a6"/><text x="412" y="166">7</text>
+              <rect x="474" y="157" width="72" height="53" fill="#9a4a1c"/><text x="510" y="150">10</text>
+              <rect x="572" y="183" width="72" height="27" fill="#b45309"/><text x="608" y="176">5</text>
+              <rect x="670" y="208" width="72" height="2" fill="#cbd5e1"/><text x="706" y="201">0</text>
+            </g>
+            <g fill="#231d18" font-size="10.5" text-anchor="middle">
+              <text x="118" y="228">Plazas</text><text x="118" y="242">tabulador</text>
+              <text x="216" y="228">Operativos</text><text x="216" y="242">24×24</text>
+              <text x="314" y="228">Cursos</text><text x="314" y="242">DD. HH.</text>
+              <text x="412" y="228">Control conf.</text><text x="412" y="242">aprobado</text>
+              <text x="510" y="228">Control conf.</text><text x="510" y="242">pendiente</text>
+              <text x="608" y="228">CUP</text><text x="608" y="242">vigente</text>
+              <text x="706" y="228">Seg. social</text><text x="706" y="242">/ vida</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tit-sueldos">
+        <h2 id="tit-sueldos" class="panel-titulo">Calnali (Tabulador 2026): remuneración mensual bruto vs. neto</h2>
+        <p class="panel-nota">Sin prestaciones adicionales ni seguridad social reportada[cite: 15].</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 780 265" role="img" aria-label="Gráfica comparativa de sueldos en Calnali">
+            <line x1="70" y1="205" x2="750" y2="205" stroke="#475569" stroke-width="1.5"/>
+            <!-- Director: 18,800 / 16,648 -->
+            <rect x="105" y="45" width="44" height="160" fill="#1e3a5f"/>
+            <rect x="153" y="63" width="44" height="142" fill="#9a4a1c"/>
+            <text x="151" y="36" text-anchor="middle" font-size="11" font-weight="700">$18.8k / $16.6k</text>
+            <text x="151" y="226" text-anchor="middle" font-size="11">Director (1)</text>
+            <!-- Comandante: 12,416 / 11,419 -->
+            <rect x="275" y="99" width="44" height="106" fill="#1e3a5f"/>
+            <rect x="323" y="108" width="44" height="97" fill="#9a4a1c"/>
+            <text x="321" y="90" text-anchor="middle" font-size="11" font-weight="700">$12.4k / $11.4k</text>
+            <text x="321" y="226" text-anchor="middle" font-size="11">Comandante (2)</text>
+            <!-- Policía: 10,506 / 10,011 -->
+            <rect x="445" y="116" width="44" height="89" fill="#1e3a5f"/>
+            <rect x="493" y="120" width="44" height="85" fill="#9a4a1c"/>
+            <text x="491" y="107" text-anchor="middle" font-size="11" font-weight="700">$10.5k / $10.0k</text>
+            <text x="491" y="226" text-anchor="middle" font-size="11">Policía (2)</text>
+            <!-- Operativo: 8,686 / 8,095 -->
+            <rect x="615" y="131" width="44" height="74" fill="#1e3a5f"/>
+            <rect x="663" y="136" width="44" height="69" fill="#9a4a1c"/>
+            <text x="661" y="122" text-anchor="middle" font-size="11" font-weight="700">$8.7k / $8.1k</text>
+            <text x="661" y="226" text-anchor="middle" font-size="11">Operativo (26)</text>
+          </svg>
+        </div>
+      </section>
+
+      <h2>Cinco retos que quedan abiertos</h2>
+      <ol class="retos">
+        <li>Impugnar reservas extensas cuando se trate de presupuestos, contratos o estadísticas agregadas[cite: 15].</li>
+        <li>Regularizar afiliación a seguridad social y seguros de vida conforme al marco constitucional[cite: 12, 15].</li>
+        <li>Dar seguimiento a CUP, control de confianza y vencimiento de comodatos balísticos (septiembre de 2027)[cite: 14, 15].</li>
+        <li>Auditar plazas vacantes y compras reportadas contablemente[cite: 14, 15].</li>
+        <li>Sumar a Protección Civil municipal en la siguiente ronda de solicitudes PNT[cite: 12, 15].</li>
+      </ol>
+
+      <footer class="pie">
+        <p>Colectivo Iconnical · Lechuza Política · Nota metodológica: dos archivos del cuaderno original no arrojaron texto legible y se excluyeron datos sensibles de contacto[cite: 12, 15, 20].</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
