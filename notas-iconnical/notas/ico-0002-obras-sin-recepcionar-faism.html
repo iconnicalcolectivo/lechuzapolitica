@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICO-002 | Obras FAISM sin recepcionar y reserva en Tepehuacán — Lechuza Política</title>
+  <link rel="stylesheet" href="../../assets/css/tipografia-lechuza.css">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #231d18;
+      --muted: #5c5249;
+      --cafe: #3d3128;
+      --oro: #f4c95d;
+      --borde: #dfd7cc;
+      --teal: #0f766e;
+      --navy: #1e3a5f;
+      --slate: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+    }
+    .barra-top {
+      background: var(--cafe);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .barra-top a {
+      color: var(--oro);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      justify-self: start;
+    }
+    .marca-centro {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      justify-self: center;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .marca-centro img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+    .folio-top {
+      justify-self: end;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: #f3ece2;
+      white-space: nowrap;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+    .kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.4rem;
+      font-weight: 700;
+    }
+    h1, h2, h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      color: var(--cafe);
+      line-height: 1.25;
+    }
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      margin: 0 0 0.65rem;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--cafe);
+      padding: 0.9rem;
+    }
+    .kpi.oro { border-top-color: var(--oro); }
+    .kpi .num {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cafe);
+      line-height: 1.15;
+    }
+    .kpi .lbl {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-top: 0.25rem;
+    }
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      padding: 1.1rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .panel-titulo {
+      margin: 0 0 0.35rem;
+      font-size: 1.08rem;
+    }
+    .panel-nota {
+      margin: 0 0 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+    }
+    .callout {
+      background: #fffdf7;
+      border-left: 4px solid var(--oro);
+      border-top: 1px solid var(--borde);
+      border-right: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+      padding: 0.9rem 1rem;
+      margin: 1.25rem 0;
+      font-size: 0.95rem;
+    }
+    .implicaciones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.75rem;
+    }
+    .card-imp {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      padding: 0.95rem 1rem;
+    }
+    .card-imp h3 {
+      font-size: 0.98rem;
+      margin: 0 0 0.4rem;
+    }
+    .card-imp p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .tabla-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--borde);
+      background: var(--surface);
+      margin: 1rem 0 1.75rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--borde);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--cafe);
+      color: #fff;
+      font-weight: 700;
+    }
+    footer.pie {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borde);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .implicaciones { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .marca-centro span { display: none; }
+      .barra-top { padding: 0.6rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="barra-top" aria-label="Navegación">
+    <a href="../../index.html">← Portada</a>
+    <div class="marca-centro">
+      <img src="../../assets/img/emblema-iconnical/Wt-logo-owl.png" alt="Logo Lechuza Política">
+      <span>Iconnical</span>
+    </div>
+    <span class="folio-top">ICO-002</span>
+  </nav>
+
+  <main class="wrap">
+    <article data-folio="ICO-002" data-seccion="medio-ambiente">
+      <header>
+        <p class="kicker">Expediente técnico · FAISM 2024–2026 · Tepehuacán de Guerrero, Hgo.</p>
+        <h1>61 obras FAISM sin recepcionar y reserva de 5 años bajo escrutinio</h1>
+        <p class="lead">Análisis documental de los recursos RRAI 659/2026 y RRAI 651/2026: brecha contractual, omisiones en expedientes de estufas ecológicas y estatus del padrón al cierre de 2026.</p>
+      </header>
+
+      <section class="kpi-grid" aria-label="Indicadores clave">
+        <div class="kpi">
+          <div class="num">61 Obras</div>
+          <div class="lbl">Padrón FAISM 2024</div>
+          <div class="sub">100% «Sin recepcionar» al 07/12/2026</div>
+        </div>
+        <div class="kpi oro">
+          <div class="num">5 Años</div>
+          <div class="lbl">Reserva acordada</div>
+          <div class="sub">Acta 005 del 03/09/2026</div>
+        </div>
+        <div class="kpi">
+          <div class="num">>28 Meses</div>
+          <div class="lbl">Brecha de recepción</div>
+          <div class="sub">Plazo ago. 2024 vs. dic. 2026</div>
+        </div>
+        <div class="kpi">
+          <div class="num">9 Fuentes</div>
+          <div class="lbl">Cuerpo documental</div>
+          <div class="sub">ITAIH, contratos, actas y prensa</div>
+        </div>
+      </section>
+
+      <div class="callout">
+        <strong>Criterio de verificación:</strong> Los datos, fechas y citas proceden del expediente técnico revisado (incluidos oficios, actas y acuerdos del ITAIH). Las controversias jurídicas y de fiscalización se reportan como actuaciones en curso o sujetas a revisión de órganos competentes.
+      </div>
+
+      <section class="panel" aria-labelledby="tit-grafica">
+        <h2 id="tit-grafica" class="panel-titulo">Distribución de las 61 obras FAISM 2024 «Sin recepcionar» por tipología</h2>
+        <p class="panel-nota">Fuente: Expediente técnico (listado oficial de 61 obras en RS-6426.pdf, 07 de diciembre de 2026).</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 760 285" role="img" aria-label="Gráfica de barras horizontales con la distribución de 61 obras FAISM 2024 sin recepcionar">
+            <line x1="255" y1="18" x2="255" y2="238" stroke="#cbd5e1" stroke-width="1.5"/>
+            <g stroke="#e2e8f0" stroke-dasharray="4 4">
+              <line x1="315" y1="18" x2="315" y2="238"/>
+              <line x1="385" y1="18" x2="385" y2="238"/>
+              <line x1="455" y1="18" x2="455" y2="238"/>
+              <line x1="525" y1="18" x2="525" y2="238"/>
+              <line x1="595" y1="18" x2="595" y2="238"/>
+              <line x1="665" y1="18" x2="665" y2="238"/>
+            </g>
+
+            <!-- Estufas ecológicas: 18 (29.5%) -->
+            <text x="245" y="42" text-anchor="end" font-size="13" fill="#231d18">Estufas ecológicas</text>
+            <rect x="255" y="26" width="410" height="24" fill="#0f766e" rx="2"/>
+            <text x="673" y="43" font-size="13" font-weight="700" fill="#1e3a5f">18 (29.5%)</text>
+
+            <!-- Tanques prefabricados: 18 (29.5%) -->
+            <text x="245" y="78" text-anchor="end" font-size="13" fill="#231d18">Tanques prefabricados de agua</text>
+            <rect x="255" y="62" width="410" height="24" fill="#1e3a5f" rx="2"/>
+            <text x="673" y="79" font-size="13" font-weight="700" fill="#1e3a5f">18 (29.5%)</text>
+
+            <!-- Pavimentación: 10 (16.4%) -->
+            <text x="245" y="114" text-anchor="end" font-size="13" fill="#231d18">Pavimentación / rehab. / andador</text>
+            <rect x="255" y="98" width="228" height="24" fill="#334155" rx="2"/>
+            <text x="491" y="115" font-size="13" font-weight="700" fill="#1e3a5f">10 (16.4%)</text>
+
+            <!-- Pisos/techos/cuartos: 7 (11.5%) -->
+            <text x="245" y="150" text-anchor="end" font-size="13" fill="#231d18">Pisos firmes, techos y cuartos</text>
+            <rect x="255" y="134" width="160" height="24" fill="#64748b" rx="2"/>
+            <text x="423" y="151" font-size="13" font-weight="700" fill="#1e3a5f">7 (11.5%)</text>
+
+            <!-- Calentadores solares: 6 (9.8%) -->
+            <text x="245" y="186" text-anchor="end" font-size="13" fill="#231d18">Calentadores solares</text>
+            <rect x="255" y="170" width="137" height="24" fill="#475569" rx="2"/>
+            <text x="400" y="187" font-size="13" font-weight="700" fill="#1e3a5f">6 (9.8%)</text>
+
+            <!-- Redes de agua entubada: 2 (3.3%) -->
+            <text x="245" y="222" text-anchor="end" font-size="13" fill="#231d18">Redes de agua entubada</text>
+            <rect x="255" y="206" width="46" height="24" fill="#94a3b8" rx="2"/>
+            <text x="309" y="223" font-size="13" font-weight="700" fill="#1e3a5f">2 (3.3%)</text>
+
+            <!-- Eje inferior -->
+            <g font-size="11.5" fill="#475569" text-anchor="middle">
+              <text x="255" y="256">0</text>
+              <text x="315" y="256">3</text>
+              <text x="385" y="256">6</text>
+              <text x="455" y="256">9</text>
+              <text x="525" y="256">12</text>
+              <text x="595" y="256">15</text>
+              <text x="665" y="256">18</text>
+            </g>
+            <text x="460" y="278" text-anchor="middle" font-size="12" fill="#334155">Número de obras FAISM 2024 con estatus «Sin recepcionar»</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tit-linea">
+        <h2 id="tit-linea" class="panel-titulo">Secuencia procesal (2024–2026)</h2>
+        <p class="panel-nota">Hitos principales entre contratación, impugnación ante el ITAIH y reporte de 61 obras.</p>
+        <div class="svg-box">
+          <svg viewBox="0 0 760 120" role="img" aria-label="Línea de tiempo de 2024 a 2026">
+            <line x1="65" y1="54" x2="695" y2="54" stroke="#3d3128" stroke-width="3"/>
+            <circle cx="95" cy="54" r="8" fill="#0f766e"/>
+            <text x="95" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#231d18">Abr–Ago 2024</text>
+            <text x="95" y="84" text-anchor="middle" font-size="10.5" fill="#5c5249">Contratos y cierre</text>
+
+            <circle cx="285" cy="54" r="8" fill="#1e3a5f"/>
+            <text x="285" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#231d18">20 Jul–24 Ago 2026</text>
+            <text x="285" y="84" text-anchor="middle" font-size="10.5" fill="#5c5249">PNT y RRAI 659/2026</text>
+
+            <circle cx="480" cy="54" r="8" fill="#f4c95d" stroke="#3d3128" stroke-width="2"/>
+            <text x="480" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#231d18">03–07 Sep 2026</text>
+            <text x="480" y="84" text-anchor="middle" font-size="10.5" fill="#5c5249">Reserva 5 años / Vista</text>
+
+            <circle cx="665" cy="54" r="8" fill="#3d3128"/>
+            <text x="665" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#231d18">07 Dic 2026</text>
+            <text x="665" y="84" text-anchor="middle" font-size="10.5" fill="#5c5249">RS-6426 (61 obras)</text>
+          </svg>
+        </div>
+      </section>
+
+      <h2>Hechos acreditados en contratos y omisiones</h2>
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Obra / Clave</th>
+              <th>Contrato / Convenio</th>
+              <th>Montos y hallazgo documental</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chilijapa (2024/FAISM062058)</td>
+              <td>MTG-ADJ-OBRA-FAISM-2024-062-058 / Mod. -051</td>
+              <td>Contrato $1,409,057.20 MXN; autorizado $1,410,416.18 MXN (IVA incl.). Plazo 29 may–06 ago 2024.</td>
+            </tr>
+            <tr>
+              <td>Tenango (2024/FAISM062043)</td>
+              <td>MTG-ADJ-OBRA-FAISM-2024-062-043 / Mod. -047</td>
+              <td>Monto original $1,317,998.01 MXN; ajuste en tabla de $881,244.00 y $883,115.20 MXN en desglose.</td>
+            </tr>
+            <tr>
+              <td>Amatitla (2024/FAISM062062)</td>
+              <td>SRFT HID240202372042</td>
+              <td>El acuerdo de admisión del RRAI 659/2026 registra omisión de contrato completo, anexos y catálogo.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Implicaciones jurídicas y de fiscalización</h2>
+      <div class="implicaciones">
+        <div class="card-imp">
+          <h3>1. Recepción tácita contractual</h3>
+          <p>El expediente contrasta la Cláusula Novena (20 días hábiles y recepción tácita) frente a la alegación de falta de recepción estatal en 2026.</p>
+        </div>
+        <div class="card-imp">
+          <h3>2. Reserva sobrevenida</h3>
+          <p>La reserva a 5 años (Acta 005) se acordó tras la admisión del recurso; el recurrente impugna su oportunidad y prueba de daño.</p>
+        </div>
+        <div class="card-imp">
+          <h3>3. Fianzas y responsabilidades</h3>
+          <p>La ausencia de recepción formal y finiquito incide en el cómputo de vicios ocultos y en posibles revisiones ante ASEH y Contraloría.</p>
+        </div>
+        <div class="card-imp">
+          <h3>4. Expediente paralelo</h3>
+          <p>El acervo consigna el cierre de instrucción en RRAI 651/2026, lo que evidencia litigio de transparencia en curso.</p>
+        </div>
+      </div>
+
+      <footer class="pie">
+        <p>Colectivo Iconnical · Lechuza Política · Basado en el expediente técnico RRAI 659/2026 y RRAI 651/2026 (sin datos personales protegidos).</p>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
