@@ -8,6 +8,7 @@ on:
       - "pauta/clientes/**"
       - "pauta/espacio2/**"
       - "opinion/notas/**"
+      - "notas-iconnical/notas/**"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sincronizar catalogos Maldeojo y Espacio 2
+      - name: Sincronizar catalogos Maldeojo, Espacio 2 e Iconnical
         run: |
           python3 - <<'PY'
           import json, pathlib, re
@@ -141,7 +142,6 @@ jobs:
                       "vigencia": "Mensual · Activo",
                   })
                   base_camp["html_destino"] = destino
-                  # Elegir portada principal disponible
                   img_elegida = (
                       imgs_cli.get("color-portada-md", {}).get("imagen_portada")
                       or next((v.get("imagen_portada") for v in imgs_cli.values() if v.get("imagen_portada")), None)
@@ -159,6 +159,44 @@ jobs:
           op_cat = root / "opinion/catalogo-opinion.json"
           if op_cat.exists():
               json.loads(op_cat.read_text(encoding="utf-8"))
+
+          # 4) Validar y sincronizar catalogo de Iconnical (no destructivo)
+          ico_dir = root / "notas-iconnical"
+          ico_cat = ico_dir / "catalogo-iconnical.json"
+          if ico_cat.exists():
+              data_ico = json.loads(ico_cat.read_text(encoding="utf-8"))
+              notas_ico = data_ico.get("notas", [])
+              notas_dir = ico_dir / "notas"
+              archivos_reales = {
+                  p.as_posix() for p in notas_dir.glob("*.html")
+              } if notas_dir.exists() else set()
+
+              vistos_ico = set()
+              for nota in notas_ico:
+                  archivo = nota.get("archivo", "")
+                  if archivo:
+                      nota["archivo_existe"] = archivo in archivos_reales
+                      vistos_ico.add(archivo)
+
+              for rel_html in sorted(archivos_reales - vistos_ico):
+                  folio_match = re.match(r".*/(ico-\d+)-", rel_html)
+                  folio = folio_match.group(1) if folio_match else pathlib.Path(rel_html).stem
+                  notas_ico.append({
+                      "id": folio,
+                      "seccion": "diversos",
+                      "etiqueta_seccion": "Diversos",
+                      "fecha": "",
+                      "titulo": f"Borrador {folio}",
+                      "resumen": "Pendiente de curaduria editorial.",
+                      "archivo": rel_html,
+                      "archivo_existe": True,
+                  })
+
+              data_ico["notas"] = notas_ico
+              ico_cat.write_text(
+                  json.dumps(data_ico, ensure_ascii=False, indent=2) + "\n",
+                  encoding="utf-8",
+              )
           PY
 
       - name: Sincronizar y validar rss.xml (con respaldo)
@@ -186,8 +224,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pauta/catalogo-maldeojo.json pauta/espacio2/catalogo-espacio2.json rss.xml 2>/dev/null || true
+          git add pauta/catalogo-maldeojo.json pauta/espacio2/catalogo-espacio2.json notas-iconnical/catalogo-iconnical.json rss.xml 2>/dev/null || true
           if ! git diff --staged --quiet; then
-            git commit -m "chore(sync): actualizar catalogos maldeojo/espacio2 y rss.xml"
+            git commit -m "chore(sync): actualizar catalogos maldeojo/espacio2/iconnical y rss.xml"
             git push
           fi
