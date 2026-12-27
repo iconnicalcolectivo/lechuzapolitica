@@ -4,15 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Sierra Olvidada | Colectivo Iconnical — Lechuza Política</title>
+  <meta name="description" content="Contraste en la Sierra Alta de Hidalgo: cinco municipios, cero fondo artesanal específico reportado, silencio en Molango, alertas de saqueo y ruta Corredor Artesanal.">
+
+  <!-- Open Graph / Compartir en Facebook y WhatsApp (ajustar dominio base si cambia) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lechuza Política · Colectivo Iconnical">
+  <meta property="og:title" content="La Sierra Olvidada — Contraste en la Sierra Alta de Hidalgo">
+  <meta property="og:description" content="Expediente técnico-jurídico y presupuestal sobre patrimonio, transparencia PNT, economía circular y Corredor Tepehua.">
+  <meta property="og:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-001.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-001.jpg">
+
   <link rel="stylesheet" href="../../assets/css/tipografia-lechuza.css">
   <style>
     :root {
       --bg: #faf8f5;
+      --surface: #ffffff;
       --ink: #241e19;
       --muted: #5c524a;
       --accent: #3d3128;
       --gold: #f4c95d;
       --line: #dfd7cc;
+      --teal: #0f766e;
+      --navy: #1e3a5f;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,10 +34,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: "Source Sans 3", system-ui, sans-serif;
-      line-height: 1.65;
+      line-height: 1.68;
     }
-
-    /* Barra superior con logo de lechuza centrado */
     .barra-retorno {
       background: var(--accent);
       color: #fff;
@@ -32,7 +44,9 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.88rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
     .barra-retorno a {
       color: var(--gold);
@@ -40,16 +54,16 @@
       font-weight: 700;
       white-space: nowrap;
       justify-self: start;
+      font-size: 0.9rem;
     }
     .logo-lechuza-centro {
       justify-self: center;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       line-height: 0;
     }
     .logo-lechuza-centro img {
-      height: 30px;
+      height: 28px;
       width: auto;
       display: block;
     }
@@ -57,30 +71,68 @@
       justify-self: end;
       white-space: nowrap;
       font-size: 0.84rem;
-      opacity: 0.95;
     }
-
     .contenedor {
-      max-width: 820px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3rem;
+      padding: 1.5rem 1rem 2.5rem;
     }
     .folio {
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
       margin: 0 0 0.4rem;
+      font-weight: 700;
     }
-    h1, h2 {
+    h1, h2, h3 {
       font-family: "Libre Baskerville", Georgia, serif;
       color: var(--accent);
       line-height: 1.25;
     }
-    h1 { font-size: clamp(1.75rem, 4vw, 2.35rem); margin: 0 0 0.6rem; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.4rem); margin: 0 0 0.6rem; }
     .bajada { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.25rem; }
 
-    /* Franja lateral vertical 50x500 px en escritorio */
+    .portada-nota {
+      margin: 0 0 1.5rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .portada-nota img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+    .portada-nota figcaption {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      padding: 0.85rem;
+    }
+    .kpi.oro { border-top-color: var(--gold); }
+    .kpi .num {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .kpi .lbl { font-size: 0.85rem; font-weight: 700; margin-top: 0.2rem; }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
     .cuerpo-con-banner {
       display: flex;
       align-items: flex-start;
@@ -100,32 +152,51 @@
       height: 500px;
       object-fit: cover;
     }
-    .contenido-principal {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
+    .contenido-principal { flex: 1 1 auto; min-width: 0; }
 
     .alerta-estado {
-      background: #fff;
+      background: #fffdf7;
       border-left: 4px solid var(--gold);
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-left-width: 4px;
       padding: 0.9rem 1rem;
       margin: 0 0 1.25rem;
       font-size: 0.95rem;
     }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { display: block; width: 100%; min-width: 540px; height: auto; }
+
+    .escenarios {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .esc {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.95rem 1rem;
+    }
+    .esc.a { border-top: 4px solid var(--teal); }
+    .esc.b { border-top: 4px solid #9a4a1c; }
+
     .tabla-wrap {
       overflow-x: auto;
-      margin: 1rem 0 1.5rem;
       border: 1px solid var(--line);
-      background: #fff;
+      background: var(--surface);
+      margin: 1rem 0 1.5rem;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 520px;
-      font-size: 0.92rem;
+      min-width: 560px;
+      font-size: 0.9rem;
     }
     th, td {
       padding: 0.65rem 0.75rem;
@@ -133,30 +204,61 @@
       text-align: left;
       vertical-align: top;
     }
-    th { background: var(--accent); color: #fff; font-weight: 700; }
-    .pie-nota {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    th { background: var(--accent); color: #fff; }
 
+    /* Compartir + Ficha institucional inferior */
+    .barra-compartir {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.95rem 1rem;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .barra-compartir strong { font-size: 0.95rem; color: var(--accent); }
+    .botones-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-share {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .btn-share.secundario {
+      background: transparent;
+      color: var(--accent);
+    }
+    .ficha-oscura {
+      background: #1d1713;
+      color: #f5f2ed;
+      padding: 1.15rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .ficha-oscura-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .ficha-oscura .licencia { color: var(--gold); font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .escenarios { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
-      .barra-retorno {
-        padding: 0.55rem 0.75rem;
-        font-size: 0.8rem;
-      }
-      .logo-lechuza-centro img {
-        height: 26px;
-      }
-      /* En móvil ocultamos la franja 50x500 para no romper el ritmo de lectura */
-      .banner-sierra-vertical {
-        display: none;
-      }
-      .contenido-principal {
-        width: 100%;
-      }
+      .banner-sierra-vertical { display: none; }
+      .barra-retorno { padding: 0.55rem 0.75rem; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -164,7 +266,7 @@
   <nav class="barra-retorno" aria-label="Navegación de retorno">
     <a href="../../index.html">← Portada</a>
     <span class="logo-lechuza-centro">
-      <img src="micro-logo-owl.jpg" alt="Logo Lechuza Política">
+      <img src="../assets/img/mini-logo-owl.png" alt="Logo Lechuza Política">
     </span>
     <span class="folio-barra">ICO-0001</span>
   </nav>
@@ -172,10 +274,38 @@
   <main class="contenedor">
     <article class="nota-iconnical" data-folio="ICO-0001" data-seccion="medio-ambiente">
       <header>
-        <p class="folio">ICO-0001 · Sierra Alta de Hidalgo</p>
+        <p class="folio">ICO-0001 · Investigación cultural y presupuestal · Sierra Alta de Hidalgo</p>
         <h1>La Sierra Olvidada</h1>
-        <p class="bajada">Un expediente serrano reúne antecedentes históricos y alertas de saqueo en cinco municipios de Hidalgo, y plantea turismo biocultural con economía circular.</p>
+        <p class="bajada">Contraste en cinco municipios: cero fondo artesanal específico reportado, silencio de Molango, alertas de saqueo y la propuesta del Corredor Artesanal.</p>
       </header>
+
+      <figure class="portada-nota">
+        <img src="../assets/img/port-ico-001.jpg" alt="Portada editorial de La Sierra Olvidada" loading="eager">
+        <figcaption>Portada individual: port-ico-001.jpg · Cobertura regional sobre patrimonio biocultural y transparencia.</figcaption>
+      </figure>
+
+      <section class="kpi-grid" aria-label="Indicadores del expediente">
+        <div class="kpi">
+          <div class="num">5 Municipios</div>
+          <div class="lbl">Cobertura regional</div>
+          <div class="sub">4 con gestión activa; Molango sin respuesta</div>
+        </div>
+        <div class="kpi oro">
+          <div class="num">$0.00</div>
+          <div class="lbl">Fondo artesanal</div>
+          <div class="sub">Reconocido en folio PNT 5326</div>
+        </div>
+        <div class="kpi">
+          <div class="num">4 Ejes</div>
+          <div class="lbl">Corredor + Yolitli</div>
+          <div class="sub">Café, certificación, ruta y escuela[cite: 16]</div>
+        </div>
+        <div class="kpi">
+          <div class="num">S. XVI / Prehisp.</div>
+          <div class="lbl">Patrimonio en riesgo</div>
+          <div class="sub">Alertas de saqueo [POR VERIFICAR]</div>
+        </div>
+      </section>
 
       <div class="cuerpo-con-banner">
         <figure class="banner-sierra-vertical">
@@ -188,81 +318,130 @@
 
         <div class="contenido-principal">
           <div class="alerta-estado">
-            <strong>Criterio de verificación:</strong> Los registros de catálogo citados en el expediente corresponden a antecedentes documentales [documental]; los reportes de saqueo recientes figuran como alertas comunitarias <strong>[POR VERIFICAR]</strong> ante inspección oficial.
+            <strong>Trazabilidad y resguardo:</strong> Se omite el nombre del colectivo promotor y de personas para conservar el cortafuegos editorial, y no se publican coordenadas ni rutas de acceso a sitios arqueológicos. Los reportes recientes de saqueo permanecen como <strong>[POR VERIFICAR]</strong>.
           </div>
 
-          <h2>Hallazgos y diagnóstico</h2>
-          <p>Un colectivo serrano integró el expediente intermunicipal <em>La Sierra Olvidada</em> para documentar el deterioro de bienes culturales y proponer una ruta de rescate en <strong>Tepehuacán de Guerrero, Molango de Escamilla, Tlanchinol, Xochicoatlán y Lolotla</strong> [documental].</p>
-          <p>El documento retoma referencias del Catálogo del Patrimonio Cultural del Estado de Hidalgo (1991) sobre fundaciones del siglo XVI, rasgos tequitqui y espadañas atriales consideradas raras en la entidad, además de advertir sobre montículos afectados por extracción de piedra y alteraciones constructivas [documental].</p>
+          <h2>Crónica del contraste: entre la memoria viva y la ventanilla</h2>
+          <p>Entre agosto y diciembre de 2026, un colectivo serrano sistematizó solicitudes en la Plataforma Nacional de Transparencia (PNT), oficios municipales y diagnósticos territoriales en <strong>#Tepehuacán de Guerrero, #Molango de Escamilla, #Tlanchinol, #Xochicoatlán y #Lolotla</strong>. El expediente expone una fractura conocida en la montaña: mientras oficios artesanales —alfarería con arcilla de Tecuajé, máscaras, cestería de Xantolo y laudería— pierden relevo generacional, las respuestas oficiales muestran asimetrías presupuestales.</p>
+          <p>En Tepehuacán de Guerrero, la contestación al folio <code>130224600005326</code> admite que no existe un fondo específico para artesanos (los apoyos dependen de ayudas sociales, fuera de FAISM y FORTAMUN) y remite contratos de ferias y eventos a consulta física directa. En Tlanchinol, el acervo documenta respuestas de transparencia y contratos de gasto corriente/ceremonial (como servicios y sonorización), mientras que en Molango no consta respuesta al expediente regional.</p>
 
-          <h2>Activos y alertas por municipio</h2>
+          <section class="panel" aria-label="Secuencia documental 2026">
+            <h3>Secuencia documental (ago.–dic. 2026)</h3>
+            <div class="svg-box">
+              <svg viewBox="0 0 760 115" role="img" aria-label="Línea de tiempo de gestiones y respuestas 2026">
+                <line x1="65" y1="54" x2="695" y2="54" stroke="#3d3128" stroke-width="3"/>
+                <circle cx="95" cy="54" r="8" fill="#0f766e"/>
+                <text x="95" y="28" text-anchor="middle" font-size="11" font-weight="700">22–30 Ago</text>
+                <text x="95" y="84" text-anchor="middle" font-size="10.5" fill="#5c524a">Propuesta y Corredor Artesanal</text>
+                <circle cx="290" cy="54" r="8" fill="#1e3a5f"/>
+                <text x="290" y="28" text-anchor="middle" font-size="11" font-weight="700">19 Oct</text>
+                <text x="290" y="84" text-anchor="middle" font-size="10.5" fill="#5c524a">PNT Tlanchinol</text>
+                <circle cx="485" cy="54" r="8" fill="#f4c95d" stroke="#3d3128" stroke-width="2"/>
+                <text x="485" y="28" text-anchor="middle" font-size="11" font-weight="700">17–27 Nov</text>
+                <text x="485" y="84" text-anchor="middle" font-size="10.5" fill="#5c524a">Comité y Oficio 00135</text>
+                <circle cx="665" cy="54" r="8" fill="#3d3128"/>
+                <text x="665" y="28" text-anchor="middle" font-size="11" font-weight="700">25–26 Dic</text>
+                <text x="665" y="84" text-anchor="middle" font-size="10.5" fill="#5c524a">Expediente 5 mpios.</text>
+              </svg>
+            </div>
+          </section>
+
+          <h2>Ejes del Corredor Tepehua y vinculación con la Propuesta Ciudadana</h2>
+          <p>El expediente plantea articular el rescate cultural con cuatro ejes —Asociación del Café Tepehua, certificación de origen, ruta arqueológica e hídrica, y escuela de campo— bajo cláusula de vinculación con el Proyecto Yolitli (economía circular, cero basura y mitigación ambiental en el distrito manganesífero).</p>
+
+          <div class="escenarios">
+            <div class="esc a">
+              <h3>Escenario A: Implementación articulada</h3>
+              <p>Protocolos de mitigación y metalurgia verde, diversificación cafetalera/artesanal y delimitación preventiva con INAH y asambleas comunitarias.</p>
+            </div>
+            <div class="esc b">
+              <h3>Escenario B: Silencio institucional</h3>
+              <p>El silencio de Molango fragmenta la continuidad intermunicipal, debilita gestiones federales y deja expuestos bienes atriales y montículos.</p>
+            </div>
+          </div>
+
+          <h2>Matriz resumida por municipio</h2>
           <div class="tabla-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Municipio</th>
-                  <th>Eje documentado</th>
-                  <th>Riesgo / Estatus</th>
+                  <th>Hallazgo clave del expediente</th>
+                  <th>Estatus / Riesgo</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Tepehuacán de Guerrero</td>
-                  <td>Montículos en Xilitla (Cuenaxtla), Parroquia de Santiago y reportes en Acoyotla, Talñica y Xochimilco.</td>
-                  <td>Saqueo reportado <strong>[POR VERIFICAR]</strong>; alteración de techumbres.</td>
+                  <td>Folio 5326 sin fondo artesanal específico; ferias en consulta física; alertas en Acoyotla, Talñica, Xochimilco y Xilitla.</td>
+                  <td><strong>[POR VERIFICAR]</strong> en saqueos</td>
                 </tr>
                 <tr>
                   <td>Molango de Escamilla</td>
-                  <td>Espadañas atriales y vestigios de la ruta serrana.</td>
-                  <td>Intemperismo y falta de conservación preventiva.</td>
+                  <td>Sin respuesta registrada en el expediente regional; espadañas atriales y montículos de Ixcotla.</td>
+                  <td>Omisión de respuesta</td>
                 </tr>
                 <tr>
                   <td>Tlanchinol</td>
-                  <td>Templo del siglo XVI, espadañas atriales y arquitectura vernácula.</td>
-                  <td>Revaloración pendiente y resguardo de atrios.</td>
+                  <td>Solicitud PNT 130225600002926, Acta 04/SCT y Oficio 00135/2026; contratos de gasto corriente/ceremonial.</td>
+                  <td>Documentado</td>
                 </tr>
                 <tr>
-                  <td>Lolotla</td>
-                  <td>Bienes culturales registrados y talleres artesanales.</td>
-                  <td>Rezagos de mantenimiento y vulnerabilidad económica.</td>
-                </tr>
-                <tr>
-                  <td>Xochicoatlán</td>
-                  <td>Nodo geográfico y cultural en cartografía estatal.</td>
-                  <td>Falta de cédulas de campo actualizadas.</td>
+                  <td>Lolotla y Xochicoatlán</td>
+                  <td>Oficios artesanales, laudería y nodo cartográfico sin cédula de campo actualizada.</td>
+                  <td>Rezago preventivo</td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-          <h2>Ruta propuesta: economía circular y gestión</h2>
-          <p>La propuesta vincula circuitos de turismo biocultural de bajo impacto con manejo de residuos sólidos urbanos (RSU), compostaje de subproductos cafetaleros y consulta previa en asambleas comunitarias [documental]. En el plano institucional, plantea exhortos municipales y dictámenes técnicos ante el INAH, la Secretaría de Cultura estatal y dependencias de fomento.</p>
-
-          <h2>Riesgos y depuración</h2>
-          <p>Por protocolo anti-saqueo, esta nota omite coordenadas y rutas de acceso a sitios o montículos, y no atribuye responsabilidades penales ni autoría individual más allá del expediente revisado.</p>
-
-          <footer class="pie-nota">
-            <p>Colectivo Iconnical · Lechuza Política · Resguardo editorial sin datos personales ni pauta incrustada.</p>
-          </footer>
         </div>
       </div>
+
+      <!-- Botones para compartir justo encima de la ficha oscura -->
+      <section class="barra-compartir" aria-label="Compartir esta nota">
+        <strong>Compartir en redes y estado:</strong>
+        <div class="botones-share">
+          <a class="btn-share" id="share-fb" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="btn-share" id="share-x" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="btn-share" id="share-wa" target="_blank" rel="noopener noreferrer">WhatsApp / Estado</a>
+          <button class="btn-share secundario" type="button" id="btn-copiar">Copiar enlace</button>
+        </div>
+      </section>
     </article>
   </main>
 
-  <script id="meta-nota" type="application/json">
-    {
-      "folio": "ICO-0001",
-      "titulo": "La Sierra Olvidada",
-      "seccion": "medio-ambiente",
-      "banner": "notas-iconnical/assets/img/sierra-50x500px-01.jpg",
-      "orientacion": "vertical-50x500",
-      "anonimizacion": {
-        "colectivo_promotor": "omitido (un colectivo serrano)",
-        "personas": "omitidas",
-        "coordenadas_sitios": "omitidas"
-      },
-      "verificacion": "parcial-por-verificar"
-    }
+  <!-- Ficha institucional oscura con licencia al pie -->
+  <footer class="ficha-oscura" role="contentinfo">
+    <div class="ficha-oscura-inner">
+      <div>
+        <strong>Lechuza Política · Colectivo Iconnical</strong><br>
+        Folio ICO-0001 · Carril editorial / notas-iconnical
+      </div>
+      <div>
+        <span class="licencia">Licencia CC BY-NC-SA 4.0</span><br>
+        Sin pauta incrustada · Trazabilidad documental
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const url = encodeURIComponent(window.location.href);
+      const texto = encodeURIComponent("La Sierra Olvidada (ICO-0001) — Lechuza Política / Colectivo Iconnical");
+      document.getElementById("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+      document.getElementById("share-x").href = "https://twitter.com/intent/tweet?text=" + texto + "&url=" + url;
+      document.getElementById("share-wa").href = "https://api.whatsapp.com/send?text=" + texto + "%20" + url;
+      const btn = document.getElementById("btn-copiar");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = "¡Copiado!";
+          setTimeout(() => { btn.textContent = "Copiar enlace"; }, 1800);
+        } catch (_) {
+          btn.textContent = "Copia desde barra";
+        }
+      });
+    })();
   </script>
 </body>
 </html>
