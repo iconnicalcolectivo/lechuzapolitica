@@ -4,7 +4,7 @@
   const tabsHost = document.getElementById("ico-tabs");
   if (!host || !listHost) return;
 
-  const CATALOGO_URL = "notas-iconnical/catalogo-iconnical.json";
+  const CATALOGO_URL = "../notas-iconnical/catalogo-iconnical.json";
   let secciones = [];
   let notas = [];
   let seccionActiva = "todas";
