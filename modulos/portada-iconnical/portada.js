@@ -25,8 +25,8 @@
     host.innerHTML =
       '<article class="zona-captura primera-plana-iconnical">' +
         '<div class="primera-plana-iconnical__meta">' +
-          '<span>' + esc((data.colectivo || "Colectivo Iconnical") + " · Primera plana") + "</span>" +
-          '<span>' + esc((ultima.id || "").toUpperCase() + (ultima.fecha ? " · " + ultima.fecha : "")) + "</span>" +
+          "<span>" + esc((data.colectivo || "Colectivo Iconnical") + " · Primera plana") + "</span>" +
+          "<span>" + esc((ultima.id || "").toUpperCase() + (ultima.fecha ? " · " + ultima.fecha : "")) + "</span>" +
         "</div>" +
         '<p class="primera-plana-iconnical__seccion">' + esc(ultima.etiqueta_seccion || ultima.seccion || "Iconnical") + "</p>" +
         '<h2 class="primera-plana-iconnical__titulo">' + esc(ultima.titulo || "Sin título") + "</h2>" +
@@ -53,7 +53,6 @@
       }
     })
     .catch(function () {
-      // Respaldo: conserva mensaje seguro sin romper el resto del index
       if (!host.innerHTML.trim()) {
         host.innerHTML = '<div class="zona-captura"><p>Primera plana en respaldo local.</p></div>';
       }
