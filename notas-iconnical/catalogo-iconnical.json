@@ -23,6 +23,10 @@
       "id": "diversos",
       "nombre": "Diversos"
     }
+    {
+      "id": "notas-regionales",
+      "nombre": "notas-regionales"
+    }
   ],
   "notas": [
     {
@@ -37,21 +41,21 @@
     },
     {
       "id": "ico-0002",
-      "seccion": "diversos",
-      "etiqueta_seccion": "Diversos",
-      "fecha": "",
-      "titulo": "Borrador ico-0002",
-      "resumen": "Pendiente de curaduria editorial.",
+      "seccion": "notas-regionales",
+      "etiqueta_seccion": "Notas Regionales",
+      "fecha": "2026-12-26",
+      "titulo": "61 obras FAISM sin recepcionar y reserva de 5 años bajo escrutinio.",
+      "resumen": "Del vencimiento contractual en agosto de 2024 al oficio RS-6426 de diciembre de 2026: cómo un expediente sobre estufas ecológicas destapó un rezago generalizado y un choque ante el ITAIH.",
       "archivo": "notas-iconnical/notas/ico-0002-obras-sin-recepcionar-faism.html",
       "archivo_existe": true
     },
     {
       "id": "ico-0003",
-      "seccion": "diversos",
-      "etiqueta_seccion": "Diversos",
-      "fecha": "",
-      "titulo": "Borrador ico-0003",
-      "resumen": "Pendiente de curaduria editorial.",
+      "seccion": "notas-regionales",
+      "etiqueta_seccion": "Notas Regionales",
+      "fecha": "2026-12-27",
+      "titulo": "Seguridad en la Sierra Alta: un tema pendiente.",
+      "resumen": "Qué pasa cuando la ciudadanía pregunta por policías, patrullas y seguros en siete municipios: entre reservas de información y carencias que salen a la luz.",
       "archivo": "notas-iconnical/notas/ico-0003-seguridad-sierra-alta-pendiente.html",
       "archivo_existe": true
     }
