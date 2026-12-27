@@ -4,6 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ICO-003 | Seguridad en la Sierra Alta: un tema pendiente — Lechuza Política</title>
+  <meta name="description" content="Auditoría ciudadana en 7 municipios de Hidalgo: reservas de información, 0% de seguridad social reportada en Calnali y Pacula, y brechas en certificación policial.">
+
+  <!-- Open Graph / Compartir en Facebook y WhatsApp -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lechuza Política · Colectivo Iconnical">
+  <meta property="og:title" content="Seguridad en la Sierra Alta: un tema pendiente">
+  <meta property="og:description" content="Crónica y auditoría PNT sobre seguridad pública, reservas y condiciones laborales en siete municipios de Hidalgo.">
+  <meta property="og:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-003.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-003.jpg">
+
   <link rel="stylesheet" href="../../assets/css/tipografia-lechuza.css">
   <style>
     :root {
@@ -29,7 +40,7 @@
     .barra-top {
       background: var(--cafe);
       color: #fff;
-      padding: 0.7rem 1rem;
+      padding: 0.65rem 1rem;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -46,23 +57,20 @@
       white-space: nowrap;
       justify-self: start;
     }
-    .marca-centro {
+    .logo-centro {
+      justify-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      justify-self: center;
-      font-family: "Libre Baskerville", Georgia, serif;
-      font-size: 0.92rem;
-      white-space: nowrap;
+      line-height: 0;
     }
-    .marca-centro img {
-      height: 26px;
+    .logo-centro img {
+      height: 28px;
       width: auto;
       display: block;
     }
     .folio-top {
       justify-self: end;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.04em;
       color: #f3ece2;
       white-space: nowrap;
@@ -70,7 +78,7 @@
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3.5rem;
+      padding: 1.5rem 1rem 2.5rem;
     }
     .kicker {
       font-size: 0.82rem;
@@ -86,7 +94,25 @@
       line-height: 1.25;
     }
     h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); margin: 0 0 0.65rem; }
-    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.4rem; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.35rem; }
+
+    .portada-nota {
+      margin: 0 0 1.5rem;
+      border: 1px solid var(--borde);
+      background: var(--surface);
+    }
+    .portada-nota img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+    .portada-nota figcaption {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--borde);
+    }
 
     .kpi-grid {
       display: grid;
@@ -120,9 +146,8 @@
     .cronica {
       background: var(--surface);
       border-left: 4px solid var(--oro);
-      border-top: 1px solid var(--borde);
-      border-right: 1px solid var(--borde);
-      border-bottom: 1px solid var(--borde);
+      border: 1px solid var(--borde);
+      border-left-width: 4px;
       padding: 1rem 1.15rem;
       margin: 1.25rem 0 1.75rem;
     }
@@ -136,17 +161,6 @@
     .panel-nota { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--muted); }
     .svg-box { width: 100%; overflow-x: auto; }
     .svg-box svg { display: block; width: 100%; min-width: 580px; height: auto; }
-
-    .slot-imagen {
-      margin: 1.25rem 0 1.75rem;
-      border: 1.5px dashed #b9aa99;
-      background: #f5f1ea;
-      padding: 1rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .slot-imagen strong { color: var(--cafe); display: block; margin-bottom: 0.25rem; }
 
     .tabla-wrap {
       overflow-x: auto;
@@ -169,40 +183,79 @@
     th { background: var(--cafe); color: #fff; font-weight: 700; }
     .retos { padding-left: 1.2rem; margin: 0.6rem 0 1.5rem; }
     .retos li { margin-bottom: 0.55rem; }
-    footer.pie {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--borde);
-      font-size: 0.88rem;
-      color: var(--muted);
+
+    /* Barra para compartir + Ficha institucional oscura */
+    .barra-compartir {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      padding: 0.95rem 1rem;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
     }
+    .barra-compartir strong { font-size: 0.95rem; color: var(--cafe); }
+    .botones-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-share {
+      border: 1px solid var(--cafe);
+      background: var(--cafe);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .btn-share.secundario { background: transparent; color: var(--cafe); }
+    .ficha-oscura {
+      background: #1d1713;
+      color: #f5f2ed;
+      padding: 1.15rem 1rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .ficha-oscura-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .ficha-oscura .licencia { color: var(--oro); font-weight: 700; }
 
     @media (max-width: 760px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 520px) {
-      .marca-centro span { display: none; }
-      .barra-top { padding: 0.6rem 0.75rem; }
+      .barra-top { padding: 0.55rem 0.75rem; font-size: 0.82rem; }
     }
   </style>
 </head>
 <body>
   <nav class="barra-top" aria-label="Navegación">
     <a href="../../index.html">← Portada</a>
-    <div class="marca-centro">
-      <img src="../../assets/img/emblema-iconnical/Wt-logo-owl.png" alt="Logo Lechuza Política">
-      <span>Iconnical</span>
-    </div>
-    <span class="folio-top">ICO-003</span>
+    <span class="logo-centro">
+      <img src="../assets/img/mini-logo-owl.png" alt="Logo Lechuza Política">
+    </span>
+    <span class="folio-top">ICO-0003</span>
   </nav>
 
   <main class="wrap">
-    <article data-folio="ICO-003" data-seccion="diversos">
+    <article data-folio="ICO-0003" data-seccion="diversos">
       <header>
         <p class="kicker">Auditoría ciudadana · PNT Hidalgo · Diciembre 2026</p>
         <h1>Seguridad en la Sierra Alta: un tema pendiente</h1>
         <p class="lead">Qué pasa cuando la ciudadanía pregunta por policías, patrullas y seguros en siete municipios: entre reservas de información y carencias que salen a la luz.</p>
       </header>
+
+      <figure class="portada-nota">
+        <img src="../assets/img/port-ico-003.jpg" alt="Portada editorial de ICO-003 sobre seguridad pública en la Sierra Alta" loading="eager">
+        <figcaption>Portada individual: port-ico-003.jpg · Auditoría ciudadana sobre seguridad pública y marco normativo (diciembre 2026).</figcaption>
+      </figure>
 
       <section class="kpi-grid" aria-label="Resumen de hallazgos">
         <div class="kpi">
@@ -218,7 +271,7 @@
         <div class="kpi">
           <div class="lbl">Seguridad social y vida</div>
           <div class="num">0% cobertura</div>
-          <div class="sub">Calnali y Pacula reportan ausencia de IMSS/ISSSTE o pólizas</div>
+          <div class="sub">Calnali y Pacula confirman ausencia de pólizas e IMSS/ISSSTE</div>
         </div>
         <div class="kpi">
           <div class="lbl">Certificación en Calnali</div>
@@ -229,14 +282,9 @@
 
       <section class="cronica" aria-label="Relato de la auditoría">
         <h2>La historia detrás de los folios</h2>
-        <p>En la Sierra Alta de Hidalgo, la conversación sobre seguridad suele dividirse entre el miedo cotidiano y los comunicados oficiales. A mediados de noviembre de 2026, una auditoría ciudadana ingresó solicitudes en la Plataforma Nacional de Transparencia (PNT) con cuatro preguntas prácticas: cuántos policías hay, qué protección social tienen, con qué equipo trabajan y qué certificaciones cumplen[cite: 12, 13, 14].</p>
-        <p>Entre el 30 de noviembre y el 14 de diciembre llegaron las respuestas[cite: 13, 15]. En varios ayuntamientos la puerta se cerró bajo el argumento de riesgo operativo; en otros, los propios oficios dejaron ver una realidad incómoda: corporaciones que sostienen turnos largos con plantillas incompletas y sin red de seguridad social[cite: 13, 14, 15].</p>
+        <p>En la Sierra Alta de Hidalgo, la conversación sobre seguridad suele dividirse entre el miedo cotidiano y los comunicados oficiales. A mediados de noviembre de 2026, una auditoría ciudadana ingresó solicitudes en la Plataforma Nacional de Transparencia (PNT) con cuatro ejes comparables: estado de fuerza, seguridad social, equipamiento y certificación.</p>
+        <p>Entre el 30 de noviembre y el 14 de diciembre llegaron las contestaciones. En varios ayuntamientos la puerta se cerró bajo argumentos de vulnerabilidad operativa; en otros, los oficios expusieron turnos de 24×24 horas, plantillas incompletas y ausencia de afiliación formal a seguridad social.</p>
       </section>
-
-      <figure class="slot-imagen" data-slot="banner-ico-003">
-        <strong>Espacio reservado para imagen editorial de apertura (ICO-003)</strong>
-        <span>Sustituir por archivo en <code>notas-iconnical/assets/img/</code> cuando se cargue la imagen.</span>
-      </figure>
 
       <h2>Mapa de respuestas por municipio</h2>
       <div class="tabla-wrap">
@@ -252,37 +300,37 @@
             <tr>
               <td>Zacualtipán de Ángeles</td>
               <td>Reserva total (hasta 5 años)</td>
-              <td>Comité confirma reserva (Res. 33/2026) invocando Art. 113 fracc. I LGTAIP[cite: 13, 15].</td>
+              <td>Comité confirma reserva (Resolución 33/2026) bajo Art. 113 fracc. I LGTAIP.</td>
             </tr>
             <tr>
               <td>Chapulhuacán</td>
               <td>Reserva / restricción</td>
-              <td>Alega riesgo a capacidad de respuesta por estado de fuerza, equipo y patrullas[cite: 14, 15].</td>
+              <td>Alega riesgo a capacidad de respuesta por estado de fuerza, equipo y patrullas.</td>
             </tr>
             <tr>
               <td>La Misión</td>
               <td>Reserva parcial (6 meses)</td>
-              <td>Clasificación temporal bajo argumentos de vulnerabilidad operativa[cite: 14, 15].</td>
+              <td>Clasificación temporal bajo argumentos de vulnerabilidad operativa.</td>
             </tr>
             <tr>
               <td>Lolotla</td>
               <td>Modificación de reserva</td>
-              <td>Comité ajusta propuesta (PMLH/80/2026) tras exposición de Seguridad Pública[cite: 14, 15].</td>
+              <td>Comité modifica propuesta (PMLH/80/2026) tras exposición de Seguridad Pública.</td>
             </tr>
             <tr>
               <td>Calnali</td>
               <td>Entrega sustantiva</td>
-              <td>22 operativos en turnos 24×24 (vs. 31 plazas); comodato balístico vence sept. 2027[cite: 14, 15].</td>
+              <td>22 operativos en 24×24 (vs. 31 plazas); comodato balístico vence sept. 2027; 5 con CUP.</td>
             </tr>
             <tr>
               <td>Pacula</td>
               <td>Inexistencia parcial + entrega</td>
-              <td>Reporta inexistencia de seguros/IMSS/ISSSTE, chalecos, radios y fornituras; entrega uniformes[cite: 14, 15].</td>
+              <td>Inexistencia de seguros/IMSS/ISSSTE, chalecos, radios y fornituras; entrega uniformes.</td>
             </tr>
             <tr>
               <td>Tlanchinol</td>
               <td>Entrega contable</td>
-              <td>Pólizas de vestuario y uniformes por $201,173.00 en gasto corriente[cite: 14, 15].</td>
+              <td>Pólizas de vestuario y uniformes (Compra 701) por $201,173.00 en gasto corriente.</td>
             </tr>
           </tbody>
         </table>
@@ -290,7 +338,7 @@
 
       <section class="panel" aria-labelledby="tit-brecha">
         <h2 id="tit-brecha" class="panel-titulo">Calnali (2026): brecha entre plazas, certificación y seguridad social</h2>
-        <p class="panel-nota">Fuente: Oficio CAL/UTM/157/2026 (folio 130219700004326)[cite: 14, 15].</p>
+        <p class="panel-nota">Fuente: Oficio CAL/UTM/157/2026 (folio 130219700004326).</p>
         <div class="svg-box">
           <svg viewBox="0 0 780 280" role="img" aria-label="Gráfica de barras de Calnali 2026">
             <line x1="65" y1="210" x2="750" y2="210" stroke="#475569" stroke-width="1.5"/>
@@ -318,26 +366,25 @@
 
       <section class="panel" aria-labelledby="tit-sueldos">
         <h2 id="tit-sueldos" class="panel-titulo">Calnali (Tabulador 2026): remuneración mensual bruto vs. neto</h2>
-        <p class="panel-nota">Sin prestaciones adicionales ni seguridad social reportada[cite: 15].</p>
+        <p class="panel-nota">Sin prestaciones adicionales ni seguridad social reportada.</p>
         <div class="svg-box">
           <svg viewBox="0 0 780 265" role="img" aria-label="Gráfica comparativa de sueldos en Calnali">
             <line x1="70" y1="205" x2="750" y2="205" stroke="#475569" stroke-width="1.5"/>
-            <!-- Director: 18,800 / 16,648 -->
             <rect x="105" y="45" width="44" height="160" fill="#1e3a5f"/>
             <rect x="153" y="63" width="44" height="142" fill="#9a4a1c"/>
             <text x="151" y="36" text-anchor="middle" font-size="11" font-weight="700">$18.8k / $16.6k</text>
             <text x="151" y="226" text-anchor="middle" font-size="11">Director (1)</text>
-            <!-- Comandante: 12,416 / 11,419 -->
+
             <rect x="275" y="99" width="44" height="106" fill="#1e3a5f"/>
             <rect x="323" y="108" width="44" height="97" fill="#9a4a1c"/>
             <text x="321" y="90" text-anchor="middle" font-size="11" font-weight="700">$12.4k / $11.4k</text>
             <text x="321" y="226" text-anchor="middle" font-size="11">Comandante (2)</text>
-            <!-- Policía: 10,506 / 10,011 -->
+
             <rect x="445" y="116" width="44" height="89" fill="#1e3a5f"/>
             <rect x="493" y="120" width="44" height="85" fill="#9a4a1c"/>
             <text x="491" y="107" text-anchor="middle" font-size="11" font-weight="700">$10.5k / $10.0k</text>
             <text x="491" y="226" text-anchor="middle" font-size="11">Policía (2)</text>
-            <!-- Operativo: 8,686 / 8,095 -->
+
             <rect x="615" y="131" width="44" height="74" fill="#1e3a5f"/>
             <rect x="663" y="136" width="44" height="69" fill="#9a4a1c"/>
             <text x="661" y="122" text-anchor="middle" font-size="11" font-weight="700">$8.7k / $8.1k</text>
@@ -348,17 +395,56 @@
 
       <h2>Cinco retos que quedan abiertos</h2>
       <ol class="retos">
-        <li>Impugnar reservas extensas cuando se trate de presupuestos, contratos o estadísticas agregadas[cite: 15].</li>
-        <li>Regularizar afiliación a seguridad social y seguros de vida conforme al marco constitucional[cite: 12, 15].</li>
-        <li>Dar seguimiento a CUP, control de confianza y vencimiento de comodatos balísticos (septiembre de 2027)[cite: 14, 15].</li>
-        <li>Auditar plazas vacantes y compras reportadas contablemente[cite: 14, 15].</li>
-        <li>Sumar a Protección Civil municipal en la siguiente ronda de solicitudes PNT[cite: 12, 15].</li>
+        <li>¿Quién debe de responder por el derecho de la ciudadanía a saber?.</li>
+        <li>¿En quiénes recae la afiliación a seguridad social y seguros de vida conforme al marco constitucional?.</li>
+        <li>Dar seguimiento a CUP, control de confianza y vencimiento de comodatos balísticos (septiembre de 2027).</li>
+        <li>¿Quiénes responden por las plazas vacantes y compras reportadas contablemente?.</li>
+        <li>¿Quién debe de dignificar con reglas justas el trabajo de policía municipal? .</li>
       </ol>
 
-      <footer class="pie">
-        <p>Colectivo Iconnical · Lechuza Política · Nota metodológica: dos archivos del cuaderno original no arrojaron texto legible y se excluyeron datos sensibles de contacto[cite: 12, 15, 20].</p>
-      </footer>
+      <section class="barra-compartir" aria-label="Compartir esta nota">
+        <strong>Compartir en redes y estado:</strong>
+        <div class="botones-share">
+          <a class="btn-share" id="share-fb" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="btn-share" id="share-x" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="btn-share" id="share-wa" target="_blank" rel="noopener noreferrer">WhatsApp / Estado</a>
+          <button class="btn-share secundario" type="button" id="btn-copiar">Copiar enlace</button>
+        </div>
+      </section>
     </article>
   </main>
+
+  <footer class="ficha-oscura" role="contentinfo">
+    <div class="ficha-oscura-inner">
+      <div>
+        <strong>Lechuza Política · Colectivo Iconnical</strong><br>
+        Folio ICO-0003 · Carril editorial / notas-iconnical
+      </div>
+      <div>
+        <span class="licencia">Licencia CC BY-NC-SA 4.0</span><br>
+        Sin pauta incrustada · Nota metodológica: dos archivos del cuaderno original no arrojaron texto legible.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const url = encodeURIComponent(window.location.href);
+      const texto = encodeURIComponent("Seguridad en la Sierra Alta: un tema pendiente (ICO-0003) — Lechuza Política / Colectivo Iconnical");
+      document.getElementById("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+      document.getElementById("share-x").href = "https://twitter.com/intent/tweet?text=" + texto + "&url=" + url;
+      document.getElementById("share-wa").href = "https://api.whatsapp.com/send?text=" + texto + "%20" + url;
+      const btn = document.getElementById("btn-copiar");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = "¡Copiado!";
+          setTimeout(() => { btn.textContent = "Copiar enlace"; }, 1800);
+        } catch (_) {
+          btn.textContent = "Copia desde barra";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
