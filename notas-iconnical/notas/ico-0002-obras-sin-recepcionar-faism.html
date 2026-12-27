@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ICO-002 | Obras FAISM sin recepcionar y reserva en Tepehuacán — Lechuza Política</title>
+  <title>ICO-002 | 61 obras FAISM sin recepcionar y reserva de 5 años — Lechuza Política</title>
+  <meta name="description" content="Crónica y auditoría documental sobre los recursos RRAI 659/2026 y RRAI 651/2026 en Tepehuacán de Guerrero: 61 obras FAISM sin recepcionar y reserva de 5 años.">
+
+  <!-- Open Graph / Compartir en Facebook y WhatsApp -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lechuza Política · Colectivo Iconnical">
+  <meta property="og:title" content="61 obras FAISM sin recepcionar y reserva de 5 años en Tepehuacán">
+  <meta property="og:description" content="Expediente técnico sobre RRAI 659/2026 y RRAI 651/2026: brecha contractual, omisiones en estufas ecológicas y estatus del padrón 2024.">
+  <meta property="og:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-002.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://iconnicalcolectivo.github.io/lechuzapolitica/notas-iconnical/assets/img/port-ico-002.jpg">
+
   <link rel="stylesheet" href="../../assets/css/tipografia-lechuza.css">
   <style>
     :root {
@@ -16,7 +27,6 @@
       --borde: #dfd7cc;
       --teal: #0f766e;
       --navy: #1e3a5f;
-      --slate: #475569;
     }
     * { box-sizing: border-box; }
     body {
@@ -24,12 +34,12 @@
       background: var(--bg);
       color: var(--ink);
       font-family: "Source Sans 3", system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
+      line-height: 1.68;
     }
     .barra-top {
       background: var(--cafe);
       color: #fff;
-      padding: 0.7rem 1rem;
+      padding: 0.65rem 1rem;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -46,23 +56,20 @@
       white-space: nowrap;
       justify-self: start;
     }
-    .marca-centro {
+    .logo-centro {
+      justify-self: center;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      justify-self: center;
-      font-family: "Libre Baskerville", Georgia, serif;
-      font-size: 0.92rem;
-      white-space: nowrap;
+      line-height: 0;
     }
-    .marca-centro img {
-      height: 26px;
+    .logo-centro img {
+      height: 28px;
       width: auto;
       display: block;
     }
     .folio-top {
       justify-self: end;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       letter-spacing: 0.04em;
       color: #f3ece2;
       white-space: nowrap;
@@ -70,7 +77,7 @@
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 1.5rem 1rem 3.5rem;
+      padding: 1.5rem 1rem 2.5rem;
     }
     .kicker {
       font-size: 0.82rem;
@@ -85,20 +92,32 @@
       color: var(--cafe);
       line-height: 1.25;
     }
-    h1 {
-      font-size: clamp(1.65rem, 4vw, 2.35rem);
-      margin: 0 0 0.65rem;
+    h1 { font-size: clamp(1.65rem, 4vw, 2.35rem); margin: 0 0 0.65rem; }
+    .lead { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.35rem; }
+
+    .portada-nota {
+      margin: 0 0 1.5rem;
+      border: 1px solid var(--borde);
+      background: var(--surface);
     }
-    .lead {
-      font-size: 1.08rem;
+    .portada-nota img {
+      display: block;
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+    }
+    .portada-nota figcaption {
+      padding: 0.55rem 0.85rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin: 0 0 1.4rem;
+      border-top: 1px solid var(--borde);
     }
+
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.75rem;
-      margin: 1.25rem 0 1.75rem;
+      margin: 1.25rem 0 1.65rem;
     }
     .kpi {
       background: var(--surface);
@@ -109,56 +128,42 @@
     .kpi.oro { border-top-color: var(--oro); }
     .kpi .num {
       font-family: "Libre Baskerville", Georgia, serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: var(--cafe);
+      color: var(--navy);
       line-height: 1.15;
     }
-    .kpi .lbl {
-      font-size: 0.86rem;
-      font-weight: 700;
-      margin-top: 0.25rem;
+    .kpi .lbl { font-size: 0.86rem; font-weight: 700; margin-top: 0.25rem; }
+    .kpi .sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .cronica {
+      background: var(--surface);
+      border-left: 4px solid var(--oro);
+      border: 1px solid var(--borde);
+      border-left-width: 4px;
+      padding: 1rem 1.15rem;
+      margin: 1.25rem 0 1.65rem;
     }
-    .kpi .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
+    .callout {
+      background: #fffdf7;
+      border-left: 4px solid var(--cafe);
+      border: 1px solid var(--borde);
+      border-left-width: 4px;
+      padding: 0.9rem 1rem;
+      margin: 1.25rem 0;
+      font-size: 0.94rem;
     }
     .panel {
       background: var(--surface);
       border: 1px solid var(--borde);
       padding: 1.1rem;
-      margin: 1.25rem 0 1.75rem;
+      margin: 1.25rem 0 1.65rem;
     }
-    .panel-titulo {
-      margin: 0 0 0.35rem;
-      font-size: 1.08rem;
-    }
-    .panel-nota {
-      margin: 0 0 0.9rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .svg-box {
-      width: 100%;
-      overflow-x: auto;
-    }
-    .svg-box svg {
-      display: block;
-      width: 100%;
-      min-width: 560px;
-      height: auto;
-    }
-    .callout {
-      background: #fffdf7;
-      border-left: 4px solid var(--oro);
-      border-top: 1px solid var(--borde);
-      border-right: 1px solid var(--borde);
-      border-bottom: 1px solid var(--borde);
-      padding: 0.9rem 1rem;
-      margin: 1.25rem 0;
-      font-size: 0.95rem;
-    }
+    .panel-titulo { margin: 0 0 0.35rem; font-size: 1.08rem; }
+    .panel-nota { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--muted); }
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
     .implicaciones {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -170,15 +175,9 @@
       border: 1px solid var(--borde);
       padding: 0.95rem 1rem;
     }
-    .card-imp h3 {
-      font-size: 0.98rem;
-      margin: 0 0 0.4rem;
-    }
-    .card-imp p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    .card-imp h3 { font-size: 0.98rem; margin: 0 0 0.4rem; }
+    .card-imp p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
     .tabla-wrap {
       overflow-x: auto;
       border: 1px solid var(--borde);
@@ -197,45 +196,81 @@
       text-align: left;
       vertical-align: top;
     }
-    th {
+    th { background: var(--cafe); color: #fff; font-weight: 700; }
+
+    /* Barra para compartir + Ficha institucional oscura */
+    .barra-compartir {
+      background: var(--surface);
+      border: 1px solid var(--borde);
+      padding: 0.95rem 1rem;
+      margin: 2rem 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .barra-compartir strong { font-size: 0.95rem; color: var(--cafe); }
+    .botones-share { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .btn-share {
+      border: 1px solid var(--cafe);
       background: var(--cafe);
       color: #fff;
+      text-decoration: none;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
     }
-    footer.pie {
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--borde);
+    .btn-share.secundario { background: transparent; color: var(--cafe); }
+    .ficha-oscura {
+      background: #1d1713;
+      color: #f5f2ed;
+      padding: 1.15rem 1rem;
       font-size: 0.88rem;
-      color: var(--muted);
+      line-height: 1.55;
     }
+    .ficha-oscura-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .ficha-oscura .licencia { color: var(--oro); font-weight: 700; }
+
     @media (max-width: 760px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .implicaciones { grid-template-columns: 1fr; }
     }
     @media (max-width: 520px) {
-      .marca-centro span { display: none; }
-      .barra-top { padding: 0.6rem 0.75rem; }
+      .barra-top { padding: 0.55rem 0.75rem; font-size: 0.82rem; }
     }
   </style>
 </head>
 <body>
   <nav class="barra-top" aria-label="Navegación">
     <a href="../../index.html">← Portada</a>
-    <div class="marca-centro">
-      <img src="../../assets/img/emblema-iconnical/Wt-logo-owl.png" alt="Logo Lechuza Política">
-      <span>Iconnical</span>
-    </div>
-    <span class="folio-top">ICO-002</span>
+    <span class="logo-centro">
+      <img src="../assets/img/mini-logo-owl.png" alt="Logo Lechuza Política">
+    </span>
+    <span class="folio-top">ICO-0002</span>
   </nav>
 
   <main class="wrap">
-    <article data-folio="ICO-002" data-seccion="medio-ambiente">
+    <article data-folio="ICO-0002" data-seccion="medio-ambiente">
       <header>
         <p class="kicker">Expediente técnico · FAISM 2024–2026 · Tepehuacán de Guerrero, Hgo.</p>
         <h1>61 obras FAISM sin recepcionar y reserva de 5 años bajo escrutinio</h1>
-        <p class="lead">Análisis documental de los recursos RRAI 659/2026 y RRAI 651/2026: brecha contractual, omisiones en expedientes de estufas ecológicas y estatus del padrón al cierre de 2026.</p>
+        <p class="lead">Del vencimiento contractual en agosto de 2024 al oficio RS-6426 de diciembre de 2026: cómo un expediente sobre estufas ecológicas destapó un rezago generalizado y un choque ante el ITAIH.</p>
       </header>
+
+      <figure class="portada-nota">
+        <img src="../assets/img/port-ico-002.jpg" alt="Portada editorial de ICO-0002 sobre obras FAISM en Tepehuacán" loading="eager">
+        <figcaption>Portada individual: port-ico-002.jpg · Auditoría documental sobre recursos RRAI 659/2026 y RRAI 651/2026.</figcaption>
+      </figure>
 
       <section class="kpi-grid" aria-label="Indicadores clave">
         <div class="kpi">
@@ -260,15 +295,21 @@
         </div>
       </section>
 
+      <section class="cronica" aria-label="Crónica del expediente">
+        <h2>La crónica: de tres estufas al padrón completo</h2>
+        <p>Todo comenzó con preguntas puntuales sobre estufas ecológicas contratadas en 2024 para comunidades de Tepehuacán de Guerrero. Cuando la respuesta inicial de agosto de 2026 omitió documentos y alegó falta de recepción estatal, el caso escaló ante el ITAIH bajo el recurso <code>RRAI 659/2026</code> —a la par del cierre de instrucción en el expediente paralelo <code>RRAI 651/2026</code>—.</p>
+        <p>El giro mayor llegó el 7 de diciembre de 2026 con el oficio <code>RS-6426.pdf</code>: el listado oficial de 61 obras FAISM 2024 (claves <code>2024/FAISM062005</code> a <code>2024/FAISM062082</code>) apareció íntegro bajo la etiqueta <em>«Sin recepcionar»</em>, mientras el Comité de Transparencia sostenía una reserva de cinco años acordada en el Acta 005.</p>
+      </section>
+
       <div class="callout">
-        <strong>Criterio de verificación:</strong> Los datos, fechas y citas proceden del expediente técnico revisado (incluidos oficios, actas y acuerdos del ITAIH). Las controversias jurídicas y de fiscalización se reportan como actuaciones en curso o sujetas a revisión de órganos competentes.
+        <strong>Criterio de verificación:</strong> Los datos, montos y fechas provienen del expediente técnico revisado (oficios, contratos, convenios y actuaciones ante el ITAIH). Las controversias jurídicas y de fiscalización se reportan como actuaciones en curso o sujetas a revisión de instancias competentes.
       </div>
 
       <section class="panel" aria-labelledby="tit-grafica">
         <h2 id="tit-grafica" class="panel-titulo">Distribución de las 61 obras FAISM 2024 «Sin recepcionar» por tipología</h2>
-        <p class="panel-nota">Fuente: Expediente técnico (listado oficial de 61 obras en RS-6426.pdf, 07 de diciembre de 2026).</p>
+        <p class="panel-nota">Fuente: Listado oficial de 61 obras en RS-6426.pdf (07 de diciembre de 2026).</p>
         <div class="svg-box">
-          <svg viewBox="0 0 760 285" role="img" aria-label="Gráfica de barras horizontales con la distribución de 61 obras FAISM 2024 sin recepcionar">
+          <svg viewBox="0 0 760 285" role="img" aria-label="Gráfica de barras horizontales con la distribución de 61 obras FAISM 2024">
             <line x1="255" y1="18" x2="255" y2="238" stroke="#cbd5e1" stroke-width="1.5"/>
             <g stroke="#e2e8f0" stroke-dasharray="4 4">
               <line x1="315" y1="18" x2="315" y2="238"/>
@@ -278,45 +319,33 @@
               <line x1="595" y1="18" x2="595" y2="238"/>
               <line x1="665" y1="18" x2="665" y2="238"/>
             </g>
-
-            <!-- Estufas ecológicas: 18 (29.5%) -->
             <text x="245" y="42" text-anchor="end" font-size="13" fill="#231d18">Estufas ecológicas</text>
             <rect x="255" y="26" width="410" height="24" fill="#0f766e" rx="2"/>
             <text x="673" y="43" font-size="13" font-weight="700" fill="#1e3a5f">18 (29.5%)</text>
 
-            <!-- Tanques prefabricados: 18 (29.5%) -->
             <text x="245" y="78" text-anchor="end" font-size="13" fill="#231d18">Tanques prefabricados de agua</text>
             <rect x="255" y="62" width="410" height="24" fill="#1e3a5f" rx="2"/>
             <text x="673" y="79" font-size="13" font-weight="700" fill="#1e3a5f">18 (29.5%)</text>
 
-            <!-- Pavimentación: 10 (16.4%) -->
             <text x="245" y="114" text-anchor="end" font-size="13" fill="#231d18">Pavimentación / rehab. / andador</text>
             <rect x="255" y="98" width="228" height="24" fill="#334155" rx="2"/>
             <text x="491" y="115" font-size="13" font-weight="700" fill="#1e3a5f">10 (16.4%)</text>
 
-            <!-- Pisos/techos/cuartos: 7 (11.5%) -->
             <text x="245" y="150" text-anchor="end" font-size="13" fill="#231d18">Pisos firmes, techos y cuartos</text>
             <rect x="255" y="134" width="160" height="24" fill="#64748b" rx="2"/>
             <text x="423" y="151" font-size="13" font-weight="700" fill="#1e3a5f">7 (11.5%)</text>
 
-            <!-- Calentadores solares: 6 (9.8%) -->
             <text x="245" y="186" text-anchor="end" font-size="13" fill="#231d18">Calentadores solares</text>
             <rect x="255" y="170" width="137" height="24" fill="#475569" rx="2"/>
             <text x="400" y="187" font-size="13" font-weight="700" fill="#1e3a5f">6 (9.8%)</text>
 
-            <!-- Redes de agua entubada: 2 (3.3%) -->
             <text x="245" y="222" text-anchor="end" font-size="13" fill="#231d18">Redes de agua entubada</text>
             <rect x="255" y="206" width="46" height="24" fill="#94a3b8" rx="2"/>
             <text x="309" y="223" font-size="13" font-weight="700" fill="#1e3a5f">2 (3.3%)</text>
 
-            <!-- Eje inferior -->
             <g font-size="11.5" fill="#475569" text-anchor="middle">
-              <text x="255" y="256">0</text>
-              <text x="315" y="256">3</text>
-              <text x="385" y="256">6</text>
-              <text x="455" y="256">9</text>
-              <text x="525" y="256">12</text>
-              <text x="595" y="256">15</text>
+              <text x="255" y="256">0</text><text x="315" y="256">3</text><text x="385" y="256">6</text>
+              <text x="455" y="256">9</text><text x="525" y="256">12</text><text x="595" y="256">15</text>
               <text x="665" y="256">18</text>
             </g>
             <text x="460" y="278" text-anchor="middle" font-size="12" fill="#334155">Número de obras FAISM 2024 con estatus «Sin recepcionar»</text>
@@ -387,22 +416,61 @@
         </div>
         <div class="card-imp">
           <h3>2. Reserva sobrevenida</h3>
-          <p>La reserva a 5 años (Acta 005) se acordó tras la admisión del recurso; el recurrente impugna su oportunidad y prueba de daño.</p>
+          <p>La reserva a 5 años (Acta 005) se acordó tras la admisión del recurso; se impugna su oportunidad y prueba de daño.</p>
         </div>
         <div class="card-imp">
           <h3>3. Fianzas y responsabilidades</h3>
-          <p>La ausencia de recepción formal y finiquito incide en el cómputo de vicios ocultos y en posibles revisiones ante ASEH y Contraloría.</p>
+          <p>La ausencia de recepción formal y finiquito incide en el cómputo de vicios ocultos y en revisiones ante ASEH y Contraloría.</p>
         </div>
         <div class="card-imp">
           <h3>4. Expediente paralelo</h3>
-          <p>El acervo consigna el cierre de instrucción en RRAI 651/2026, lo que evidencia litigio de transparencia en curso.</p>
+          <p>El acervo consigna el cierre de instrucción en RRAI 651/2026, evidenciando litigio de transparencia en curso.</p>
         </div>
       </div>
 
-      <footer class="pie">
-        <p>Colectivo Iconnical · Lechuza Política · Basado en el expediente técnico RRAI 659/2026 y RRAI 651/2026 (sin datos personales protegidos).</p>
-      </footer>
+      <section class="barra-compartir" aria-label="Compartir esta nota">
+        <strong>Compartir en redes y estado:</strong>
+        <div class="botones-share">
+          <a class="btn-share" id="share-fb" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a class="btn-share" id="share-x" target="_blank" rel="noopener noreferrer">X</a>
+          <a class="btn-share" id="share-wa" target="_blank" rel="noopener noreferrer">WhatsApp / Estado</a>
+          <button class="btn-share secundario" type="button" id="btn-copiar">Copiar enlace</button>
+        </div>
+      </section>
     </article>
   </main>
+
+  <footer class="ficha-oscura" role="contentinfo">
+    <div class="ficha-oscura-inner">
+      <div>
+        <strong>Lechuza Política · Colectivo Iconnical</strong><br>
+        Folio ICO-0002 · Carril editorial / notas-iconnical
+      </div>
+      <div>
+        <span class="licencia">Licencia CC BY-NC-SA 4.0</span><br>
+        Sin pauta incrustada · Trazabilidad documental
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const url = encodeURIComponent(window.location.href);
+      const texto = encodeURIComponent("61 obras FAISM sin recepcionar y reserva de 5 años (ICO-0002) — Lechuza Política / Colectivo Iconnical");
+      document.getElementById("share-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + url;
+      document.getElementById("share-x").href = "https://twitter.com/intent/tweet?text=" + texto + "&url=" + url;
+      document.getElementById("share-wa").href = "https://api.whatsapp.com/send?text=" + texto + "%20" + url;
+      const btn = document.getElementById("btn-copiar");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = "¡Copiado!";
+          setTimeout(() => { btn.textContent = "Copiar enlace"; }, 1800);
+        } catch (_) {
+          btn.textContent = "Copia desde barra";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
