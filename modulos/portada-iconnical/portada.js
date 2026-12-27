@@ -44,7 +44,7 @@
 
   fetch(CATALOGO_URL + "?v=" + Date.now(), { cache: "no-store" })
     .then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!r.ok) throw new Error("HTTP " + r.status + " en " + CATALOGO_URL);
       return r.json();
     })
     .then(function (data) {
@@ -52,9 +52,10 @@
         host.innerHTML = '<div class="zona-captura"><p>Sin notas publicadas en Iconnical.</p></div>';
       }
     })
-    .catch(function () {
-      if (!host.innerHTML.trim()) {
-        host.innerHTML = '<div class="zona-captura"><p>Primera plana en respaldo local.</p></div>';
-      }
+    .catch(function (err) {
+      host.innerHTML =
+        '<div class="zona-captura"><p>No se pudo cargar la primera plana (' +
+        esc(err && err.message ? err.message : "error de lectura") +
+        ").</p></div>";
     });
 })();
