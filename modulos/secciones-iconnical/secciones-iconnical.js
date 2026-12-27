@@ -4,7 +4,7 @@
   const tabsHost = document.getElementById("ico-tabs");
   if (!host || !listHost) return;
 
-  const CATALOGO_URL = "../notas-iconnical/catalogo-iconnical.json";
+  const CATALOGO_URL = "notas-iconnical/catalogo-iconnical.json";
   let secciones = [];
   let notas = [];
   let seccionActiva = "todas";
@@ -139,14 +139,14 @@
         : "";
       return (
         '<article class="ico-card">' +
-          '<div>' +
+          "<div>" +
             imgHtml +
-            '<div class="ico-card__meta">' + esc(n.etiqueta_seccion || n.seccion) + (n.fecha ? " · " + esc(n.fecha) : "") + '</div>' +
-            '<h3>' + esc(n.titulo) + '</h3>' +
-            '<p>' + esc(n.resumen) + '</p>' +
-          '</div>' +
+            '<div class="ico-card__meta">' + esc(n.etiqueta_seccion || n.seccion) + (n.fecha ? " · " + esc(n.fecha) : "") + "</div>" +
+            "<h3>" + esc(n.titulo) + "</h3>" +
+            "<p>" + esc(n.resumen) + "</p>" +
+          "</div>" +
           '<a href="' + esc(n.archivo) + '">Leer nota →</a>' +
-        '</article>'
+        "</article>"
       );
     }).join("") + "</div>";
   }
@@ -165,7 +165,10 @@
       renderTabs();
       renderNotas();
     })
-    .catch(function () {
-      listHost.innerHTML = "<p>No se pudo cargar <code>notas-iconnical/catalogo-iconnical.json</code> (revisa sintaxis JSON o ruta).</p>";
+    .catch(function (err) {
+      listHost.innerHTML =
+        "<p>No se pudo cargar <code>notas-iconnical/catalogo-iconnical.json</code> (" +
+        esc(err && err.message ? err.message : "revisa sintaxis JSON o ruta") +
+        ").</p>";
     });
 })();
