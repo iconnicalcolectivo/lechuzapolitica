@@ -9,7 +9,7 @@
       .replace(/&/g, "&")
       .replace(/</g, "<")
       .replace(/>/g, ">")
-      .replace(/"/g, """");
+      .replace(/"/g, "&quot;");
   }
 
   function renderPrimeraPlana(data) {
