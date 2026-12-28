@@ -3,12 +3,30 @@
   "edicion": "Edición de aniversario 22 años de Iconnical",
   "licencia": "CC BY-NC-SA 4.0",
   "secciones": [
-    { "id": "artes", "nombre": "Artes" },
-    { "id": "medio-ambiente", "nombre": "Medio Ambiente" },
-    { "id": "lgbtqmx", "nombre": "LGBTQMX" },
-    { "id": "aniversario-22", "nombre": "22 Aniversario" },
-    { "id": "diversos", "nombre": "Diversos" },
-    { "id": "notas-regionales", "nombre": "Notas Regionales" }
+    {
+      "id": "artes",
+      "nombre": "Artes"
+    },
+    {
+      "id": "medio-ambiente",
+      "nombre": "Medio Ambiente"
+    },
+    {
+      "id": "lgbtqmx",
+      "nombre": "LGBTQMX"
+    },
+    {
+      "id": "aniversario-22",
+      "nombre": "22 Aniversario"
+    },
+    {
+      "id": "diversos",
+      "nombre": "Diversos"
+    },
+    {
+      "id": "notas-regionales",
+      "nombre": "Notas Regionales"
+    }
   ],
   "notas": [
     {
